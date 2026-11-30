@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<rdf:RDF xmlns="https://w3id.org/hacid/onto/data/"
+<rdf:RDF xmlns="https://w3id.org/vds/"
      xml:base="https://w3id.org/hacid/onto/data/"
      xmlns:prov="http://www.w3.org/ns/prov#"
      xmlns:vann="http://purl.org/vocab/vann/"
