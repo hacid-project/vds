@@ -1,0 +1,1000 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix olddata: <https://w3id.org/hacid/onto/data/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix vds: <https://w3id.org/vds/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+olddata:AbsoluteAnomaly a owl:Class ;
+    rdfs:label "Absolute Anomaly"@en ;
+    dcterms:isReplacedBy vds:AbsoluteAnomaly ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:AbsoluteAnomaly .
+
+olddata:AggregationSpecification a owl:Class ;
+    rdfs:label "Aggregation Specification"@en ;
+    dcterms:isReplacedBy vds:AggregationSpecification ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:AggregationSpecification .
+
+olddata:Anomaly a owl:Class ;
+    rdfs:label "Anomaly"@en ;
+    dcterms:isReplacedBy vds:Anomaly ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:Anomaly .
+
+olddata:Binning a owl:Class ;
+    rdfs:label "Binning"@en ;
+    dcterms:isReplacedBy vds:Binning ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:Binning .
+
+olddata:BoundedDimensionalSpace a owl:Class ;
+    rdfs:label "Bounded Dimensional Space"@en ;
+    dcterms:isReplacedBy vds:BoundedDimensionalSpace ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:BoundedDimensionalSpace .
+
+olddata:ConstantDimensionalSpace a owl:Class ;
+    rdfs:label "Constant Dimensional Space"@en ;
+    dcterms:isReplacedBy vds:ConstantDimensionalSpace ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:ConstantDimensionalSpace .
+
+olddata:Continuum a owl:Class ;
+    rdfs:label "Continuum"@en ;
+    dcterms:isReplacedBy vds:Continuum ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:Continuum .
+
+olddata:CumulativeDistributionFunction a owl:Class ;
+    rdfs:label "Cumulative Distribution Function"@en ;
+    dcterms:isReplacedBy vds:CumulativeDistributionFunction ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:CumulativeDistributionFunction .
+
+olddata:DataConsumingProcess a owl:Class ;
+    rdfs:label "Data Consuming Process"@en ;
+    dcterms:isReplacedBy vds:DataConsumingProcess ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:DataConsumingProcess .
+
+olddata:DataFormat a owl:Class ;
+    rdfs:label "Data Format"@en ;
+    dcterms:isReplacedBy vds:DataFormat ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:DataFormat .
+
+olddata:DataGeneratingProcess a owl:Class ;
+    rdfs:label "Data Generating Process"@en ;
+    dcterms:isReplacedBy vds:DataGeneratingProcess ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:DataGeneratingProcess .
+
+olddata:DataSource a owl:Class ;
+    rdfs:label "Data Source"@en ;
+    dcterms:isReplacedBy vds:DataSource ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:DataSource .
+
+olddata:DataTransformation a owl:Class ;
+    rdfs:label "Data Transformation"@en ;
+    dcterms:isReplacedBy vds:DataTransformation ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:DataTransformation .
+
+olddata:Dataset a owl:Class ;
+    rdfs:label "Dataset"@en ;
+    dcterms:isReplacedBy vds:Dataset ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:Dataset .
+
+olddata:DependentVariable a owl:Class ;
+    rdfs:label "Dependent Variable"@en ;
+    dcterms:isReplacedBy vds:DependentVariable ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:DependentVariable .
+
+olddata:DerivedVariable a owl:Class ;
+    rdfs:label "Derived Variable"@en ;
+    dcterms:isReplacedBy vds:DerivedVariable ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:DerivedVariable .
+
+olddata:DeterministicVariable a owl:Class ;
+    rdfs:label "Deterministic Variable"@en ;
+    dcterms:isReplacedBy vds:DeterministicVariable ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:DeterministicVariable .
+
+olddata:DimensionalSpace a owl:Class ;
+    rdfs:label "Dimensional Space"@en ;
+    dcterms:isReplacedBy vds:DimensionalSpace ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:DimensionalSpace .
+
+olddata:DiscreteDimensionalSpace a owl:Class ;
+    rdfs:label "Discrete Dimensional Space"@en ;
+    dcterms:isReplacedBy vds:DiscreteDimensionalSpace ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:DiscreteDimensionalSpace .
+
+olddata:DistributionRepresentation a owl:Class ;
+    rdfs:label "Distribution Representation"@en ;
+    dcterms:isReplacedBy vds:DistributionRepresentation ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:DistributionRepresentation .
+
+olddata:FiniteDimensionalSpace a owl:Class ;
+    rdfs:label "Finite Dimensional Space"@en ;
+    dcterms:isReplacedBy vds:FiniteDimensionalSpace ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:FiniteDimensionalSpace .
+
+olddata:FiniteVariable a owl:Class ;
+    rdfs:label "Finite Variable"@en ;
+    dcterms:isReplacedBy vds:FiniteVariable ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:FiniteVariable .
+
+olddata:GeodeticPoint a owl:Class ;
+    rdfs:label "Geodetic Point"@en ;
+    dcterms:isReplacedBy vds:GeodeticPoint ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:GeodeticPoint .
+
+olddata:GeodeticRegion a owl:Class ;
+    rdfs:label "Geodetic Region"@en ;
+    dcterms:isReplacedBy vds:GeodeticRegion ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:GeodeticRegion .
+
+olddata:IndependentVariable a owl:Class ;
+    rdfs:label "Independent Variable"@en ;
+    dcterms:isReplacedBy vds:IndependentVariable ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:IndependentVariable .
+
+olddata:Instant a owl:Class ;
+    rdfs:label "Instant"@en ;
+    dcterms:isReplacedBy vds:Instant ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:Instant .
+
+olddata:IntervalSampling a owl:Class ;
+    rdfs:label "Interval Sampling (deprecated)"@en ;
+    dcterms:isReplacedBy vds:RegularPointSampling ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:RegularPointSampling .
+
+olddata:PeriodicBinning a owl:Class ;
+    rdfs:label "Periodic Binning"@en ;
+    dcterms:isReplacedBy vds:PeriodicBinning ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:PeriodicBinning .
+
+olddata:PeriodicRegion a owl:Class ;
+    rdfs:label "Periodic Region"@en ;
+    dcterms:isReplacedBy vds:PeriodicRegion ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:PeriodicRegion .
+
+olddata:Point a owl:Class ;
+    rdfs:label "Point"@en ;
+    dcterms:isReplacedBy vds:Point ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:Point .
+
+olddata:PointSampling a owl:Class ;
+    rdfs:label "Point Sampling"@en ;
+    dcterms:isReplacedBy vds:PointSampling ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:PointSampling .
+
+olddata:ProbabilityDensityFunction a owl:Class ;
+    rdfs:label "Probability Density Function"@en ;
+    dcterms:isReplacedBy vds:ProbabilityDensityFunction ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:ProbabilityDensityFunction .
+
+olddata:ProbabilityMassFunction a owl:Class ;
+    rdfs:label "Probability Mass Function"@en ;
+    dcterms:isReplacedBy vds:ProbabilityMassFunction ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:ProbabilityMassFunction .
+
+olddata:QuantileFunction a owl:Class ;
+    rdfs:label "Quantile Function"@en ;
+    dcterms:isReplacedBy vds:QuantileFunction ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:QuantileFunction .
+
+olddata:Quantization a owl:Class ;
+    rdfs:label "Quantization"@en ;
+    dcterms:isReplacedBy vds:Quantization ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:Quantization .
+
+olddata:RandomVariable a owl:Class ;
+    rdfs:label "Random Variable"@en ;
+    dcterms:isReplacedBy vds:RandomVariable ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:RandomVariable .
+
+olddata:Region a owl:Class ;
+    rdfs:label "Region"@en ;
+    dcterms:isReplacedBy vds:Region ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:Region .
+
+olddata:RegularBinning a owl:Class ;
+    rdfs:label "Regular Binning"@en ;
+    dcterms:isReplacedBy vds:RegularBinning ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:RegularBinning .
+
+olddata:RegularPeriodicBinning a owl:Class ;
+    rdfs:label "Regular Periodic Binning"@en ;
+    dcterms:isReplacedBy vds:RegularPeriodicBinning ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:RegularPeriodicBinning .
+
+olddata:RegularPointSampling a owl:Class ;
+    rdfs:label "Regular Point Sampling"@en ;
+    dcterms:isReplacedBy vds:RegularPointSampling ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:RegularPointSampling .
+
+olddata:RelativeAnomaly a owl:Class ;
+    rdfs:label "Relative Anomaly"@en ;
+    dcterms:isReplacedBy vds:RelativeAnomaly ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:RelativeAnomaly .
+
+olddata:Sample a owl:Class ;
+    rdfs:label "Sample"@en ;
+    dcterms:isReplacedBy vds:Sample ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:Sample .
+
+olddata:Sampling a owl:Class ;
+    rdfs:label "Sampling (deprecated)"@en ;
+    dcterms:isReplacedBy vds:PointSampling ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:PointSampling .
+
+olddata:SimpleRegularBinning a owl:Class ;
+    rdfs:label "Simple Regular Binning"@en ;
+    dcterms:isReplacedBy vds:SimpleRegularBinning ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:SimpleRegularBinning .
+
+olddata:SingleBinBinning a owl:Class ;
+    rdfs:label "Single-Bin Binning"@en ;
+    dcterms:isReplacedBy vds:SingleBinBinning ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:SingleBinBinning .
+
+olddata:SinglePeriodicBinning a owl:Class ;
+    rdfs:label "Single Periodic Binning"@en ;
+    dcterms:isReplacedBy vds:SinglePeriodicBinning ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:SinglePeriodicBinning .
+
+olddata:StandardizedAnomaly a owl:Class ;
+    rdfs:label "Standardized Anomaly"@en ;
+    dcterms:isReplacedBy vds:StandardizedAnomaly ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:StandardizedAnomaly .
+
+olddata:TemporalRegion a owl:Class ;
+    rdfs:label "Temporal Region"@en ;
+    dcterms:isReplacedBy vds:TemporalRegion ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:TemporalRegion .
+
+olddata:Variable a owl:Class ;
+    rdfs:label "Variable"@en ;
+    dcterms:isReplacedBy vds:Variable ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:Variable .
+
+olddata:VariableSpecialization a owl:Class ;
+    rdfs:label "Variable Specialization"@en ;
+    dcterms:isReplacedBy vds:VariableSpecialization ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:VariableSpecialization .
+
+olddata:adoptsQuantization a owl:ObjectProperty ;
+    rdfs:label "adopts quantization"@en ;
+    dcterms:isReplacedBy vds:adoptsQuantization ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:adoptsQuantization .
+
+olddata:aggregatesVariable a owl:ObjectProperty ;
+    rdfs:label "aggregates variable"@en ;
+    dcterms:isReplacedBy vds:aggregatesVariable ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:aggregatesVariable .
+
+olddata:basedOnDimensionalSpace a owl:ObjectProperty ;
+    rdfs:label "based on dimensional space"@en ;
+    dcterms:isReplacedBy vds:basedOnDimensionalSpace ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:basedOnDimensionalSpace .
+
+olddata:containsRegion a owl:ObjectProperty ;
+    rdfs:label "contains region"@en ;
+    dcterms:isReplacedBy vds:containsRegion ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:containsRegion .
+
+olddata:definesAggregation a owl:ObjectProperty ;
+    rdfs:label "defines aggregation"@en ;
+    dcterms:isReplacedBy vds:definesAggregation ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:definesAggregation .
+
+olddata:dependsOnVariable a owl:ObjectProperty ;
+    rdfs:label "depends on variable"@en ;
+    dcterms:isReplacedBy vds:dependsOnVariable ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:dependsOnVariable .
+
+olddata:derivedFromVariable a owl:ObjectProperty ;
+    rdfs:label "derived from variable"@en ;
+    dcterms:isReplacedBy vds:derivedFromVariable ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:derivedFromVariable .
+
+olddata:hasAnomaly a owl:ObjectProperty ;
+    rdfs:label "has anomaly"@en ;
+    dcterms:isReplacedBy vds:hasAnomaly ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasAnomaly .
+
+olddata:hasApproximateBoundingRegion a owl:ObjectProperty ;
+    rdfs:label "has approximate bounding region"@en ;
+    dcterms:isReplacedBy vds:hasApproximateBoundingRegion ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasApproximateBoundingRegion .
+
+olddata:hasApproximateResolution a owl:ObjectProperty ;
+    rdfs:label "has approximate resolution"@en ;
+    dcterms:isReplacedBy vds:hasApproximateResolution ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasApproximateResolution .
+
+olddata:hasAvailableDataFormat a owl:ObjectProperty ;
+    rdfs:label "has available data format"@en ;
+    dcterms:isReplacedBy vds:hasAvailableDataFormat ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasAvailableDataFormat .
+
+olddata:hasBaseline a owl:ObjectProperty ;
+    rdfs:label "has baseline"@en ;
+    dcterms:isReplacedBy vds:hasBaseline ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasBaseline .
+
+olddata:hasBaselineRegion a owl:ObjectProperty ;
+    rdfs:label "has baseline region"@en ;
+    dcterms:isReplacedBy vds:hasBaselineRegion ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasBaselineRegion .
+
+olddata:hasBoundingRegion a owl:ObjectProperty ;
+    rdfs:label "has bounding region"@en ;
+    dcterms:isReplacedBy vds:hasBoundingRegion ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasBoundingRegion .
+
+olddata:hasComponentVariable a owl:ObjectProperty ;
+    rdfs:label "has component variable"@en ;
+    dcterms:isReplacedBy vds:hasComponentVariable ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasComponentVariable .
+
+olddata:hasDataSerialization a owl:ObjectProperty ;
+    rdfs:label "has data serialization"@en ;
+    dcterms:isReplacedBy vds:hasDataSerialization ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasDataSerialization .
+
+olddata:hasDependentOnVariable a owl:ObjectProperty ;
+    rdfs:label "has dependent-on variable"@en ;
+    dcterms:isReplacedBy vds:hasDependentOnVariable ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasDependentOnVariable .
+
+olddata:hasDiscretization a owl:ObjectProperty ;
+    rdfs:label "has discretization (deprecated)"@en ;
+    dcterms:isReplacedBy vds:adoptsQuantization ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:adoptsQuantization .
+
+olddata:hasDistributionRepresentation a owl:ObjectProperty ;
+    rdfs:label "has distribution representation"@en ;
+    dcterms:isReplacedBy vds:hasDistributionRepresentation ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasDistributionRepresentation .
+
+olddata:hasEndDateTime a owl:DatatypeProperty ;
+    rdfs:label "has end date-time"@en ;
+    dcterms:isReplacedBy vds:hasEndDateTime ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasEndDateTime .
+
+olddata:hasExactBoundingRegion a owl:ObjectProperty ;
+    rdfs:label "has exact bounding region"@en ;
+    dcterms:isReplacedBy vds:hasExactBoundingRegion ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasExactBoundingRegion .
+
+olddata:hasExactResolution a owl:ObjectProperty ;
+    rdfs:label "has exact resolution"@en ;
+    dcterms:isReplacedBy vds:hasExactResolution ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasExactResolution .
+
+olddata:hasInPeriodResolution a owl:ObjectProperty ;
+    rdfs:label "has in period resolution"@en ;
+    dcterms:isReplacedBy vds:hasInPeriodResolution ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasInPeriodResolution .
+
+olddata:hasInPeriodResolutionValue a owl:DatatypeProperty ;
+    rdfs:label "has in period resolution value"@en ;
+    dcterms:isReplacedBy vds:hasInPeriodResolutionValue ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasInPeriodResolutionValue .
+
+olddata:hasInput a owl:ObjectProperty ;
+    rdfs:label "has input"@en ;
+    dcterms:isReplacedBy vds:hasInput ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasInput .
+
+olddata:hasOffset a owl:ObjectProperty ;
+    rdfs:label "has offset"@en ;
+    dcterms:isReplacedBy vds:hasOffset ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasOffset .
+
+olddata:hasOffsetValue a owl:DatatypeProperty ;
+    rdfs:label "has offset value"@en ;
+    dcterms:isReplacedBy vds:hasOffsetValue ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasOffsetValue .
+
+olddata:hasOppositeValueOf a owl:ObjectProperty ;
+    rdfs:label "has opposite value of"@en ;
+    dcterms:isReplacedBy vds:hasOppositeValueOf ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasOppositeValueOf .
+
+olddata:hasOutput a owl:ObjectProperty ;
+    rdfs:label "has output"@en ;
+    dcterms:isReplacedBy vds:hasOutput ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasOutput .
+
+olddata:hasPeriod a owl:ObjectProperty ;
+    rdfs:label "has period"@en ;
+    dcterms:isReplacedBy vds:hasPeriod ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasPeriod .
+
+olddata:hasPeriodValue a owl:DatatypeProperty ;
+    rdfs:label "has period value"@en ;
+    dcterms:isReplacedBy vds:hasPeriodValue ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasPeriodValue .
+
+olddata:hasPoint a owl:ObjectProperty ;
+    rdfs:label "has point"@en ;
+    dcterms:isReplacedBy vds:hasPoint ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasPoint .
+
+olddata:hasPointValue a owl:DatatypeProperty ;
+    rdfs:label "has point value"@en ;
+    dcterms:isReplacedBy vds:hasPointValue ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasPointValue .
+
+olddata:hasProbabilisticRepresentation a owl:ObjectProperty ;
+    rdfs:label "has probabilistic representation"@en ;
+    dcterms:isReplacedBy vds:hasProbabilisticRepresentation ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasProbabilisticRepresentation .
+
+olddata:hasRandomVersion a owl:ObjectProperty ;
+    rdfs:label "has random version"@en ;
+    dcterms:isReplacedBy vds:hasRandomVersion ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasRandomVersion .
+
+olddata:hasReferencePoint a owl:ObjectProperty ;
+    rdfs:label "has reference point"@en ;
+    dcterms:isReplacedBy vds:hasReferencePoint ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasReferencePoint .
+
+olddata:hasRegionValue a owl:DatatypeProperty ;
+    rdfs:label "has region value"@en ;
+    dcterms:isReplacedBy vds:hasRegionValue ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasRegionValue .
+
+olddata:hasRescaledVersion a owl:ObjectProperty ;
+    rdfs:label "has rescaled version"@en ;
+    dcterms:isReplacedBy vds:hasRescaledVersion ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasRescaledVersion .
+
+olddata:hasResolution a owl:ObjectProperty ;
+    rdfs:label "has resolution"@en ;
+    dcterms:isReplacedBy vds:hasResolution ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasResolution .
+
+olddata:hasResolutionValue a owl:DatatypeProperty ;
+    rdfs:label "has resolution value"@en ;
+    dcterms:isReplacedBy vds:hasResolutionValue ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasResolutionValue .
+
+olddata:hasSelectedRegion a owl:ObjectProperty ;
+    rdfs:label "has selected region"@en ;
+    dcterms:isReplacedBy vds:hasSelectedRegion ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasSelectedRegion .
+
+olddata:hasStartDateTime a owl:DatatypeProperty ;
+    rdfs:label "has start date-time"@en ;
+    dcterms:isReplacedBy vds:hasStartDateTime ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasStartDateTime .
+
+olddata:hasSubDimensionalSpace a owl:ObjectProperty ;
+    rdfs:label "has sub dimensional space"@en ;
+    dcterms:isReplacedBy vds:hasSubDimensionalSpace ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasSubDimensionalSpace .
+
+olddata:hasSuggestedQuantization a owl:ObjectProperty ;
+    rdfs:label "has suggested quantization"@en ;
+    dcterms:isReplacedBy vds:hasSuggestedQuantization ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasSuggestedQuantization .
+
+olddata:hasURL a owl:DatatypeProperty ;
+    rdfs:label "has URL"@en ;
+    dcterms:isReplacedBy vds:hasURL ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasURL .
+
+olddata:hasValuesOn a owl:ObjectProperty ;
+    rdfs:label "has values on"@en ;
+    dcterms:isReplacedBy vds:hasValuesOn ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasValuesOn .
+
+olddata:hasVariableDerivedFrom a owl:ObjectProperty ;
+    rdfs:label "has derived-from variable"@en ;
+    dcterms:isReplacedBy vds:hasVariableDerivedFrom ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasVariableDerivedFrom .
+
+olddata:hasVariableSpecialization a owl:ObjectProperty ;
+    rdfs:label "has variable specialization"@en ;
+    dcterms:isReplacedBy vds:hasVariableSpecialization ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasVariableSpecialization .
+
+olddata:hasVariableSpecializationAsComponentOf a owl:ObjectProperty ;
+    rdfs:label "has variable specialization as component of"@en ;
+    dcterms:isReplacedBy vds:hasVariableSpecializationAsComponentOf ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:hasVariableSpecializationAsComponentOf .
+
+olddata:holdsSpecializationOfVariable a owl:ObjectProperty ;
+    rdfs:label "holds specialization of variable"@en ;
+    dcterms:isReplacedBy vds:holdsSpecializationOfVariable ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:holdsSpecializationOfVariable .
+
+olddata:isAggregationDefinedFor a owl:ObjectProperty ;
+    rdfs:label "is aggregation defined for"@en ;
+    dcterms:isReplacedBy vds:isAggregationDefinedFor ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isAggregationDefinedFor .
+
+olddata:isAnomalyOf a owl:ObjectProperty ;
+    rdfs:label "is anomaly of"@en ;
+    dcterms:isReplacedBy vds:isAnomalyOf ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isAnomalyOf .
+
+olddata:isApproximateBoundingRegionOf a owl:ObjectProperty ;
+    rdfs:label "is approximate bounding region of"@en ;
+    dcterms:isReplacedBy vds:isApproximateBoundingRegionOf ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isApproximateBoundingRegionOf .
+
+olddata:isApproximateResolutionOf a owl:ObjectProperty ;
+    rdfs:label "is approximate resolution of"@en ;
+    dcterms:isReplacedBy vds:isApproximateResolutionOf ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isApproximateResolutionOf .
+
+olddata:isAvailableDataFormatOf a owl:ObjectProperty ;
+    rdfs:label "is available data format of"@en ;
+    dcterms:isReplacedBy vds:isAvailableDataFormatOf ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isAvailableDataFormatOf .
+
+olddata:isBaselineOf a owl:ObjectProperty ;
+    rdfs:label "is baseline of"@en ;
+    dcterms:isReplacedBy vds:isBaselineOf ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isBaselineOf .
+
+olddata:isBaselineRegionOf a owl:ObjectProperty ;
+    rdfs:label "is baseline region of"@en ;
+    dcterms:isReplacedBy vds:isBaselineRegionOf ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isBaselineRegionOf .
+
+olddata:isBasisOfDimensionalSpace a owl:ObjectProperty ;
+    rdfs:label "is basis of dimensional space"@en ;
+    dcterms:isReplacedBy vds:isBasisOfDimensionalSpace ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isBasisOfDimensionalSpace .
+
+olddata:isBoundingRegionOf a owl:ObjectProperty ;
+    rdfs:label "is bounding region of"@en ;
+    dcterms:isReplacedBy vds:isBoundingRegionOf ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isBoundingRegionOf .
+
+olddata:isComponentVariableOf a owl:ObjectProperty ;
+    rdfs:label "is component variable of"@en ;
+    dcterms:isReplacedBy vds:isComponentVariableOf ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isComponentVariableOf .
+
+olddata:isConstrainedVariableIn a owl:ObjectProperty ;
+    rdfs:label "is constrained variable in"@en ;
+    dcterms:isReplacedBy vds:isConstrainedVariableIn ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isConstrainedVariableIn .
+
+olddata:isDataSerializationOf a owl:ObjectProperty ;
+    rdfs:label "is data serialization of"@en ;
+    dcterms:isReplacedBy vds:isDataSerializationOf ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isDataSerializationOf .
+
+olddata:isDiscretizationFor a owl:ObjectProperty ;
+    rdfs:label "is discretization for (deprecated)"@en ;
+    dcterms:isReplacedBy vds:isQuantizationAdoptedBy ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isQuantizationAdoptedBy .
+
+olddata:isDistributionRepresentationOf a owl:ObjectProperty ;
+    rdfs:label "is distribution representation of"@en ;
+    dcterms:isReplacedBy vds:isDistributionRepresentationOf ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isDistributionRepresentationOf .
+
+olddata:isEquivalentTo a owl:ObjectProperty ;
+    rdfs:label "is equivalent to"@en ;
+    dcterms:isReplacedBy vds:isEquivalentTo ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isEquivalentTo .
+
+olddata:isExactBoundingRegionOf a owl:ObjectProperty ;
+    rdfs:label "is exact bounding region of"@en ;
+    dcterms:isReplacedBy vds:isExactBoundingRegionOf ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isExactBoundingRegionOf .
+
+olddata:isExactResolutionOf a owl:ObjectProperty ;
+    rdfs:label "is exact resolution of"@en ;
+    dcterms:isReplacedBy vds:isExactResolutionOf ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isExactResolutionOf .
+
+olddata:isInPeriodResolutionOf a owl:ObjectProperty ;
+    rdfs:label "is in period resolution of"@en ;
+    dcterms:isReplacedBy vds:isInPeriodResolutionOf ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isInPeriodResolutionOf .
+
+olddata:isInputOf a owl:ObjectProperty ;
+    rdfs:label "is input of"@en ;
+    dcterms:isReplacedBy vds:isInputOf ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isInputOf .
+
+olddata:isLinearTransformationOf a owl:ObjectProperty ;
+    rdfs:label "is linear transformation of"@en ;
+    dcterms:isReplacedBy vds:isLinearTransformationOf ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isLinearTransformationOf .
+
+olddata:isOffsetOf a owl:ObjectProperty ;
+    rdfs:label "is offset of"@en ;
+    dcterms:isReplacedBy vds:isOffsetOf ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isOffsetOf .
+
+olddata:isOutputOf a owl:ObjectProperty ;
+    rdfs:label "is output of"@en ;
+    dcterms:isReplacedBy vds:isOutputOf ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isOutputOf .
+
+olddata:isPeriodOf a owl:ObjectProperty ;
+    rdfs:label "is period of"@en ;
+    dcterms:isReplacedBy vds:isPeriodOf ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isPeriodOf .
+
+olddata:isPointOf a owl:ObjectProperty ;
+    rdfs:label "is point of"@en ;
+    dcterms:isReplacedBy vds:isPointOf ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isPointOf .
+
+olddata:isProbabilisticRepresentationOf a owl:ObjectProperty ;
+    rdfs:label "is probabilistic representation of"@en ;
+    dcterms:isReplacedBy vds:isProbabilisticRepresentationOf ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isProbabilisticRepresentationOf .
+
+olddata:isQuantizationAdoptedBy a owl:ObjectProperty ;
+    rdfs:label "is quantization adopted by"@en ;
+    dcterms:isReplacedBy vds:isQuantizationAdoptedBy ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isQuantizationAdoptedBy .
+
+olddata:isRandomVersionOf a owl:ObjectProperty ;
+    rdfs:label "is random version of"@en ;
+    dcterms:isReplacedBy vds:isRandomVersionOf ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isRandomVersionOf .
+
+olddata:isReferencePointOf a owl:ObjectProperty ;
+    rdfs:label "is reference point of"@en ;
+    dcterms:isReplacedBy vds:isReferencePointOf ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isReferencePointOf .
+
+olddata:isRegionOf a owl:ObjectProperty ;
+    rdfs:label "is region of"@en ;
+    dcterms:isReplacedBy vds:isRegionOf ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isRegionOf .
+
+olddata:isRescaledVersionOfVariable a owl:ObjectProperty ;
+    rdfs:label "is rescaled version of variable"@en ;
+    dcterms:isReplacedBy vds:isRescaledVersionOfVariable ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isRescaledVersionOfVariable .
+
+olddata:isResolutionOf a owl:ObjectProperty ;
+    rdfs:label "is resolution of"@en ;
+    dcterms:isReplacedBy vds:isResolutionOf ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isResolutionOf .
+
+olddata:isSelectedRegionFor a owl:ObjectProperty ;
+    rdfs:label "is selected region for"@en ;
+    dcterms:isReplacedBy vds:isSelectedRegionFor ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isSelectedRegionFor .
+
+olddata:isSpecializationOfVariable a owl:ObjectProperty ;
+    rdfs:label "is specialization of variable"@en ;
+    dcterms:isReplacedBy vds:isSpecializationOfVariable ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isSpecializationOfVariable .
+
+olddata:isSpecializationOn a owl:ObjectProperty ;
+    rdfs:label "is specialization on"@en ;
+    dcterms:isReplacedBy vds:isSpecializationOn ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isSpecializationOn .
+
+olddata:isSpecializedAccordingTo a owl:ObjectProperty ;
+    rdfs:label "is specialized according to"@en ;
+    dcterms:isReplacedBy vds:isSpecializedAccordingTo ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isSpecializedAccordingTo .
+
+olddata:isSubDimensionalSpaceOf a owl:ObjectProperty ;
+    rdfs:label "is sub dimensional space of"@en ;
+    dcterms:isReplacedBy vds:isSubDimensionalSpaceOf ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isSubDimensionalSpaceOf .
+
+olddata:isSuggestedQuantizationFor a owl:ObjectProperty ;
+    rdfs:label "is suggested quantization for"@en ;
+    dcterms:isReplacedBy vds:isSuggestedQuantizationFor ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isSuggestedQuantizationFor .
+
+olddata:isVariableAggregatedBy a owl:ObjectProperty ;
+    rdfs:label "is variable aggregated by"@en ;
+    dcterms:isReplacedBy vds:isVariableAggregatedBy ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:isVariableAggregatedBy .
+
+olddata:providesValuesFor a owl:ObjectProperty ;
+    rdfs:label "provides values for"@en ;
+    dcterms:isReplacedBy vds:providesValuesFor ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:providesValuesFor .
+
+olddata:specifiesVariableSpecializationFor a owl:ObjectProperty ;
+    rdfs:label "specifies variable specialization for"@en ;
+    dcterms:isReplacedBy vds:specifiesVariableSpecializationFor ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:specifiesVariableSpecializationFor .
+
+<https://w3id.org/hacid/onto/data> a owl:Ontology ;
+    rdfs:label "HACID data ontology module (deprecated)"@en ;
+    dcterms:creator <https://orcid.org/0000-0002-5074-2112>,
+        <https://orcid.org/0000-0003-2928-9496> ;
+    dcterms:isReplacedBy <https://w3id.org/vds> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-11-30"^^xsd:date ;
+    rdfs:comment "Deprecated. This module of the HACID ontology network now continues as VDS: Variables and Dimensional Spaces (https://w3id.org/vds, version 2.0), based directly on DOLCE+DnS Ultralite. This bridge imports it and declares each term of the old namespace (https://w3id.org/hacid/onto/data/) deprecated and equivalent to the term that replaces it, so that data and queries that use the old IRIs keep their meaning. Version 1.0 of the module, as it was last published here, is https://w3id.org/hacid/onto/data/1.0/."@en ;
+    owl:deprecated true ;
+    owl:imports <https://w3id.org/vds> ;
+    owl:priorVersion <https://w3id.org/hacid/onto/data/1.0/> ;
+    owl:versionInfo "bridge to VDS 2.0" .
+

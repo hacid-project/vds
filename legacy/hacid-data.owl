@@ -1,0 +1,1002 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:dcterms="http://purl.org/dc/terms/"
+>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isSubDimensionalSpaceOf">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isSubDimensionalSpaceOf"/>
+    <rdfs:isDefinedBy>
+      <owl:Ontology rdf:about="https://w3id.org/hacid/onto/data">
+        <owl:imports rdf:resource="https://w3id.org/vds"/>
+        <owl:priorVersion rdf:resource="https://w3id.org/hacid/onto/data/1.0/"/>
+        <owl:versionInfo>bridge to VDS 2.0</owl:versionInfo>
+        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+        <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds"/>
+        <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-30</dcterms:modified>
+        <dcterms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+        <dcterms:creator rdf:resource="https://orcid.org/0000-0002-5074-2112"/>
+        <dcterms:creator rdf:resource="https://orcid.org/0000-0003-2928-9496"/>
+        <rdfs:label xml:lang="en">HACID data ontology module (deprecated)</rdfs:label>
+        <rdfs:comment xml:lang="en">Deprecated. This module of the HACID ontology network now continues as VDS: Variables and Dimensional Spaces (https://w3id.org/vds, version 2.0), based directly on DOLCE+DnS Ultralite. This bridge imports it and declares each term of the old namespace (https://w3id.org/hacid/onto/data/) deprecated and equivalent to the term that replaces it, so that data and queries that use the old IRIs keep their meaning. Version 1.0 of the module, as it was last published here, is https://w3id.org/hacid/onto/data/1.0/.</rdfs:comment>
+      </owl:Ontology>
+    </rdfs:isDefinedBy>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isSubDimensionalSpaceOf"/>
+    <rdfs:label xml:lang="en">is sub dimensional space of</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasResolution">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasResolution"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasResolution"/>
+    <rdfs:label xml:lang="en">has resolution</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isSpecializationOfVariable">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isSpecializationOfVariable"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isSpecializationOfVariable"/>
+    <rdfs:label xml:lang="en">is specialization of variable</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://w3id.org/hacid/onto/data/hasResolutionValue">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasResolutionValue"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasResolutionValue"/>
+    <rdfs:label xml:lang="en">has resolution value</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasExactBoundingRegion">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasExactBoundingRegion"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasExactBoundingRegion"/>
+    <rdfs:label xml:lang="en">has exact bounding region</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/ProbabilityDensityFunction">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/ProbabilityDensityFunction"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/ProbabilityDensityFunction"/>
+    <rdfs:label xml:lang="en">Probability Density Function</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isPointOf">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isPointOf"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isPointOf"/>
+    <rdfs:label xml:lang="en">is point of</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/PeriodicBinning">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/PeriodicBinning"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/PeriodicBinning"/>
+    <rdfs:label xml:lang="en">Periodic Binning</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/DistributionRepresentation">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/DistributionRepresentation"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/DistributionRepresentation"/>
+    <rdfs:label xml:lang="en">Distribution Representation</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasApproximateResolution">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasApproximateResolution"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasApproximateResolution"/>
+    <rdfs:label xml:lang="en">has approximate resolution</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isEquivalentTo">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isEquivalentTo"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isEquivalentTo"/>
+    <rdfs:label xml:lang="en">is equivalent to</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isApproximateBoundingRegionOf">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isApproximateBoundingRegionOf"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isApproximateBoundingRegionOf"/>
+    <rdfs:label xml:lang="en">is approximate bounding region of</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/ConstantDimensionalSpace">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/ConstantDimensionalSpace"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/ConstantDimensionalSpace"/>
+    <rdfs:label xml:lang="en">Constant Dimensional Space</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/derivedFromVariable">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/derivedFromVariable"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/derivedFromVariable"/>
+    <rdfs:label xml:lang="en">derived from variable</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasDataSerialization">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasDataSerialization"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasDataSerialization"/>
+    <rdfs:label xml:lang="en">has data serialization</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasOutput">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasOutput"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasOutput"/>
+    <rdfs:label xml:lang="en">has output</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isApproximateResolutionOf">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isApproximateResolutionOf"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isApproximateResolutionOf"/>
+    <rdfs:label xml:lang="en">is approximate resolution of</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/DependentVariable">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/DependentVariable"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/DependentVariable"/>
+    <rdfs:label xml:lang="en">Dependent Variable</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasDistributionRepresentation">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasDistributionRepresentation"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasDistributionRepresentation"/>
+    <rdfs:label xml:lang="en">has distribution representation</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/PeriodicRegion">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/PeriodicRegion"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/PeriodicRegion"/>
+    <rdfs:label xml:lang="en">Periodic Region</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isRegionOf">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isRegionOf"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isRegionOf"/>
+    <rdfs:label xml:lang="en">is region of</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasSubDimensionalSpace">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasSubDimensionalSpace"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasSubDimensionalSpace"/>
+    <rdfs:label xml:lang="en">has sub dimensional space</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/DataFormat">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/DataFormat"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/DataFormat"/>
+    <rdfs:label xml:lang="en">Data Format</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/RegularPeriodicBinning">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/RegularPeriodicBinning"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/RegularPeriodicBinning"/>
+    <rdfs:label xml:lang="en">Regular Periodic Binning</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/holdsSpecializationOfVariable">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/holdsSpecializationOfVariable"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/holdsSpecializationOfVariable"/>
+    <rdfs:label xml:lang="en">holds specialization of variable</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasRandomVersion">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasRandomVersion"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasRandomVersion"/>
+    <rdfs:label xml:lang="en">has random version</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasProbabilisticRepresentation">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasProbabilisticRepresentation"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasProbabilisticRepresentation"/>
+    <rdfs:label xml:lang="en">has probabilistic representation</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/SimpleRegularBinning">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/SimpleRegularBinning"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/SimpleRegularBinning"/>
+    <rdfs:label xml:lang="en">Simple Regular Binning</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/DiscreteDimensionalSpace">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/DiscreteDimensionalSpace"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/DiscreteDimensionalSpace"/>
+    <rdfs:label xml:lang="en">Discrete Dimensional Space</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/Point">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/Point"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/Point"/>
+    <rdfs:label xml:lang="en">Point</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/aggregatesVariable">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/aggregatesVariable"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/aggregatesVariable"/>
+    <rdfs:label xml:lang="en">aggregates variable</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isRandomVersionOf">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isRandomVersionOf"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isRandomVersionOf"/>
+    <rdfs:label xml:lang="en">is random version of</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isBaselineRegionOf">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isBaselineRegionOf"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isBaselineRegionOf"/>
+    <rdfs:label xml:lang="en">is baseline region of</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/adoptsQuantization">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/adoptsQuantization"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/adoptsQuantization"/>
+    <rdfs:label xml:lang="en">adopts quantization</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isReferencePointOf">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isReferencePointOf"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isReferencePointOf"/>
+    <rdfs:label xml:lang="en">is reference point of</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://w3id.org/hacid/onto/data/hasRegionValue">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasRegionValue"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasRegionValue"/>
+    <rdfs:label xml:lang="en">has region value</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isLinearTransformationOf">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isLinearTransformationOf"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isLinearTransformationOf"/>
+    <rdfs:label xml:lang="en">is linear transformation of</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/QuantileFunction">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/QuantileFunction"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/QuantileFunction"/>
+    <rdfs:label xml:lang="en">Quantile Function</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/ProbabilityMassFunction">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/ProbabilityMassFunction"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/ProbabilityMassFunction"/>
+    <rdfs:label xml:lang="en">Probability Mass Function</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasReferencePoint">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasReferencePoint"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasReferencePoint"/>
+    <rdfs:label xml:lang="en">has reference point</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasSelectedRegion">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasSelectedRegion"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasSelectedRegion"/>
+    <rdfs:label xml:lang="en">has selected region</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/containsRegion">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/containsRegion"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/containsRegion"/>
+    <rdfs:label xml:lang="en">contains region</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasPoint">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasPoint"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasPoint"/>
+    <rdfs:label xml:lang="en">has point</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/CumulativeDistributionFunction">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/CumulativeDistributionFunction"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/CumulativeDistributionFunction"/>
+    <rdfs:label xml:lang="en">Cumulative Distribution Function</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/providesValuesFor">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/providesValuesFor"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/providesValuesFor"/>
+    <rdfs:label xml:lang="en">provides values for</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/FiniteVariable">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/FiniteVariable"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/FiniteVariable"/>
+    <rdfs:label xml:lang="en">Finite Variable</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isConstrainedVariableIn">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isConstrainedVariableIn"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isConstrainedVariableIn"/>
+    <rdfs:label xml:lang="en">is constrained variable in</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/TemporalRegion">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/TemporalRegion"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/TemporalRegion"/>
+    <rdfs:label xml:lang="en">Temporal Region</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isInPeriodResolutionOf">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isInPeriodResolutionOf"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isInPeriodResolutionOf"/>
+    <rdfs:label xml:lang="en">is in period resolution of</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/RegularBinning">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/RegularBinning"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/RegularBinning"/>
+    <rdfs:label xml:lang="en">Regular Binning</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/SinglePeriodicBinning">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/SinglePeriodicBinning"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/SinglePeriodicBinning"/>
+    <rdfs:label xml:lang="en">Single Periodic Binning</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isExactBoundingRegionOf">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isExactBoundingRegionOf"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isExactBoundingRegionOf"/>
+    <rdfs:label xml:lang="en">is exact bounding region of</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isBaselineOf">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isBaselineOf"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isBaselineOf"/>
+    <rdfs:label xml:lang="en">is baseline of</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/BoundedDimensionalSpace">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/BoundedDimensionalSpace"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/BoundedDimensionalSpace"/>
+    <rdfs:label xml:lang="en">Bounded Dimensional Space</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isAvailableDataFormatOf">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isAvailableDataFormatOf"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isAvailableDataFormatOf"/>
+    <rdfs:label xml:lang="en">is available data format of</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isComponentVariableOf">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isComponentVariableOf"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isComponentVariableOf"/>
+    <rdfs:label xml:lang="en">is component variable of</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/RelativeAnomaly">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/RelativeAnomaly"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/RelativeAnomaly"/>
+    <rdfs:label xml:lang="en">Relative Anomaly</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasBaselineRegion">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasBaselineRegion"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasBaselineRegion"/>
+    <rdfs:label xml:lang="en">has baseline region</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/AbsoluteAnomaly">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/AbsoluteAnomaly"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/AbsoluteAnomaly"/>
+    <rdfs:label xml:lang="en">Absolute Anomaly</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasSuggestedQuantization">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasSuggestedQuantization"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasSuggestedQuantization"/>
+    <rdfs:label xml:lang="en">has suggested quantization</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isDiscretizationFor">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isQuantizationAdoptedBy"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isQuantizationAdoptedBy"/>
+    <rdfs:label xml:lang="en">is discretization for (deprecated)</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://w3id.org/hacid/onto/data/hasStartDateTime">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasStartDateTime"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasStartDateTime"/>
+    <rdfs:label xml:lang="en">has start date-time</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isResolutionOf">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isResolutionOf"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isResolutionOf"/>
+    <rdfs:label xml:lang="en">is resolution of</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://w3id.org/hacid/onto/data/hasOffsetValue">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasOffsetValue"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasOffsetValue"/>
+    <rdfs:label xml:lang="en">has offset value</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/RegularPointSampling">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/RegularPointSampling"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/RegularPointSampling"/>
+    <rdfs:label xml:lang="en">Regular Point Sampling</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/PointSampling">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/PointSampling"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/PointSampling"/>
+    <rdfs:label xml:lang="en">Point Sampling</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasPeriod">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasPeriod"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasPeriod"/>
+    <rdfs:label xml:lang="en">has period</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://w3id.org/hacid/onto/data/hasURL">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasURL"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasURL"/>
+    <rdfs:label xml:lang="en">has URL</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/specifiesVariableSpecializationFor">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/specifiesVariableSpecializationFor"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/specifiesVariableSpecializationFor"/>
+    <rdfs:label xml:lang="en">specifies variable specialization for</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasInPeriodResolution">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasInPeriodResolution"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasInPeriodResolution"/>
+    <rdfs:label xml:lang="en">has in period resolution</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isPeriodOf">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isPeriodOf"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isPeriodOf"/>
+    <rdfs:label xml:lang="en">is period of</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasVariableDerivedFrom">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasVariableDerivedFrom"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasVariableDerivedFrom"/>
+    <rdfs:label xml:lang="en">has derived-from variable</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isBoundingRegionOf">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isBoundingRegionOf"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isBoundingRegionOf"/>
+    <rdfs:label xml:lang="en">is bounding region of</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isVariableAggregatedBy">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isVariableAggregatedBy"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isVariableAggregatedBy"/>
+    <rdfs:label xml:lang="en">is variable aggregated by</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/RandomVariable">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/RandomVariable"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/RandomVariable"/>
+    <rdfs:label xml:lang="en">Random Variable</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/FiniteDimensionalSpace">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/FiniteDimensionalSpace"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/FiniteDimensionalSpace"/>
+    <rdfs:label xml:lang="en">Finite Dimensional Space</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/DeterministicVariable">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/DeterministicVariable"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/DeterministicVariable"/>
+    <rdfs:label xml:lang="en">Deterministic Variable</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/VariableSpecialization">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/VariableSpecialization"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/VariableSpecialization"/>
+    <rdfs:label xml:lang="en">Variable Specialization</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasAnomaly">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasAnomaly"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasAnomaly"/>
+    <rdfs:label xml:lang="en">has anomaly</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://w3id.org/hacid/onto/data/hasPeriodValue">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasPeriodValue"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasPeriodValue"/>
+    <rdfs:label xml:lang="en">has period value</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/Continuum">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/Continuum"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/Continuum"/>
+    <rdfs:label xml:lang="en">Continuum</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/dependsOnVariable">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/dependsOnVariable"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/dependsOnVariable"/>
+    <rdfs:label xml:lang="en">depends on variable</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasRescaledVersion">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasRescaledVersion"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasRescaledVersion"/>
+    <rdfs:label xml:lang="en">has rescaled version</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/Quantization">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/Quantization"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/Quantization"/>
+    <rdfs:label xml:lang="en">Quantization</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/DimensionalSpace">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/DimensionalSpace"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/DimensionalSpace"/>
+    <rdfs:label xml:lang="en">Dimensional Space</rdfs:label>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="https://w3id.org/hacid/onto/data/hasPointValue">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasPointValue"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasPointValue"/>
+    <rdfs:label xml:lang="en">has point value</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://w3id.org/hacid/onto/data/hasInPeriodResolutionValue">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasInPeriodResolutionValue"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasInPeriodResolutionValue"/>
+    <rdfs:label xml:lang="en">has in period resolution value</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isSelectedRegionFor">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isSelectedRegionFor"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isSelectedRegionFor"/>
+    <rdfs:label xml:lang="en">is selected region for</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isDataSerializationOf">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isDataSerializationOf"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isDataSerializationOf"/>
+    <rdfs:label xml:lang="en">is data serialization of</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/Anomaly">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/Anomaly"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/Anomaly"/>
+    <rdfs:label xml:lang="en">Anomaly</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/Instant">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/Instant"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/Instant"/>
+    <rdfs:label xml:lang="en">Instant</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/StandardizedAnomaly">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/StandardizedAnomaly"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/StandardizedAnomaly"/>
+    <rdfs:label xml:lang="en">Standardized Anomaly</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/Sampling">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/PointSampling"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/PointSampling"/>
+    <rdfs:label xml:lang="en">Sampling (deprecated)</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasVariableSpecialization">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasVariableSpecialization"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasVariableSpecialization"/>
+    <rdfs:label xml:lang="en">has variable specialization</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isOutputOf">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isOutputOf"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isOutputOf"/>
+    <rdfs:label xml:lang="en">is output of</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/DataSource">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/DataSource"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/DataSource"/>
+    <rdfs:label xml:lang="en">Data Source</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/DataGeneratingProcess">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/DataGeneratingProcess"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/DataGeneratingProcess"/>
+    <rdfs:label xml:lang="en">Data Generating Process</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasVariableSpecializationAsComponentOf">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasVariableSpecializationAsComponentOf"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasVariableSpecializationAsComponentOf"/>
+    <rdfs:label xml:lang="en">has variable specialization as component of</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/Binning">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/Binning"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/Binning"/>
+    <rdfs:label xml:lang="en">Binning</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasApproximateBoundingRegion">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasApproximateBoundingRegion"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasApproximateBoundingRegion"/>
+    <rdfs:label xml:lang="en">has approximate bounding region</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isRescaledVersionOfVariable">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isRescaledVersionOfVariable"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isRescaledVersionOfVariable"/>
+    <rdfs:label xml:lang="en">is rescaled version of variable</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/SingleBinBinning">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/SingleBinBinning"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/SingleBinBinning"/>
+    <rdfs:label xml:lang="en">Single-Bin Binning</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/Region">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/Region"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/Region"/>
+    <rdfs:label xml:lang="en">Region</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isOffsetOf">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isOffsetOf"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isOffsetOf"/>
+    <rdfs:label xml:lang="en">is offset of</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/basedOnDimensionalSpace">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/basedOnDimensionalSpace"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/basedOnDimensionalSpace"/>
+    <rdfs:label xml:lang="en">based on dimensional space</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isAggregationDefinedFor">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isAggregationDefinedFor"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isAggregationDefinedFor"/>
+    <rdfs:label xml:lang="en">is aggregation defined for</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/definesAggregation">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/definesAggregation"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/definesAggregation"/>
+    <rdfs:label xml:lang="en">defines aggregation</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasAvailableDataFormat">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasAvailableDataFormat"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasAvailableDataFormat"/>
+    <rdfs:label xml:lang="en">has available data format</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/AggregationSpecification">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/AggregationSpecification"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/AggregationSpecification"/>
+    <rdfs:label xml:lang="en">Aggregation Specification</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasOffset">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasOffset"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasOffset"/>
+    <rdfs:label xml:lang="en">has offset</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/GeodeticPoint">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/GeodeticPoint"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/GeodeticPoint"/>
+    <rdfs:label xml:lang="en">Geodetic Point</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/IndependentVariable">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/IndependentVariable"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/IndependentVariable"/>
+    <rdfs:label xml:lang="en">Independent Variable</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/Variable">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/Variable"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/Variable"/>
+    <rdfs:label xml:lang="en">Variable</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/Sample">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/Sample"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/Sample"/>
+    <rdfs:label xml:lang="en">Sample</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isProbabilisticRepresentationOf">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isProbabilisticRepresentationOf"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isProbabilisticRepresentationOf"/>
+    <rdfs:label xml:lang="en">is probabilistic representation of</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/IntervalSampling">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/RegularPointSampling"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/RegularPointSampling"/>
+    <rdfs:label xml:lang="en">Interval Sampling (deprecated)</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/DerivedVariable">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/DerivedVariable"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/DerivedVariable"/>
+    <rdfs:label xml:lang="en">Derived Variable</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isSuggestedQuantizationFor">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isSuggestedQuantizationFor"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isSuggestedQuantizationFor"/>
+    <rdfs:label xml:lang="en">is suggested quantization for</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasBoundingRegion">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasBoundingRegion"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasBoundingRegion"/>
+    <rdfs:label xml:lang="en">has bounding region</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isAnomalyOf">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isAnomalyOf"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isAnomalyOf"/>
+    <rdfs:label xml:lang="en">is anomaly of</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isSpecializedAccordingTo">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isSpecializedAccordingTo"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isSpecializedAccordingTo"/>
+    <rdfs:label xml:lang="en">is specialized according to</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasExactResolution">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasExactResolution"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasExactResolution"/>
+    <rdfs:label xml:lang="en">has exact resolution</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isExactResolutionOf">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isExactResolutionOf"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isExactResolutionOf"/>
+    <rdfs:label xml:lang="en">is exact resolution of</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasOppositeValueOf">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasOppositeValueOf"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasOppositeValueOf"/>
+    <rdfs:label xml:lang="en">has opposite value of</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasDependentOnVariable">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasDependentOnVariable"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasDependentOnVariable"/>
+    <rdfs:label xml:lang="en">has dependent-on variable</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasDiscretization">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/adoptsQuantization"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/adoptsQuantization"/>
+    <rdfs:label xml:lang="en">has discretization (deprecated)</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isDistributionRepresentationOf">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isDistributionRepresentationOf"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isDistributionRepresentationOf"/>
+    <rdfs:label xml:lang="en">is distribution representation of</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasValuesOn">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasValuesOn"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasValuesOn"/>
+    <rdfs:label xml:lang="en">has values on</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isBasisOfDimensionalSpace">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isBasisOfDimensionalSpace"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isBasisOfDimensionalSpace"/>
+    <rdfs:label xml:lang="en">is basis of dimensional space</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://w3id.org/hacid/onto/data/hasEndDateTime">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasEndDateTime"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasEndDateTime"/>
+    <rdfs:label xml:lang="en">has end date-time</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasInput">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasInput"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasInput"/>
+    <rdfs:label xml:lang="en">has input</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isSpecializationOn">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isSpecializationOn"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isSpecializationOn"/>
+    <rdfs:label xml:lang="en">is specialization on</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/GeodeticRegion">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/GeodeticRegion"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/GeodeticRegion"/>
+    <rdfs:label xml:lang="en">Geodetic Region</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasComponentVariable">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasComponentVariable"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasComponentVariable"/>
+    <rdfs:label xml:lang="en">has component variable</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isInputOf">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isInputOf"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isInputOf"/>
+    <rdfs:label xml:lang="en">is input of</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/DataTransformation">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/DataTransformation"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/DataTransformation"/>
+    <rdfs:label xml:lang="en">Data Transformation</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/DataConsumingProcess">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/DataConsumingProcess"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/DataConsumingProcess"/>
+    <rdfs:label xml:lang="en">Data Consuming Process</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/isQuantizationAdoptedBy">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/isQuantizationAdoptedBy"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/isQuantizationAdoptedBy"/>
+    <rdfs:label xml:lang="en">is quantization adopted by</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasBaseline">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/hasBaseline"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/hasBaseline"/>
+    <rdfs:label xml:lang="en">has baseline</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/Dataset">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/Dataset"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/Dataset"/>
+    <rdfs:label xml:lang="en">Dataset</rdfs:label>
+  </owl:Class>
+</rdf:RDF>

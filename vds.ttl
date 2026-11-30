@@ -1,0 +1,1311 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix vds: <https://w3id.org/vds/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dcterms:created a owl:AnnotationProperty .
+
+dcterms:creator a owl:AnnotationProperty .
+
+dcterms:license a owl:AnnotationProperty .
+
+dcterms:modified a owl:AnnotationProperty .
+
+dcterms:replaces a owl:AnnotationProperty .
+
+dcterms:title a owl:AnnotationProperty .
+
+vann:preferredNamespacePrefix a owl:AnnotationProperty .
+
+vann:preferredNamespaceUri a owl:AnnotationProperty .
+
+prov:wasDerivedFrom a owl:AnnotationProperty .
+
+prov:wasRevisionOf a owl:AnnotationProperty .
+
+vds:AbsoluteAnomaly a owl:Class ;
+    rdfs:label "Absolute Anomaly"@en ;
+    rdfs:comment "An anomaly whose values are the differences x − b between the values x of the variable and the corresponding values b of the baseline (e.g., a temperature anomaly in K, or the excess mortality as number of deaths)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:Anomaly ;
+    owl:disjointWith vds:RelativeAnomaly,
+        vds:StandardizedAnomaly .
+
+vds:Continuum a owl:Class ;
+    rdfs:label "Continuum"@en ;
+    rdfs:comment "A continuous dimensional space."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:DimensionalSpace ;
+    owl:disjointWith vds:DiscreteDimensionalSpace .
+
+vds:CumulativeDistributionFunction a owl:Class ;
+    rdfs:label "Cumulative Distribution Function"@en ;
+    rdfs:comment "The cumulative distribution function (CDF) of a random variable X: a deterministic variable that depends on a variable x with values on the dimensional space of X and takes as value the probability P(X ≤ x), in [0, 1]. If X depends on other variables, the CDF depends on them too (conditional distribution)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:DependentVariable,
+        vds:DistributionRepresentation .
+
+vds:DataTransformation a owl:Class ;
+    rdfs:label "Data Transformation"@en ;
+    rdfs:comment "A process that gets some data as input and produces some data as output."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:DataConsumingProcess,
+        vds:DataGeneratingProcess .
+
+vds:GeodeticPoint a owl:Class ;
+    rdfs:label "Geodetic Point"@en ;
+    rdfs:comment "A point in a geodetic dimensional space, i.e. a geographic location of the Earth surface."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf geo:Geometry,
+        vds:Point .
+
+vds:GeodeticRegion a owl:Class ;
+    rdfs:label "Geodetic Region"@en ;
+    rdfs:comment "A region in a geodetic dimensional space, i.e. a geographic area of the Earth surface (e.g., the area of a country)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf geo:Geometry,
+        vds:Region .
+
+vds:Instant a owl:Class ;
+    rdfs:label "Instant"@en ;
+    rdfs:comment "An instant in time, i.e. a point in a temporal dimensional space."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:Point .
+
+vds:PeriodicRegion a owl:Class ;
+    rdfs:label "Periodic Region"@en ;
+    rdfs:comment "A region made of the parts of a continuum that are at the same position in every period of a periodic binning (e.g., all the Januaries)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:Region .
+
+vds:ProbabilityDensityFunction a owl:Class ;
+    rdfs:label "Probability Density Function"@en ;
+    rdfs:comment "The probability density function (PDF) of a continuous random variable X: a deterministic variable that depends on a variable x with values on the dimensional space of X and takes as value the probability density of X at x. If X depends on other variables, the PDF depends on them too (conditional distribution)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:DependentVariable,
+        vds:DistributionRepresentation .
+
+vds:ProbabilityMassFunction a owl:Class ;
+    rdfs:label "Probability Mass Function"@en ;
+    rdfs:comment "The probability mass function (PMF) of a discrete random variable X: a deterministic variable that depends on a variable x with values on the dimensional space of X and takes as value the probability P(X = x), in [0, 1]. If X depends on other variables, the PMF depends on them too (conditional distribution)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:DependentVariable,
+        vds:DistributionRepresentation .
+
+vds:QuantileFunction a owl:Class ;
+    rdfs:label "Quantile Function"@en ;
+    rdfs:comment "The quantile function of a random variable X (the generalized inverse of its cumulative distribution function): a deterministic variable that depends on a probability level p in (0, 1) and takes as value the corresponding quantile of X, on the dimensional space of X (e.g., the median for p = 0.5). If X depends on other variables, the quantile function depends on them too (conditional distribution)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:DependentVariable,
+        vds:DistributionRepresentation .
+
+vds:RegularPeriodicBinning a owl:Class ;
+    rdfs:label "Regular Periodic Binning"@en ;
+    rdfs:comment "A periodic binning whose bins all have the same size inside each period, which is the in-period resolution (e.g., the 24 hours of the day)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:PeriodicBinning,
+        vds:RegularBinning .
+
+vds:RegularPointSampling a owl:Class ;
+    rdfs:label "Regular Point Sampling"@en ;
+    rdfs:comment "A point sampling whose points are evenly spaced, i.e. separated by a fixed interval, which is the resolution of the sampling (e.g., one sample every hour)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:PointSampling .
+
+vds:Sample a owl:Class ;
+    rdfs:label "Sample"@en ;
+    rdfs:comment "A set of realizations of a random variable X (e.g., the members of an ensemble of model runs, or Monte Carlo draws): a deterministic variable that depends on a variable identifying the realizations and takes values on the dimensional space of X. If X depends on other variables, the sample depends on them too. It is a partial representation of the probability distribution of X (an empirical distribution). Not to be confused with vds:PointSampling, which is a quantization of a continuum."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:DependentVariable,
+        vds:DistributionRepresentation .
+
+vds:SimpleRegularBinning a owl:Class ;
+    rdfs:label "Simple Regular Binning"@en ;
+    rdfs:comment "A regular binning that is not periodic: bins of the same size follow one another along the whole dimensional space (e.g., consecutive days)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:RegularBinning .
+
+vds:SingleBinBinning a owl:Class ;
+    rdfs:label "Single-Bin Binning"@en ;
+    rdfs:comment "A degenerate partitioning of a dimensional space, such that it is composed of one single region encompassing the whole dimensional space."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:Binning,
+        vds:ConstantDimensionalSpace .
+
+vds:SinglePeriodicBinning a owl:Class ;
+    rdfs:label "Single Periodic Binning"@en ;
+    rdfs:comment "A periodic binning with a single bin in each period."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:PeriodicBinning .
+
+vds:adoptsQuantization a owl:ObjectProperty ;
+    rdfs:label "adopts quantization"@en ;
+    rdfs:comment "Associates a discrete dimensional space (based on a continuum) with the quantization it adopts, i.e. the discretization of the continuum of which it is a restriction (e.g., the daily time steps of 2024 adopt the quantization of time in daily bins)."@en ;
+    rdfs:domain vds:DiscreteDimensionalSpace ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Quantization ;
+    rdfs:subPropertyOf vds:basedOnDimensionalSpace ;
+    owl:inverseOf vds:isQuantizationAdoptedBy .
+
+vds:aggregatesVariable a owl:ObjectProperty ;
+    rdfs:label "aggregates variable"@en ;
+    rdfs:comment "Associates an aggregation specification with each variable whose values will be grouped by the aggregation."@en ;
+    rdfs:domain vds:AggregationSpecification ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Variable ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    owl:inverseOf vds:isVariableAggregatedBy .
+
+vds:containsRegion a owl:ObjectProperty ;
+    rdfs:label "contains region"@en ;
+    rdfs:comment "Associates a dimensional space with a region of that dimensional space, i.e. any region that is contained and representable in that dimensional space (use vds:hasRegionValue to directly associate a literal)."@en ;
+    rdfs:domain vds:DimensionalSpace ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Region ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    owl:inverseOf vds:isRegionOf .
+
+vds:definesAggregation a owl:ObjectProperty ;
+    rdfs:label "defines aggregation"@en ;
+    rdfs:comment "Associates a dependent variable with an aggregation specification, when the value of such variable is obtained performing one or more aggregations. The aggregation specification is in turn associated with the variables whose values will be grouped by the aggregation and optionally with a set of suggested quantizations used for such groupings."@en ;
+    rdfs:domain vds:DependentVariable ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:AggregationSpecification ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    owl:inverseOf vds:isAggregationDefinedFor .
+
+vds:hasAnomaly a owl:ObjectProperty ;
+    rdfs:label "has anomaly"@en ;
+    rdfs:comment "Associates a variable with an anomaly of it."@en ;
+    rdfs:domain vds:Variable ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Anomaly ;
+    rdfs:subPropertyOf vds:hasVariableDerivedFrom ;
+    owl:inverseOf vds:isAnomalyOf .
+
+vds:hasApproximateBoundingRegion a owl:ObjectProperty ;
+    rdfs:label "has approximate bounding region"@en ;
+    rdfs:comment "Associates a dimensional space with a region (possibly defined on a more generic dimensional space) which approximates the dimensional space bounding: i.e., the extension of the dimensional space matches with the region within some (possibly but non necessarily specified) error."@en ;
+    rdfs:domain vds:DimensionalSpace ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Region ;
+    rdfs:subPropertyOf vds:hasApproximateRegion,
+        vds:hasBoundingRegion ;
+    owl:inverseOf vds:isApproximateBoundingRegionOf .
+
+vds:hasApproximateResolution a owl:ObjectProperty ;
+    rdfs:label "has approximate resolution"@en ;
+    rdfs:comment "Associates a quantization with its approximate resolution."@en ;
+    rdfs:domain vds:Quantization ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subPropertyOf vds:hasApproximateRegion,
+        vds:hasResolution ;
+    owl:inverseOf vds:isApproximateResolutionOf .
+
+vds:hasAvailableDataFormat a owl:ObjectProperty ;
+    rdfs:label "has available data format"@en ;
+    rdfs:comment "Associates a data source with a data format in which the data is available."@en ;
+    rdfs:domain vds:DataSource ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:DataFormat ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    owl:inverseOf vds:isAvailableDataFormatOf .
+
+vds:hasBaselineRegion a owl:ObjectProperty ;
+    rdfs:label "has baseline region"@en ;
+    rdfs:comment "Associates an anomaly with a region selected for computing its baseline, typically the baseline period (e.g., 1981-2010 for a climatology), but possibly also, e.g., a spatial region. It is a shortcut for the chain vds:hasBaseline o vds:isSpecializedAccordingTo o vds:hasSelectedRegion, i.e. the regions selected by the specialization of the baseline variable, and it can be used when the baseline is not modelled explicitly."@en ;
+    rdfs:domain vds:Anomaly ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Region ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    owl:inverseOf vds:isBaselineRegionOf ;
+    owl:propertyChainAxiom ( vds:hasBaseline vds:isSpecializedAccordingTo vds:hasSelectedRegion ) .
+
+vds:hasDataSerialization a owl:ObjectProperty ;
+    rdfs:label "has data serialization"@en ;
+    rdfs:comment "Associates a dataset with a data source that offers one or more serializations of such dataset."@en ;
+    rdfs:domain vds:Dataset ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:DataSource ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    owl:inverseOf vds:isDataSerializationOf .
+
+vds:hasDistributionRepresentation a owl:ObjectProperty ;
+    rdfs:label "has distribution representation"@en ;
+    rdfs:comment "Associates a random variable with a deterministic variable that represents, fully or partially, its probability distribution (e.g., its probability density function or its cumulative distribution function)."@en ;
+    rdfs:domain vds:RandomVariable ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:DeterministicVariable ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    owl:inverseOf vds:isDistributionRepresentationOf .
+
+vds:hasEndDateTime a owl:DatatypeProperty ;
+    rdfs:label "has end date-time"@en ;
+    rdfs:comment "Associates a temporal region (which happens to be an interval) with its end date time."@en ;
+    rdfs:domain vds:TemporalRegion ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf dul:hasIntervalDate .
+
+vds:hasExactBoundingRegion a owl:ObjectProperty ;
+    rdfs:label "has exact bounding region"@en ;
+    rdfs:comment "Associates a dimensional space with a region (possibly defined on a more generic dimensional space) which bounds exactly the dimensional space: i.e., the extension of the dimensional space matches with the region."@en ;
+    rdfs:domain vds:DimensionalSpace ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Region ;
+    rdfs:subPropertyOf vds:hasBoundingRegion,
+        vds:hasExactRegion ;
+    owl:inverseOf vds:isExactBoundingRegionOf .
+
+vds:hasExactResolution a owl:ObjectProperty ;
+    rdfs:label "has exact resolution"@en ;
+    rdfs:comment "Associates a quantization with its exact resolution."@en ;
+    rdfs:domain vds:Quantization ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subPropertyOf vds:hasExactRegion,
+        vds:hasResolution ;
+    owl:inverseOf vds:isExactResolutionOf .
+
+vds:hasInPeriodResolution a owl:ObjectProperty ;
+    rdfs:label "has in period resolution"@en ;
+    rdfs:comment "Associates a periodic binning with the resolution adopted inside each period (to associate a literal resource use vds:hasInPeriodResolutionValue)."@en ;
+    rdfs:domain vds:PeriodicBinning ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subPropertyOf dul:hasRegion ;
+    owl:inverseOf vds:isInPeriodResolutionOf .
+
+vds:hasInPeriodResolutionValue a owl:DatatypeProperty ;
+    rdfs:label "has in period resolution value"@en ;
+    rdfs:comment "Associates a periodic binning with the resolution adopted inside each period (to associate a non-literal resource use vds:hasInPeriodResolution)."@en ;
+    rdfs:domain vds:PeriodicBinning ;
+    rdfs:isDefinedBy <https://w3id.org/vds> .
+
+vds:hasInput a owl:ObjectProperty ;
+    rdfs:label "has input"@en ;
+    rdfs:comment "Associates a data consuming process with a dataset used as input."@en ;
+    rdfs:domain vds:DataConsumingProcess ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Dataset ;
+    rdfs:subPropertyOf dul:hasParticipant ;
+    owl:inverseOf vds:isInputOf .
+
+vds:hasOffset a owl:ObjectProperty ;
+    rdfs:label "has offset"@en ;
+    rdfs:comment "Optionally associates a quantization with an offset in respect to the given reference frame (to associate directly a literal use vds:hasOffsetValue)."@en ;
+    rdfs:domain vds:Quantization ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subPropertyOf dul:hasRegion ;
+    owl:inverseOf vds:isOffsetOf .
+
+vds:hasOffsetValue a owl:DatatypeProperty ;
+    rdfs:label "has offset value"@en ;
+    rdfs:comment "Optionally associates a quantization with an offset in respect to the given reference frame (to associate a non-literal resource use vds:hasOffset)."@en ;
+    rdfs:domain vds:Quantization ;
+    rdfs:isDefinedBy <https://w3id.org/vds> .
+
+vds:hasOutput a owl:ObjectProperty ;
+    rdfs:label "has output"@en ;
+    rdfs:comment "Associates a data generating process with a dataset obtained as output."@en ;
+    rdfs:domain vds:DataGeneratingProcess ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Dataset ;
+    rdfs:subPropertyOf dul:hasParticipant ;
+    owl:inverseOf vds:isOutputOf .
+
+vds:hasPeriod a owl:ObjectProperty ;
+    rdfs:label "has period"@en ;
+    rdfs:comment "Associates a periodic regular grid with its period (to associate directly a literal use vds:hasPeriodValue)."@en ;
+    rdfs:domain vds:PeriodicBinning ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subPropertyOf dul:hasRegion ;
+    owl:inverseOf vds:isPeriodOf .
+
+vds:hasPeriodValue a owl:DatatypeProperty ;
+    rdfs:label "has period value"@en ;
+    rdfs:comment "Associates a periodic binning with its period (to associate a non-literal resource use vds:hasPeriod)."@en ;
+    rdfs:domain vds:PeriodicBinning ;
+    rdfs:isDefinedBy <https://w3id.org/vds> .
+
+vds:hasPoint a owl:ObjectProperty ;
+    rdfs:label "has point"@en ;
+    rdfs:comment "Associates a dimensional space with a point of that dimensional space, i.e. any point that is contained and representable in that dimensional space (use vds:hasPointValue to directly associate a literal)."@en ;
+    rdfs:domain vds:DimensionalSpace ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Point ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    owl:inverseOf vds:isPointOf .
+
+vds:hasPointValue a owl:DatatypeProperty ;
+    rdfs:label "has point value"@en ;
+    rdfs:comment "Associates a dimensional space with a point of that dimensional space, i.e. any point that is contained and representable in that dimensional space, directly expressed as literal (use vds:hasPoint to associate a non-literal resource)."@en ;
+    rdfs:domain vds:DimensionalSpace ;
+    rdfs:isDefinedBy <https://w3id.org/vds> .
+
+vds:hasProbabilisticRepresentation a owl:ObjectProperty ;
+    rdfs:label "has probabilistic representation"@en ;
+    rdfs:comment "Associates a deterministic variable with a distribution representation of its random version (e.g., an ensemble of projections of a climate variable), without the need to model the random version explicitly."@en ;
+    rdfs:domain vds:DeterministicVariable ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:DistributionRepresentation ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    owl:inverseOf vds:isProbabilisticRepresentationOf .
+
+vds:hasRandomVersion a owl:ObjectProperty ;
+    rdfs:label "has random version"@en ;
+    rdfs:comment "Associates a deterministic variable with a random variable that is its random counterpart, i.e. a variable with the same meaning whose value is not fully determined but is described by a probability distribution."@en ;
+    rdfs:domain vds:DeterministicVariable ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:RandomVariable ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    owl:inverseOf vds:isRandomVersionOf .
+
+vds:hasReferencePoint a owl:ObjectProperty ;
+    rdfs:label "has reference point"@en ;
+    rdfs:comment "Associates a dimensional space with a point that is used as reference to identify the points of the dimensional space (e.g., the North Pole for geodetic coordinates on Earth)."@en ;
+    rdfs:domain vds:DimensionalSpace ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Point ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    owl:inverseOf vds:isReferencePointOf .
+
+vds:hasRegionValue a owl:DatatypeProperty ;
+    rdfs:label "has region value"@en ;
+    rdfs:comment "Associates a dimensional space with a region of that dimensional space, i.e. any region that is contained and representable in that dimensional space, directly expressed as literal (use vds:containsRegion to associate a non-literal resource)."@en ;
+    rdfs:domain vds:DimensionalSpace ;
+    rdfs:isDefinedBy <https://w3id.org/vds> .
+
+vds:hasRescaledVersion a owl:ObjectProperty ;
+    rdfs:label "has rescaled version"@en ;
+    rdfs:comment "Associates a variable with a rescaled version of it."@en ;
+    rdfs:domain vds:Variable ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:DerivedVariable ;
+    rdfs:subPropertyOf vds:hasVariableDerivedFrom ;
+    owl:inverseOf vds:isRescaledVersionOfVariable .
+
+vds:hasResolutionValue a owl:DatatypeProperty ;
+    rdfs:label "has resolution value"@en ;
+    rdfs:comment "Associates a quantization with its resolution (to associate a non-literal resource use vds:hasResolution)."@en ;
+    rdfs:domain vds:Quantization ;
+    rdfs:isDefinedBy <https://w3id.org/vds> .
+
+vds:hasStartDateTime a owl:DatatypeProperty ;
+    rdfs:label "has start date-time"@en ;
+    rdfs:comment "Associates a temporal region (which happens to be an interval) with its start date time."@en ;
+    rdfs:domain vds:TemporalRegion ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf dul:hasIntervalDate .
+
+vds:hasSubDimensionalSpace a owl:ObjectProperty ;
+    rdfs:label "has sub dimensional space"@en ;
+    rdfs:comment "Associates a dimensional space with another dimensional space that is a projection of the first one, by selecting specific components (e.g., time is a subdimensional space of spacetime)."@en ;
+    rdfs:domain vds:DimensionalSpace ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:DimensionalSpace ;
+    rdfs:subPropertyOf vds:hasComponentVariable ;
+    owl:inverseOf vds:isSubDimensionalSpaceOf .
+
+vds:hasSuggestedQuantization a owl:ObjectProperty ;
+    rdfs:label "has suggested quantization"@en ;
+    rdfs:comment "Associates an aggregation specification with a quantization which is suggested for that aggregation."@en ;
+    rdfs:domain vds:AggregationSpecification ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Quantization ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    owl:inverseOf vds:isSuggestedQuantizationFor .
+
+vds:hasURL a owl:DatatypeProperty ;
+    rdfs:label "has URL"@en ;
+    rdfs:comment "Associates a data source with the URL at which it can be accessed."@en ;
+    rdfs:domain vds:DataSource ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range xsd:anyURI .
+
+vds:hasUnitOfMeasure a owl:ObjectProperty ;
+    rdfs:label "has unit of measure"@en,
+        "ha unità di misura"@it ;
+    rdfs:comment "Property that links an object that can be measured to its corresponding unit of measure."@en,
+        "Proprietà che collega un oggetto misurabile alla sua unità di misura corrispondente."@it ;
+    rdfs:domain dul:Entity ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range dul:UnitOfMeasure ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    owl:inverseOf vds:isUnitOfMeasureOf ;
+    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/hasUnitOfMeasure> .
+
+vds:isConstrainedVariableIn a owl:ObjectProperty ;
+    rdfs:label "is constrained variable in"@en ;
+    rdfs:comment "Associates an independent variable with a variable specialization specification in which that variable is constrained."@en ;
+    rdfs:domain vds:IndependentVariable ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:VariableSpecialization ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    owl:inverseOf vds:isSpecializationOn .
+
+vds:isEquivalentTo a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "is equivalent to"@en ;
+    rdfs:comment "Associates two variables that are mathematically equivalent, i.e. they always have the same value."@en ;
+    rdfs:domain vds:Variable ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Variable ;
+    rdfs:subPropertyOf vds:isLinearTransformationOf ;
+    owl:propertyChainAxiom ( vds:hasOppositeValueOf vds:hasOppositeValueOf ) .
+
+vds:ConstantDimensionalSpace a owl:Class ;
+    rdfs:label "Constant Dimensional Space"@en ;
+    rdfs:comment "A degenerate dimensional space consisting of a single value."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:DiscreteDimensionalSpace .
+
+vds:FiniteDimensionalSpace a owl:Class ;
+    rdfs:label "Finite Dimensional Space"@en ;
+    rdfs:comment "A finite dimensional space, i.e. a dimensional space that is both discrete and bounded."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:BoundedDimensionalSpace,
+        vds:DiscreteDimensionalSpace,
+        vds:FiniteVariable ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( vds:BoundedDimensionalSpace vds:DiscreteDimensionalSpace ) ] .
+
+vds:PointSampling a owl:Class ;
+    rdfs:label "Point Sampling"@en ;
+    rdfs:comment "A quantization that discretizes a continuum by selecting a set of its points (e.g., the hourly instants of a temporal continuum). Not to be confused with vds:Sample, which is a set of realizations of a random variable."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:Quantization .
+
+vds:RelativeAnomaly a owl:Class ;
+    rdfs:label "Relative Anomaly"@en ;
+    rdfs:comment "An anomaly whose values are the differences between the values x of the variable and the corresponding values b of the baseline, relative to the baseline, i.e. (x − b) / b (e.g., a precipitation anomaly expressed as a percentage)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:Anomaly ;
+    owl:disjointWith vds:StandardizedAnomaly .
+
+vds:basedOnDimensionalSpace a owl:ObjectProperty ;
+    rdfs:label "based on dimensional space"@en ;
+    rdfs:comment "Associates a dimensional space to another dimensional space it is based on, e.g., by structuring or specializing it."@en ;
+    rdfs:domain vds:DimensionalSpace ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:DimensionalSpace ;
+    rdfs:subPropertyOf vds:isSpecializationOfVariable ;
+    owl:inverseOf vds:isBasisOfDimensionalSpace .
+
+vds:dependsOnVariable a owl:ObjectProperty ;
+    rdfs:label "depends on variable"@en ;
+    rdfs:comment "Associates a dependent variable with a variable it depends on."@en ;
+    rdfs:domain vds:DependentVariable ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Variable ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    owl:inverseOf vds:hasDependentOnVariable .
+
+vds:hasBaseline a owl:ObjectProperty ;
+    rdfs:label "has baseline"@en ;
+    rdfs:comment "Associates an anomaly with the variable providing the baseline with respect to which the anomaly is computed (e.g., the climatology of the variable over a reference period)."@en ;
+    rdfs:domain vds:Anomaly ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Variable ;
+    rdfs:subPropertyOf vds:derivedFromVariable ;
+    owl:inverseOf vds:isBaselineOf .
+
+vds:hasComponentVariable a owl:ObjectProperty ;
+    rdfs:label "has component variable"@en ;
+    rdfs:comment "Associates a variable with a variable that is a part of the former as component (e.g., a variable with geodetic coordinates has the component variables corresponding to latitude and longitude)."@en ;
+    rdfs:domain vds:Variable ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:DerivedVariable ;
+    rdfs:subPropertyOf dul:hasComponent,
+        vds:hasVariableDerivedFrom,
+        vds:holdsSpecializationOfVariable ;
+    owl:inverseOf vds:isComponentVariableOf .
+
+vds:hasDependentOnVariable a owl:ObjectProperty ;
+    rdfs:label "has dependent-on variable"@en ;
+    rdfs:comment "Associates a variable with a dependent variable that depends on the former."@en ;
+    rdfs:domain vds:Variable ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:DependentVariable ;
+    rdfs:subPropertyOf dul:associatedWith .
+
+vds:hasLowerBoundary a owl:ObjectProperty ;
+    rdfs:label "has lower boundary"@en,
+        "ha estremo inferiore"@it ;
+    rdfs:comment "The relation between an Interval and the Region that is its lower boundary. In the linear case the lower boundary is the point where the interval begins, e.g. the start of a time interval or the minimum of a range of values; in a multi-dimensional space ordered component-wise it is the corner whose coordinates are all minimal, e.g. the south-west corner of a latitude-longitude bounding box."@en,
+        "La relazione tra un Interval e la Region che ne costituisce l'estremo inferiore. Nel caso lineare l'estremo inferiore è il punto in cui l'intervallo inizia, ad es. l'inizio di un intervallo di tempo o il minimo di un intervallo di valori; in uno spazio multidimensionale ordinato componente per componente è il vertice con tutte le coordinate minime, ad es. il vertice sud-ovest di un riquadro di latitudine e longitudine."@it ;
+    rdfs:domain vds:Interval ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range dul:Region ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    owl:inverseOf vds:isLowerBoundaryOf ;
+    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/hasLowerBoundary> .
+
+vds:hasSelectedRegion a owl:ObjectProperty ;
+    rdfs:label "has selected region"@en ;
+    rdfs:comment "Associates a variable specialization specification with the considered region."@en ;
+    rdfs:domain vds:VariableSpecialization ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Region ;
+    rdfs:subPropertyOf dul:parametrizes ;
+    owl:inverseOf vds:isSelectedRegionFor .
+
+vds:hasUpperBoundary a owl:ObjectProperty ;
+    rdfs:label "has upper boundary"@en,
+        "ha estremo superiore"@it ;
+    rdfs:comment "The relation between an Interval and the Region that is its upper boundary. In the linear case the upper boundary is the point where the interval ends, e.g. the end of a time interval or the maximum of a range of values; in a multi-dimensional space ordered component-wise it is the corner whose coordinates are all maximal, e.g. the north-east corner of a latitude-longitude bounding box."@en,
+        "La relazione tra un Interval e la Region che ne costituisce l'estremo superiore. Nel caso lineare l'estremo superiore è il punto in cui l'intervallo finisce, ad es. la fine di un intervallo di tempo o il massimo di un intervallo di valori; in uno spazio multidimensionale ordinato componente per componente è il vertice con tutte le coordinate massime, ad es. il vertice nord-est di un riquadro di latitudine e longitudine."@it ;
+    rdfs:domain vds:Interval ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range dul:Region ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    owl:inverseOf vds:isUpperBoundaryOf ;
+    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/hasUpperBoundary> .
+
+vds:hasVariableSpecialization a owl:ObjectProperty ;
+    rdfs:label "has variable specialization"@en ;
+    rdfs:comment "Associates a variable with a variable that is a specialization of the first variable (e.g., the atmospheric temperature on the sea surface is a specialization of the atmospheric temperature)."@en ;
+    rdfs:domain vds:Variable ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:DerivedVariable ;
+    rdfs:subPropertyOf vds:hasVariableDerivedFrom,
+        vds:hasVariableSpecializationAsComponentOf ;
+    owl:inverseOf vds:isSpecializationOfVariable .
+
+vds:isAggregationDefinedFor a owl:ObjectProperty ;
+    rdfs:label "is aggregation defined for"@en ;
+    rdfs:comment "Associates an aggregation specification with a dependent variable, when the value of such variable is obtained performing that specified aggregation."@en ;
+    rdfs:domain vds:AggregationSpecification ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:DependentVariable ;
+    rdfs:subPropertyOf dul:associatedWith .
+
+vds:isAnomalyOf a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is anomaly of"@en ;
+    rdfs:comment "Associates an anomaly with the variable of which it is the anomaly. Each anomaly is the anomaly of a single variable."@en ;
+    rdfs:domain vds:Anomaly ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Variable ;
+    rdfs:subPropertyOf vds:derivedFromVariable .
+
+vds:isApproximateBoundingRegionOf a owl:ObjectProperty ;
+    rdfs:label "is approximate bounding region of"@en ;
+    rdfs:comment "Associates a region with a dimensional space (possibly more specific than the one on which the region is defined) which is approximately bounded by the region: i.e., the extension of the dimensional space matches with the region within some (possibly but non necessarily specified) error."@en ;
+    rdfs:domain vds:Region ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:DimensionalSpace ;
+    rdfs:subPropertyOf vds:isApproximateRegionFor,
+        vds:isBoundingRegionOf .
+
+vds:isApproximateResolutionOf a owl:ObjectProperty ;
+    rdfs:label "is approximate resolution of"@en ;
+    rdfs:comment "Associates a resource with a quantization of which the resource is an approximate resolution."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Quantization ;
+    rdfs:subPropertyOf vds:isApproximateRegionFor,
+        vds:isResolutionOf .
+
+vds:isAvailableDataFormatOf a owl:ObjectProperty ;
+    rdfs:label "is available data format of"@en ;
+    rdfs:comment "Associates a data format with a data source that offers that format."@en ;
+    rdfs:domain vds:DataFormat ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:DataSource ;
+    rdfs:subPropertyOf dul:associatedWith .
+
+vds:isBaselineOf a owl:ObjectProperty ;
+    rdfs:label "is baseline of"@en ;
+    rdfs:comment "Associates a variable with an anomaly that is computed with respect to the baseline provided by the variable."@en ;
+    rdfs:domain vds:Variable ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Anomaly ;
+    rdfs:subPropertyOf vds:hasVariableDerivedFrom .
+
+vds:isBaselineRegionOf a owl:ObjectProperty ;
+    rdfs:label "is baseline region of"@en ;
+    rdfs:comment "Associates a region with an anomaly whose baseline is computed on that region."@en ;
+    rdfs:domain vds:Region ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Anomaly ;
+    rdfs:subPropertyOf dul:associatedWith .
+
+vds:isDataSerializationOf a owl:ObjectProperty ;
+    rdfs:label "is data serialization of"@en ;
+    rdfs:comment "Associates a data source with the dataset that is serialized by that source."@en ;
+    rdfs:domain vds:DataSource ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Dataset ;
+    rdfs:subPropertyOf dul:associatedWith .
+
+vds:isExactBoundingRegionOf a owl:ObjectProperty ;
+    rdfs:label "is exact bounding region of"@en ;
+    rdfs:comment "Associates a region with a dimensional space (possibly more specific than the one on which the region is defined) which is exactly bounded by the region: i.e., such that the extension of the dimensional space matches with the region."@en ;
+    rdfs:domain vds:Region ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:DimensionalSpace ;
+    rdfs:subPropertyOf vds:isBoundingRegionOf,
+        vds:isExactRegionFor .
+
+vds:isExactResolutionOf a owl:ObjectProperty ;
+    rdfs:label "is exact resolution of"@en ;
+    rdfs:comment "Associates a resource with a quantization of which the resource is the exact resolution."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Quantization ;
+    rdfs:subPropertyOf vds:isExactRegionFor,
+        vds:isResolutionOf .
+
+vds:isInPeriodResolutionOf a owl:ObjectProperty ;
+    rdfs:label "is in period resolution of"@en ;
+    rdfs:comment "Associates a resource with a periodic binning of which the resource is the resolution adopted inside each period."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:PeriodicBinning ;
+    rdfs:subPropertyOf dul:isRegionFor .
+
+vds:isInputOf a owl:ObjectProperty ;
+    rdfs:label "is input of"@en ;
+    rdfs:comment "Associates a dataset with a data consuming process that uses it."@en ;
+    rdfs:domain vds:Dataset ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:DataConsumingProcess ;
+    rdfs:subPropertyOf dul:isParticipantIn .
+
+vds:isLowerBoundaryOf a owl:ObjectProperty ;
+    rdfs:label "is lower boundary of"@en,
+        "è estremo inferiore di"@it ;
+    rdfs:comment "The relation between a Region and an Interval of which it is the lower boundary."@en,
+        "La relazione tra una Region e un Interval di cui costituisce l'estremo inferiore."@it ;
+    rdfs:domain dul:Region ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Interval ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/isLowerBoundaryOf> .
+
+vds:isOffsetOf a owl:ObjectProperty ;
+    rdfs:label "is offset of"@en ;
+    rdfs:comment "Associates a resource with a quantization of which the resource is the offset."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Quantization ;
+    rdfs:subPropertyOf dul:isRegionFor .
+
+vds:isOutputOf a owl:ObjectProperty ;
+    rdfs:label "is output of"@en ;
+    rdfs:comment "Associates a dataset with the data generating process that produced it."@en ;
+    rdfs:domain vds:Dataset ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:DataGeneratingProcess ;
+    rdfs:subPropertyOf dul:isParticipantIn .
+
+vds:isPeriodOf a owl:ObjectProperty ;
+    rdfs:label "is period of"@en ;
+    rdfs:comment "Associates a resource with a periodic binning of which the resource is the period."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:PeriodicBinning ;
+    rdfs:subPropertyOf dul:isRegionFor .
+
+vds:isPointOf a owl:ObjectProperty ;
+    rdfs:label "is point of"@en ;
+    rdfs:comment "Associates a point with a dimensional space it is part of (any dimensional space that contains and is able to represent that point)."@en ;
+    rdfs:domain vds:Point ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:DimensionalSpace ;
+    rdfs:subPropertyOf dul:associatedWith .
+
+vds:isProbabilisticRepresentationOf a owl:ObjectProperty ;
+    rdfs:label "is probabilistic representation of"@en ;
+    rdfs:comment "Associates a distribution representation with a deterministic variable whose random version has its distribution represented by the former (e.g., an ensemble of projections of a climate variable). It is a shortcut for the chain vds:isDistributionRepresentationOf o vds:isRandomVersionOf, to be used when there is no need to model the random version explicitly."@en ;
+    rdfs:domain vds:DistributionRepresentation ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:DeterministicVariable ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    owl:propertyChainAxiom ( vds:isDistributionRepresentationOf vds:isRandomVersionOf ) .
+
+vds:isQuantizationAdoptedBy a owl:ObjectProperty ;
+    rdfs:label "is quantization adopted by"@en ;
+    rdfs:comment "Associates a quantization with a discrete dimensional space (based on a continuum) that adopts it."@en ;
+    rdfs:domain vds:Quantization ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:DiscreteDimensionalSpace ;
+    rdfs:subPropertyOf vds:isBasisOfDimensionalSpace .
+
+vds:isReferencePointOf a owl:ObjectProperty ;
+    rdfs:label "is reference point of"@en ;
+    rdfs:comment "Associates a point with a dimensional space for which that point is used as reference to identify the points of the dimensional space (e.g., the North Pole for geodetic coordinates on Earth)."@en ;
+    rdfs:domain vds:Point ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:DimensionalSpace ;
+    rdfs:subPropertyOf dul:associatedWith .
+
+vds:isRegionOf a owl:ObjectProperty ;
+    rdfs:label "is region of"@en ;
+    rdfs:comment "Associates a region with a dimensional space it is part of (any dimensional space that contains and is able to represent that region)."@en ;
+    rdfs:domain vds:Region ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:DimensionalSpace ;
+    rdfs:subPropertyOf dul:associatedWith .
+
+vds:isRescaledVersionOfVariable a owl:ObjectProperty ;
+    rdfs:label "is rescaled version of variable"@en ;
+    rdfs:comment "Associates a variable with a variable of which the former is a rescaled version."@en ;
+    rdfs:domain vds:DerivedVariable ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Variable ;
+    rdfs:subPropertyOf vds:derivedFromVariable .
+
+vds:isSelectedRegionFor a owl:ObjectProperty ;
+    rdfs:label "is selected region for"@en ;
+    rdfs:comment "Associates a region with a variable specialization specification based on it."@en ;
+    rdfs:domain vds:Region ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:VariableSpecialization ;
+    rdfs:subPropertyOf dul:isParametrizedBy .
+
+vds:isSpecializationOn a owl:ObjectProperty ;
+    rdfs:label "is specialization on"@en ;
+    rdfs:comment "Associates a variable specialization specification with the independent variable that is constrained."@en ;
+    rdfs:domain vds:VariableSpecialization ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:IndependentVariable ;
+    rdfs:subPropertyOf dul:associatedWith .
+
+vds:isSpecializedAccordingTo a owl:ObjectProperty ;
+    rdfs:label "is specialized according to"@en ;
+    rdfs:comment "Associates a variable with the specification of how it is specialized from a more generic variable."@en ;
+    rdfs:domain vds:Variable ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:VariableSpecialization ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    owl:inverseOf vds:specifiesVariableSpecializationFor .
+
+vds:isSubDimensionalSpaceOf a owl:ObjectProperty ;
+    rdfs:label "is sub dimensional space of"@en ;
+    rdfs:comment "Associates a dimensional space with another dimensional space of which the first one is a projection, by selecting specific components (e.g., time is a subdimensional space of spacetime)."@en ;
+    rdfs:domain vds:DimensionalSpace ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:DimensionalSpace ;
+    rdfs:subPropertyOf vds:isComponentVariableOf .
+
+vds:isSuggestedQuantizationFor a owl:ObjectProperty ;
+    rdfs:label "is suggested quantization for"@en ;
+    rdfs:comment "Associates a quantization with an aggregation specification for which that aggregation is suggested."@en ;
+    rdfs:domain vds:Quantization ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:AggregationSpecification ;
+    rdfs:subPropertyOf dul:associatedWith .
+
+vds:isUnitOfMeasureOf a owl:ObjectProperty ;
+    rdfs:label "is unit of measure of"@en,
+        "è unità di misura di"@it ;
+    rdfs:comment "Property that links a unit of measure to the object or measured value."@en,
+        "Proprietà che collega un'unità di misura all'oggetto o al valore misurato."@it ;
+    rdfs:domain dul:UnitOfMeasure ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range dul:Entity ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/isUnitOfMeasureOf> .
+
+vds:isUpperBoundaryOf a owl:ObjectProperty ;
+    rdfs:label "is upper boundary of"@en,
+        "è estremo superiore di"@it ;
+    rdfs:comment "The relation between a Region and an Interval of which it is the upper boundary."@en,
+        "La relazione tra una Region e un Interval di cui costituisce l'estremo superiore."@it ;
+    rdfs:domain dul:Region ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Interval ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/isUpperBoundaryOf> .
+
+vds:isVariableAggregatedBy a owl:ObjectProperty ;
+    rdfs:label "is variable aggregated by"@en ;
+    rdfs:comment "Associates a variable to an aggregation specification for which its values are grouped."@en ;
+    rdfs:domain vds:Variable ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:AggregationSpecification ;
+    rdfs:subPropertyOf dul:associatedWith .
+
+vds:lowerBoundaryValue a owl:DatatypeProperty ;
+    rdfs:label "lower boundary value"@en,
+        "valore dell'estremo inferiore"@it ;
+    rdfs:comment "The literal value of the lower boundary of an Interval in a linear dimensional space, e.g. 10 for the temperature range from 10 to 20 degrees Celsius. It is a shortcut for hasLowerBoundary followed by hasRegionDataValue. The unit of measure, if any, is the one of the Interval."@en,
+        "Il valore letterale dell'estremo inferiore di un Interval in uno spazio dimensionale lineare, ad es. 10 per l'intervallo di temperatura da 10 a 20 gradi Celsius. È una scorciatoia per hasLowerBoundary seguita da hasRegionDataValue. L'eventuale unità di misura è quella dell'Interval."@it ;
+    rdfs:domain vds:Interval ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range rdfs:Literal ;
+    rdfs:subPropertyOf dul:hasRegionDataValue ;
+    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/lowerBoundaryValue> .
+
+vds:providesValuesFor a owl:ObjectProperty ;
+    rdfs:label "provides values for"@en ;
+    rdfs:comment "Associates a dimensional space with a variable defined on it, i.e. possible values for the variable are points in that dimensional space."@en ;
+    rdfs:domain vds:DimensionalSpace ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Variable ;
+    rdfs:subPropertyOf dul:associatedWith .
+
+vds:specifiesVariableSpecializationFor a owl:ObjectProperty ;
+    rdfs:label "specifies variable specialization for"@en ;
+    rdfs:comment "Associates a variable specialization specification with a variable for which it is used."@en ;
+    rdfs:domain vds:VariableSpecialization ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Variable ;
+    rdfs:subPropertyOf dul:associatedWith .
+
+vds:upperBoundaryValue a owl:DatatypeProperty ;
+    rdfs:label "upper boundary value"@en,
+        "valore dell'estremo superiore"@it ;
+    rdfs:comment "The literal value of the upper boundary of an Interval in a linear dimensional space, e.g. 20 for the temperature range from 10 to 20 degrees Celsius. It is a shortcut for hasUpperBoundary followed by hasRegionDataValue. The unit of measure, if any, is the one of the Interval."@en,
+        "Il valore letterale dell'estremo superiore di un Interval in uno spazio dimensionale lineare, ad es. 20 per l'intervallo di temperatura da 10 a 20 gradi Celsius. È una scorciatoia per hasUpperBoundary seguita da hasRegionDataValue. L'eventuale unità di misura è quella dell'Interval."@it ;
+    rdfs:domain vds:Interval ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range rdfs:Literal ;
+    rdfs:subPropertyOf dul:hasRegionDataValue ;
+    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/upperBoundaryValue> .
+
+geo:Geometry a owl:Class .
+
+vds:BoundedDimensionalSpace a owl:Class ;
+    rdfs:label "Bounded Dimensional Space"@en ;
+    rdfs:comment "A dimensional space that has finite boundaries (does not extend indefinitely), although not necessarily discrete and so still holding possibly infinite values (e.g., a finite interval of time)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:DimensionalSpace .
+
+vds:DataFormat a owl:Class ;
+    rdfs:label "Data Format"@en ;
+    rdfs:comment "A data format that can be used to serialize a dataset (e.g., CSV). Usage of controlled vocabularies is suggested."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf dul:Concept .
+
+vds:RegularBinning a owl:Class ;
+    rdfs:label "Regular Binning"@en ;
+    rdfs:comment "A binning whose bins all have the same size, which is the resolution of the binning (e.g., a regular latitude-longitude grid, or daily bins)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:Binning .
+
+vds:StandardizedAnomaly a owl:Class ;
+    rdfs:label "Standardized Anomaly"@en ;
+    rdfs:comment "An anomaly whose values are the differences between the values x of the variable and the corresponding values b of the baseline, divided by the standard deviation σ of the variable over the baseline period, i.e. (x − b) / σ (e.g., standardized precipitation or temperature indices)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:Anomaly .
+
+vds:TemporalRegion a owl:Class ;
+    rdfs:label "Temporal Region"@en ;
+    rdfs:comment "A region in time."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:Region .
+
+vds:hasApproximateRegion a owl:ObjectProperty ;
+    rdfs:label "has approximate region"@en ;
+    rdfs:comment "A relation between an entity and a region representing an approximate quantification of some aspect/quality of that entity."@en ;
+    rdfs:domain dul:Entity ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range dul:Region ;
+    rdfs:subPropertyOf dul:hasRegion ;
+    owl:inverseOf vds:isApproximateRegionFor ;
+    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/hasApproximateRegion> .
+
+vds:hasBoundingRegion a owl:ObjectProperty ;
+    rdfs:label "has bounding region"@en ;
+    rdfs:comment "Associates a dimensional space with a region (possibly defined on a more generic dimensional space) which bounds the dimensional space: i.e., such that the dimensional space is contained in the region."@en ;
+    rdfs:domain vds:DimensionalSpace ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Region ;
+    rdfs:subPropertyOf dul:hasRegion ;
+    owl:inverseOf vds:isBoundingRegionOf .
+
+vds:hasExactRegion a owl:ObjectProperty ;
+    rdfs:label "has exact region"@en ;
+    rdfs:comment "A relation between an entity and a region representing an exact quantification of some aspect/quality of that entity."@en ;
+    rdfs:domain dul:Entity ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range dul:Region ;
+    rdfs:subPropertyOf dul:hasRegion ;
+    owl:inverseOf vds:isExactRegionFor ;
+    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/hasExactRegion> .
+
+vds:hasOppositeValueOf a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "has opposite value of"@en ;
+    rdfs:comment "Associates two variables whose values are always opposite, i.e. the value of one is always -x where x is the value of the other. It is a special case of linear transformation (with a = -1 and b = 0). The composition of two opposite-value relations yields an equivalence (see the property chain axiom on vds:isEquivalentTo)."@en ;
+    rdfs:domain vds:Variable ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Variable ;
+    rdfs:subPropertyOf vds:isLinearTransformationOf .
+
+vds:hasResolution a owl:ObjectProperty ;
+    rdfs:label "has resolution"@en ;
+    rdfs:comment "Associates a quantization with its resolution (to associate directly a literal use vds:hasResolutionValue)."@en ;
+    rdfs:domain vds:Quantization ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subPropertyOf dul:hasRegion ;
+    owl:inverseOf vds:isResolutionOf .
+
+vds:hasValuesOn a owl:ObjectProperty ;
+    rdfs:label "has values on"@en ;
+    rdfs:comment "Associates a variable with the dimensional space on which the variable is defined, i.e. possible values for the variable are points in that dimensional space."@en ;
+    rdfs:domain vds:Variable ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:DimensionalSpace ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    owl:inverseOf vds:providesValuesFor .
+
+vds:hasVariableSpecializationAsComponentOf a owl:ObjectProperty ;
+    rdfs:label "has variable specialization as component of"@en ;
+    rdfs:comment "Associates a variable with a variable that contains as component a specialization of the first variable."@en ;
+    rdfs:domain vds:Variable ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:DerivedVariable ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    owl:inverseOf vds:holdsSpecializationOfVariable .
+
+vds:isBasisOfDimensionalSpace a owl:ObjectProperty ;
+    rdfs:label "is basis of dimensional space"@en ;
+    rdfs:comment "Associates a dimensional space to another dimensional space that is based on the former one, e.g., by structuring or specializing it."@en ;
+    rdfs:domain vds:DimensionalSpace ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:DimensionalSpace ;
+    rdfs:subPropertyOf vds:hasVariableSpecialization .
+
+vds:isComponentVariableOf a owl:ObjectProperty ;
+    rdfs:label "is component variable of"@en ;
+    rdfs:comment "Associates a variable with a variable of which the former is a component (e.g., a variable with geodetic coordinates has the component variables corresponding to latitude and longitude)."@en ;
+    rdfs:domain vds:DerivedVariable ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Variable ;
+    rdfs:subPropertyOf dul:isComponentOf,
+        vds:derivedFromVariable,
+        vds:hasVariableSpecializationAsComponentOf .
+
+vds:isLinearTransformationOf a owl:ObjectProperty,
+        owl:SymmetricProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "is linear transformation of"@en ;
+    rdfs:comment "Associates two variables such that the value of one can always be obtained by the same linear transformation ax+b of the value x of the other, where a and b are constants and a ≠ 0. For example, an absolute anomaly is a linear transformation of its variable only if the baseline is constant (e.g., not when it varies with the location or the season). Since such a transformation is invertible and the composition of linear transformations is a linear transformation, the property is symmetric and transitive."@en ;
+    rdfs:domain vds:Variable ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Variable ;
+    rdfs:subPropertyOf dul:associatedWith .
+
+vds:isRandomVersionOf a owl:ObjectProperty ;
+    rdfs:label "is random version of"@en ;
+    rdfs:comment "Associates a random variable with a deterministic variable of which the former is the random counterpart, i.e. a variable with the same meaning whose value is not fully determined but is described by a probability distribution (e.g., to represent uncertainty due to measurement errors or to the spread of a model ensemble)."@en ;
+    rdfs:domain vds:RandomVariable ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:DeterministicVariable ;
+    rdfs:subPropertyOf dul:associatedWith .
+
+vds:isSpecializationOfVariable a owl:ObjectProperty ;
+    rdfs:label "is specialization of variable"@en ;
+    rdfs:comment "Associates a variable with a variable of which the former is a specialization of."@en ;
+    rdfs:domain vds:DerivedVariable ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Variable ;
+    rdfs:subPropertyOf vds:derivedFromVariable,
+        vds:holdsSpecializationOfVariable .
+
+dul:hasPart a owl:ObjectProperty .
+
+vds:Binning a owl:Class ;
+    rdfs:label "Binning"@en ;
+    rdfs:comment "A quantization that discretizes a continuum by partitioning it into regions (bins), so that each value of the continuum falls into exactly one bin (e.g., the days of a temporal continuum)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:Quantization .
+
+vds:DataConsumingProcess a owl:Class ;
+    rdfs:label "Data Consuming Process"@en ;
+    rdfs:comment "A process that uses some data as input."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf dul:Event .
+
+vds:DataGeneratingProcess a owl:Class ;
+    rdfs:label "Data Generating Process"@en ;
+    rdfs:comment "A process that generates some data as output."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf dul:Event .
+
+vds:holdsSpecializationOfVariable a owl:ObjectProperty ;
+    rdfs:label "holds specialization of variable"@en ;
+    rdfs:comment "Associates a variable with a variable for which the former contains, as component, a specialization of."@en ;
+    rdfs:domain vds:DerivedVariable ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Variable ;
+    rdfs:subPropertyOf dul:associatedWith .
+
+vds:isApproximateRegionFor a owl:ObjectProperty ;
+    rdfs:label "is approximate region for"@en ;
+    rdfs:comment "A relation between a region and an entity such that the region is an approximate quantification of some aspect/quality of the entity."@en ;
+    rdfs:domain dul:Region ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range dul:Entity ;
+    rdfs:subPropertyOf dul:isRegionFor ;
+    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/isApproximateRegionFor> .
+
+vds:isBoundingRegionOf a owl:ObjectProperty ;
+    rdfs:label "is bounding region of"@en ;
+    rdfs:comment "Associates a region with a dimensional space (possibly more specific than the one on which the region is defined) which is bounded by the region: i.e., such that the dimensional space is contained in the region."@en ;
+    rdfs:domain vds:Region ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:DimensionalSpace ;
+    rdfs:subPropertyOf dul:isRegionFor .
+
+vds:isDistributionRepresentationOf a owl:ObjectProperty ;
+    rdfs:label "is distribution representation of"@en ;
+    rdfs:comment "Associates a deterministic variable with a random variable whose probability distribution is represented, fully or partially, by the former. Examples are the probability density function, the cumulative distribution function or the quantile function of the random variable. A finite distribution representation (e.g., a table of probabilities) is a dataset, and can therefore be serialized."@en ;
+    rdfs:domain vds:DeterministicVariable ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:RandomVariable ;
+    rdfs:subPropertyOf dul:associatedWith .
+
+vds:isExactRegionFor a owl:ObjectProperty ;
+    rdfs:label "is exact region for"@en ;
+    rdfs:comment "A relation between a region and an entity such that the region is an exact quantification of some aspect/quality of the entity."@en ;
+    rdfs:domain dul:Region ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range dul:Entity ;
+    rdfs:subPropertyOf dul:isRegionFor ;
+    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/isExactRegionFor> .
+
+vds:isResolutionOf a owl:ObjectProperty ;
+    rdfs:label "is resolution of"@en ;
+    rdfs:comment "Associates a resource with a quantization of which the resource is the resolution."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Quantization ;
+    rdfs:subPropertyOf dul:isRegionFor .
+
+vds:DataSource a owl:Class ;
+    rdfs:label "Data Source"@en ;
+    rdfs:comment "A data source is a location (in a broader sense, but typically an URL or a path in a specific file system) which contains somehow a dataset, alongside with the technical specification of how to access it. The hosted dataset should be available in one or more data formats."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf dul:InformationEntity .
+
+vds:derivedFromVariable a owl:ObjectProperty ;
+    rdfs:label "derived from variable"@en ;
+    rdfs:comment "Associates a derived variable with a variable from which is derived."@en ;
+    rdfs:domain vds:DerivedVariable ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:Variable ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    owl:inverseOf vds:hasVariableDerivedFrom .
+
+vds:AggregationSpecification a owl:Class ;
+    rdfs:label "Aggregation Specification"@en ;
+    rdfs:comment "The specification of an aggregation of a dependent variable over a variable it depends on. While the actual application of the aggregation depends on a grouping (more in general a quantization) over the independent variable, the aggregation is agnostic to the chosen quantization. It represents just that an aggregation function is to be applied along that dimension."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf dul:Concept .
+
+vds:Dataset a owl:Class ;
+    rdfs:label "Dataset"@en ;
+    rdfs:comment "A dataset is a deterministic variable (which can be composed of multiple sub-variables) whose extension is finitely expressible, i.e. a variable that is both finite and deterministic."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:DeterministicVariable,
+        vds:FiniteVariable ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( vds:DeterministicVariable vds:FiniteVariable ) ] .
+
+vds:IndependentVariable a owl:Class ;
+    rdfs:label "Independent Variable"@en ;
+    rdfs:comment "A variable that is independent (not dependent from other variables) in the given context of use."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:Variable .
+
+vds:Interval a owl:Class ;
+    rdfs:label "Interval"@en,
+        "Intervallo"@it ;
+    rdfs:comment """A Region delimited by a lower and an upper boundary.
+In the linear case, i.e. in a one-dimensional dimensional space whose points are totally ordered (e.g. time, temperature, altitude), an Interval is the set of the points lying between its lower boundary and its upper boundary, e.g. the period from 1991 to 2020, or the temperatures from 10 to 20 degrees Celsius.
+The definition extends to any dimensional space whose points are (possibly partially) ordered: an Interval is the set of the points x such that lower boundary ≤ x ≤ upper boundary. In a multi-dimensional space ordered component-wise (e.g. latitude × longitude, or the combination of several quantities), the two boundaries are opposite corners and the Interval is a box (hyperrectangle), i.e. the Cartesian product of the linear intervals it spans on each dimension, e.g. a latitude-longitude bounding box. In a cyclic dimensional space (e.g. longitude, direction, day of the year), an Interval is the arc going from the lower boundary to the upper boundary in the positive direction, so that e.g. the longitude interval from 170° E to 170° W crosses the antimeridian. The notion does not apply to dimensional spaces with no order, such as nominal ones.
+The boundaries are Regions of the same dimensional space (typically points, i.e. degenerate regions) and are given with hasLowerBoundary and hasUpperBoundary; in the linear case their values can also be given directly as literals with lowerBoundaryValue and upperBoundaryValue. An Interval with no boundary on one side is unbounded on that side. Whether the boundaries themselves belong to the Interval (closed, open or half-open interval) is not specified by this class."""@en,
+        """Una Region delimitata da un estremo inferiore e da un estremo superiore.
+Nel caso lineare, cioè in uno spazio dimensionale unidimensionale i cui punti sono totalmente ordinati (ad es. tempo, temperatura, altitudine), un Interval è l'insieme dei punti compresi tra il suo estremo inferiore e il suo estremo superiore, ad es. il periodo dal 1991 al 2020, o le temperature da 10 a 20 gradi Celsius.
+La definizione si estende a qualsiasi spazio dimensionale i cui punti siano ordinati (anche parzialmente): un Interval è l'insieme dei punti x tali che estremo inferiore ≤ x ≤ estremo superiore. In uno spazio multidimensionale ordinato componente per componente (ad es. latitudine × longitudine, o la combinazione di più grandezze), i due estremi sono vertici opposti e l'Interval è un parallelepipedo (iperrettangolo), cioè il prodotto cartesiano degli intervalli lineari che esso copre su ciascuna dimensione, ad es. un riquadro di latitudine e longitudine. In uno spazio dimensionale ciclico (ad es. longitudine, direzione, giorno dell'anno), un Interval è l'arco che va dall'estremo inferiore all'estremo superiore in senso positivo, così che ad es. l'intervallo di longitudine da 170° E a 170° O attraversa l'antimeridiano. La nozione non si applica a spazi dimensionali privi di ordine, come quelli nominali.
+Gli estremi sono Region dello stesso spazio dimensionale (tipicamente punti, cioè regioni degeneri) e sono indicati con hasLowerBoundary e hasUpperBoundary; nel caso lineare i loro valori possono anche essere indicati direttamente come letterali con lowerBoundaryValue e upperBoundaryValue. Un Interval privo di estremo da un lato è illimitato da quel lato. Questa classe non specifica se gli estremi appartengano all'Interval (intervallo chiuso, aperto o semiaperto)."""@it ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass dul:Region ;
+            owl:onProperty vds:hasUpperBoundary ],
+        [ a owl:Restriction ;
+            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onDataRange rdfs:Literal ;
+            owl:onProperty vds:upperBoundaryValue ],
+        [ a owl:Restriction ;
+            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onDataRange rdfs:Literal ;
+            owl:onProperty vds:lowerBoundaryValue ],
+        [ a owl:Restriction ;
+            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass dul:Region ;
+            owl:onProperty vds:hasLowerBoundary ],
+        dul:Region ;
+    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/Interval> .
+
+vds:Point a owl:Class ;
+    rdfs:label "Point"@en ;
+    rdfs:comment "A point of a dimensional space, i.e. a degenerate region with no extension, used as a value (e.g., an instant in time, or a geographic location given by its coordinates)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf dul:Region .
+
+vds:VariableSpecialization a owl:Class ;
+    rdfs:label "Variable Specialization"@en ;
+    rdfs:comment "The specialization of a dependent variable by choosing a specific region for the values of one or more of the independent variables it depends on."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf dul:Parameter .
+
+vds:hasVariableDerivedFrom a owl:ObjectProperty ;
+    rdfs:label "has derived-from variable"@en ;
+    rdfs:comment "Associates a variable with a variable that has been derived from it."@en ;
+    rdfs:domain vds:Variable ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:DerivedVariable ;
+    rdfs:subPropertyOf dul:associatedWith .
+
+vds:DiscreteDimensionalSpace a owl:Class ;
+    rdfs:label "Discrete Dimensional Space"@en ;
+    rdfs:comment "A dimensional space composed of discrete values. It could be inherently discrete (e.g., the set of international recognized countries) or obtained discretizing a continuous dimensional space (e.g., by sampling or partitioning). It can still have infinite (but countable) values if it is not bounded (e.g., the time sampled by hours, stretching indefinitely in one or both directions)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:DimensionalSpace .
+
+vds:DistributionRepresentation a owl:Class ;
+    rdfs:label "Distribution Representation"@en ;
+    rdfs:comment "A deterministic variable that represents, fully or partially, the probability distribution of a random variable (linked via vds:isDistributionRepresentationOf), or the probability distribution describing the uncertainty on a deterministic variable (linked via vds:isProbabilisticRepresentationOf). Specific kinds of distribution representations are modelled as subclasses (e.g., vds:ProbabilityDensityFunction, vds:CumulativeDistributionFunction)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:DeterministicVariable ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( vds:DeterministicVariable [ a owl:Restriction ;
+                        owl:onProperty vds:isDistributionRepresentationOf ;
+                        owl:someValuesFrom vds:RandomVariable ] ) ] .
+
+vds:FiniteVariable a owl:Class ;
+    rdfs:label "Finite Variable"@en ;
+    rdfs:comment "A finite variable, i.e. a variable whose set of possible values is finite. For an independent variable, it means the corresponding dimensional space is finite. For a dependent variable, it means the variables it depends on are finite. These two conditions are formalised as general axioms: an independent variable is finite if and only if it has values on a finite dimensional space (vds:FiniteDimensionalSpace), and a dependent variable is finite if and only if all the variables it depends on (vds:dependsOnVariable) are finite. No assumption is made on variables that are neither declared independent nor dependent."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom vds:FiniteVariable ;
+            owl:onProperty dul:hasPart ],
+        vds:Variable .
+
+vds:RandomVariable a owl:Class ;
+    rdfs:label "Random Variable"@en ;
+    rdfs:comment "A variable whose value is not fully determined but is described by a probability distribution. For a dependent variable, it means that the values of the variables it depends on determine a probability distribution over its values, rather than a single value. Together with vds:DeterministicVariable, it forms a dichotomy of variables."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:Variable .
+
+vds:PeriodicBinning a owl:Class ;
+    rdfs:label "Periodic Binning"@en ;
+    rdfs:comment "A binning that repeats with a fixed period (see vds:hasPeriod): each bin gathers the parts of the continuum that are at the same position in every period (e.g., the weeks of the year across several years, or the hours of the day across several days). The resolution adopted inside each period is given by vds:hasInPeriodResolution."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:Binning .
+
+vds:Anomaly a owl:Class ;
+    rdfs:label "Anomaly"@en ;
+    rdfs:comment "A variable whose values are the changes of the values of another variable (see vds:isAnomalyOf) with respect to a baseline (see vds:hasBaseline), which is usually the mean of the variable over a baseline period (see vds:hasBaselineRegion). For example, in climate science the baseline is typically the climatology over a reference period (e.g., 1981-2010), possibly computed separately for each calendar month or day of the year; in epidemiology, the excess mortality is the anomaly of the mortality with respect to the expected mortality."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:DerivedVariable .
+
+vds:DependentVariable a owl:Class ;
+    rdfs:label "Dependent Variable"@en ;
+    rdfs:comment "A variable that is dependent on one or more (independent) variables in the given context of use."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:Variable ;
+    owl:disjointWith vds:IndependentVariable .
+
+vds:DerivedVariable a owl:Class ;
+    rdfs:label "Derived Variable"@en ;
+    rdfs:comment "A variable that has been derived mathematically from one or more variables"@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:Variable .
+
+vds:DeterministicVariable a owl:Class ;
+    rdfs:label "Deterministic Variable"@en ;
+    rdfs:comment "A variable whose value is fully determined, without any randomness. For a dependent variable, it means that its value is a function of the values of the variables it depends on. Together with vds:RandomVariable, it forms a dichotomy of variables."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom vds:DeterministicVariable ;
+            owl:onProperty dul:hasPart ],
+        vds:Variable ;
+    owl:disjointWith vds:RandomVariable .
+
+vds:Region a owl:Class ;
+    rdfs:label "Region"@en ;
+    rdfs:comment "A region of a dimensional space, i.e. a set of its values, used as a value for the variables defined on that space (e.g., a time interval, or the area of a country)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf dul:Region .
+
+vds:Quantization a owl:Class ;
+    rdfs:label "Quantization"@en ;
+    rdfs:comment "A discrete dimensional space obtained by discretizing a continuum (the continuum it is based on, see vds:basedOnDimensionalSpace), e.g. by sampling it at given points or by partitioning it into bins. Other discrete dimensional spaces, e.g. bounded ones, can adopt it (see vds:adoptsQuantization). It can be characterized by a resolution and, optionally, by an offset with respect to the reference frame of the continuum."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:DiscreteDimensionalSpace .
+
+vds:DimensionalSpace a owl:Class ;
+    rdfs:label "Dimensional Space"@en ;
+    rdfs:comment "A dimension that can be somehow quantified, possibly structured by a system of measurement/classification. It can be bounded (e.g., a period of time) or not (e.g., the \"whole\" time), discrete (e.g., time by days) or continuous (e.g., a time continuum). It is a special case of an independent variable, specifically the most generic variable defined on the dimensional space. This enables a simple representation when the context of use does not require the distinction between variable and dimensional space. Unlike DOLCE+DnS Ultralite, where a dimensional space is a maximal Region, here a dimensional space is a variable, and hence a dul:Concept. Since the top-level declares dul:Abstract (which includes dul:Region) disjoint from dul:Object (which includes dul:Concept), a dimensional space and its regions, including its bounding regions, are always distinct individuals, related by vds:containsRegion, vds:hasBoundingRegion, etc."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasSelf true ;
+            owl:onProperty vds:hasValuesOn ],
+        vds:DeterministicVariable,
+        vds:IndependentVariable .
+
+vds:Variable a owl:Class ;
+    rdfs:label "Variable"@en ;
+    rdfs:comment "A variable is an abstraction that has meaning in the context of some relation between different variables and can be associated to different values in a set that is usually well defined. The set of possible values is represented by a vds:DimensionalSpace; the two are linked via the vds:hasValuesOn property."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom vds:Variable ;
+            owl:onProperty dul:hasPart ],
+        [ a owl:Class ;
+            owl:unionOf ( vds:DeterministicVariable vds:RandomVariable ) ],
+        dul:Concept .
+
+dul:associatedWith a owl:ObjectProperty .
+
+<https://w3id.org/vds> a owl:Ontology ;
+    rdfs:label "VDS: Variables and Dimensional Spaces"@en ;
+    dcterms:created "2024-12-05"^^xsd:date ;
+    dcterms:creator <https://orcid.org/0000-0002-5074-2112>,
+        <https://orcid.org/0000-0003-2928-9496> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-11-30"^^xsd:date ;
+    dcterms:replaces <https://w3id.org/hacid/onto/data> ;
+    dcterms:title "VDS: Variables and Dimensional Spaces"@en ;
+    vann:preferredNamespacePrefix "vds" ;
+    vann:preferredNamespaceUri "https://w3id.org/vds/" ;
+    rdfs:comment """This module provides a semantically rich way to represent variables (which may be dependent from other variables or not, computationally derived from other variables or not), the dimensional spaces they take values in (which can be discrete or continuous, made of points or extended regions, limited or not, derived-from/part-of other dimensional spaces), and concrete datasets.
+
+The aim is to represent the concept of variables in a flexible way, while preserving well-defined semantics. Here, as usual in mathematics and other fields, a variable is an abstraction that has meaning in the context of some relation between different variables and can be associated to different values in a set that is usually well defined (e.g., x is an element of ℝ). In the ontology module presented here, a vds:Variable is akin to that concept and the set of possible values is represented by a vds:DimensionalSpace; the two are linked via the vds:hasValuesOn property. To a variable that is a vds:DependentVariable can be implicitly associated with a function having as range the associated dimensional space and as domain the cartesian set of the dimensional spaces of the variables from which it depends. A vds:IndependentVariable, conversely, is a variable that does not depend on other variables.
+
+A vds:Anomaly is a derived variable whose values are the changes of another variable (vds:isAnomalyOf) with respect to a baseline (vds:hasBaseline), usually computed over a baseline period or, more generally, on some selected regions (vds:hasBaselineRegion); it can be absolute, relative or standardized.
+
+A variable can be aggregating, i.e. include aggregation mechanisms whose execution is deferred to derived variables. This allows to represent variables defined using one or more aggregation functions for combining data along one or more independent variables, without specifying the actual granularity. A general purpose example of usage is representing as variables the SQL expressions including aggregation functions (e.g. AVG(...)) which are then derived to actual serializable variables by the usage of specific GROUP BY clauses. In the context of climate services, the CMOR Tables variables (e.g., tasmax) fall into this category. From the ontology point of view, a (dependent) variable is aggregating if it offers one or more aggregations: i.e. it is linked with one or more instances of vds:AggregationSpecification via the property vds:definesAggregation. Each aggregation is associated with one variable (which must be a variable the dependent variable depends on) and optionally one or more suggested options for the adopted aggregation grid (i.e. specific granularity).
+
+A vds:FiniteVariable is a variable for which the set of all the possible values is finite. For an independent variable it means being defined on a finite dimensional space (instance of vds:FiniteDimensionalSpace); for a dependent variable it means that all the variables it depends on are finite variables. The concept of vds:FiniteVariable is important because it corresponds to variables that can be fully represented extensively with a finite amount of resources. A vds:DeterministicVariable is a variable whose value is fully determined, while a vds:RandomVariable is a variable whose value is described by a probability distribution; every variable is either deterministic or random. A random variable can be the random version (vds:isRandomVersionOf) of a deterministic variable, and its probability distribution can be represented by deterministic variables (vds:isDistributionRepresentationOf), such as its probability density function (vds:ProbabilityDensityFunction), probability mass function (vds:ProbabilityMassFunction), cumulative distribution function (vds:CumulativeDistributionFunction), quantile function (vds:QuantileFunction) or a sample of its realizations (vds:Sample). The property vds:isProbabilisticRepresentationOf directly links such a representation to a deterministic variable whose random version it represents, without the need to model the random version explicitly. A vds:Dataset is a variable that is both finite and deterministic, e.g. a table of probabilities representing a random variable. The property vds:hasDataSerialization links a dataset with a data source (vds:DataSource) holding one or more concrete serializations of it. A vds:DataSource (e.g., an URL resolving to a dump of a dataset) is associated to one or more supported data formats (vds:DataFormat) via the vds:hasAvailableDataFormat property. 
+
+A vds:DimensionalSpace is composed of a set (not necessarily finite) of regions (vds:Region). It can be either continuous (vds:Continuum) or discrete (vds:DiscreteDimensionalSpace). A discrete dimensional space can be a binning (vds:Binning), i.e. composed of a set of regions that form a partition of all the space.
+
+In order to avoid unnecessary complexity in concrete usage, a vds:DimensionalSpace is also a vds:IndependentVariable. Conceptually, it associates a dimensional space with a “default variable” with values on that dimensional space (on itself). This allows using directly a dimensional space as a variable when there are no possible ambiguities: e.g., a variable representing time in a context where no other variables represent time, can be directly represented by the corresponding temporal dimensional space.
+
+VDS was the data module of the ontology network of the HACID project (https://w3id.org/hacid/onto/data, version 1.0). Version 2.0 is its first version under its own name and namespace: it is based directly on DOLCE+DnS Ultralite (DUL), in place of the HACID top-level, and it includes the terms of the top-level it needs that are not in DUL (exact and approximate regions, units of measure, intervals). The old IRIs are deprecated, and declared equivalent to the new ones by https://w3id.org/hacid/onto/data."""@en ;
+    owl:imports <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl> ;
+    owl:versionIRI <https://w3id.org/vds/2.0/> ;
+    owl:versionInfo "2.0" ;
+    prov:wasRevisionOf <https://w3id.org/hacid/onto/data/1.0/> .
+
+[] a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( vds:DependentVariable [ a owl:Restriction ;
+                        owl:allValuesFrom vds:FiniteVariable ;
+                        owl:onProperty vds:dependsOnVariable ] ) ] ;
+    owl:intersectionOf ( vds:DependentVariable vds:FiniteVariable ) .
+
+[] a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( vds:IndependentVariable [ a owl:Restriction ;
+                        owl:onProperty vds:hasValuesOn ;
+                        owl:someValuesFrom vds:FiniteDimensionalSpace ] ) ] ;
+    owl:intersectionOf ( vds:FiniteVariable vds:IndependentVariable ) .
+

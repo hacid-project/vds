@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Lets Protégé (and the OWL API) load DUL from the copy in imports/ rather than from the ODP portal. -->
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:1.0:catalog">
+    <uri id="DUL 3.34" name="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl" uri="imports/DUL.owl"/>
+</catalog>

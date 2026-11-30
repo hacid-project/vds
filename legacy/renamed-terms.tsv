@@ -1,0 +1,18 @@
+old	new	kind
+https://w3id.org/hacid/onto/data/IntervalSampling	https://w3id.org/vds/RegularPointSampling	deprecated in the data module, replaced
+https://w3id.org/hacid/onto/data/Sampling	https://w3id.org/vds/PointSampling	deprecated in the data module, replaced
+https://w3id.org/hacid/onto/data/hasDiscretization	https://w3id.org/vds/adoptsQuantization	deprecated in the data module, replaced
+https://w3id.org/hacid/onto/data/isDiscretizationFor	https://w3id.org/vds/isQuantizationAdoptedBy	deprecated in the data module, replaced
+https://w3id.org/hacid/onto/top-level/Interval	https://w3id.org/vds/Interval	moved to VDS
+https://w3id.org/hacid/onto/top-level/hasApproximateRegion	https://w3id.org/vds/hasApproximateRegion	moved to VDS
+https://w3id.org/hacid/onto/top-level/hasExactRegion	https://w3id.org/vds/hasExactRegion	moved to VDS
+https://w3id.org/hacid/onto/top-level/hasLowerBoundary	https://w3id.org/vds/hasLowerBoundary	moved to VDS
+https://w3id.org/hacid/onto/top-level/hasUnitOfMeasure	https://w3id.org/vds/hasUnitOfMeasure	moved to VDS
+https://w3id.org/hacid/onto/top-level/hasUpperBoundary	https://w3id.org/vds/hasUpperBoundary	moved to VDS
+https://w3id.org/hacid/onto/top-level/isApproximateRegionFor	https://w3id.org/vds/isApproximateRegionFor	moved to VDS
+https://w3id.org/hacid/onto/top-level/isExactRegionFor	https://w3id.org/vds/isExactRegionFor	moved to VDS
+https://w3id.org/hacid/onto/top-level/isLowerBoundaryOf	https://w3id.org/vds/isLowerBoundaryOf	moved to VDS
+https://w3id.org/hacid/onto/top-level/isUnitOfMeasureOf	https://w3id.org/vds/isUnitOfMeasureOf	moved to VDS
+https://w3id.org/hacid/onto/top-level/isUpperBoundaryOf	https://w3id.org/vds/isUpperBoundaryOf	moved to VDS
+https://w3id.org/hacid/onto/top-level/lowerBoundaryValue	https://w3id.org/vds/lowerBoundaryValue	moved to VDS
+https://w3id.org/hacid/onto/top-level/upperBoundaryValue	https://w3id.org/vds/upperBoundaryValue	moved to VDS
