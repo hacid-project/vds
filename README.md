@@ -16,8 +16,8 @@ datasets that serialize them. It is domain-agnostic; its first application is th
 | Licence | [CC BY 4.0](LICENSE) |
 | Citation | [`CITATION.cff`](CITATION.cff); all versions: [10.5281/zenodo.24715690](https://doi.org/10.5281/zenodo.24715690) |
 
-> **Status (2026-12-02): released, IRIs pending.** Version 2.0.1 is released and archived on
-> Zenodo, and 2.0.2 is prepared (see [Changes in 2.0.2](#changes-in-202)); the IRIs above resolve once the w3id.org pull request for `/vds/` is merged. Until then the ontology is
+> **Status (2026-12-02): released, IRIs pending.** Version 2.0.2 is released and archived on
+> Zenodo ([10.5281/zenodo.24750493](https://doi.org/10.5281/zenodo.24750493); see [Changes in 2.0.2](#changes-in-202)); the IRIs above resolve once the w3id.org pull request for `/vds/` is merged. Until then the ontology is
 > published as the HACID data module, `https://w3id.org/hacid/onto/data`, from
 > [`hacid-project/knowledge-graph`](https://github.com/hacid-project/knowledge-graph).
 
