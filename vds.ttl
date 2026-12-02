@@ -204,6 +204,7 @@ vds:hasApproximateResolution a owl:ObjectProperty ;
     rdfs:comment "Associates a quantization with its approximate resolution."@en ;
     rdfs:domain vds:Quantization ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range dul:Region ;
     rdfs:subPropertyOf vds:hasApproximateRegion,
         vds:hasResolution ;
     owl:inverseOf vds:isApproximateResolutionOf .
@@ -268,6 +269,7 @@ vds:hasExactResolution a owl:ObjectProperty ;
     rdfs:comment "Associates a quantization with its exact resolution."@en ;
     rdfs:domain vds:Quantization ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range dul:Region ;
     rdfs:subPropertyOf vds:hasExactRegion,
         vds:hasResolution ;
     owl:inverseOf vds:isExactResolutionOf .
@@ -277,6 +279,7 @@ vds:hasInPeriodResolution a owl:ObjectProperty ;
     rdfs:comment "Associates a periodic binning with the resolution adopted inside each period (to associate a literal resource use vds:hasInPeriodResolutionValue)."@en ;
     rdfs:domain vds:PeriodicBinning ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range dul:Region ;
     rdfs:subPropertyOf dul:hasRegion ;
     owl:inverseOf vds:isInPeriodResolutionOf .
 
@@ -300,6 +303,7 @@ vds:hasOffset a owl:ObjectProperty ;
     rdfs:comment "Optionally associates a quantization with an offset in respect to the given reference frame (to associate directly a literal use vds:hasOffsetValue)."@en ;
     rdfs:domain vds:Quantization ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range dul:Region ;
     rdfs:subPropertyOf dul:hasRegion ;
     owl:inverseOf vds:isOffsetOf .
 
@@ -323,6 +327,7 @@ vds:hasPeriod a owl:ObjectProperty ;
     rdfs:comment "Associates a periodic regular grid with its period (to associate directly a literal use vds:hasPeriodValue)."@en ;
     rdfs:domain vds:PeriodicBinning ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range dul:Region ;
     rdfs:subPropertyOf dul:hasRegion ;
     owl:inverseOf vds:isPeriodOf .
 
@@ -606,6 +611,7 @@ vds:isApproximateBoundingRegionOf a owl:ObjectProperty ;
 vds:isApproximateResolutionOf a owl:ObjectProperty ;
     rdfs:label "is approximate resolution of"@en ;
     rdfs:comment "Associates a resource with a quantization of which the resource is an approximate resolution."@en ;
+    rdfs:domain dul:Region ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:range vds:Quantization ;
     rdfs:subPropertyOf vds:isApproximateRegionFor,
@@ -655,6 +661,7 @@ vds:isExactBoundingRegionOf a owl:ObjectProperty ;
 vds:isExactResolutionOf a owl:ObjectProperty ;
     rdfs:label "is exact resolution of"@en ;
     rdfs:comment "Associates a resource with a quantization of which the resource is the exact resolution."@en ;
+    rdfs:domain dul:Region ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:range vds:Quantization ;
     rdfs:subPropertyOf vds:isExactRegionFor,
@@ -663,6 +670,7 @@ vds:isExactResolutionOf a owl:ObjectProperty ;
 vds:isInPeriodResolutionOf a owl:ObjectProperty ;
     rdfs:label "is in period resolution of"@en ;
     rdfs:comment "Associates a resource with a periodic binning of which the resource is the resolution adopted inside each period."@en ;
+    rdfs:domain dul:Region ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:range vds:PeriodicBinning ;
     rdfs:subPropertyOf dul:isRegionFor .
@@ -689,6 +697,7 @@ vds:isLowerBoundaryOf a owl:ObjectProperty ;
 vds:isOffsetOf a owl:ObjectProperty ;
     rdfs:label "is offset of"@en ;
     rdfs:comment "Associates a resource with a quantization of which the resource is the offset."@en ;
+    rdfs:domain dul:Region ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:range vds:Quantization ;
     rdfs:subPropertyOf dul:isRegionFor .
@@ -704,6 +713,7 @@ vds:isOutputOf a owl:ObjectProperty ;
 vds:isPeriodOf a owl:ObjectProperty ;
     rdfs:label "is period of"@en ;
     rdfs:comment "Associates a resource with a periodic binning of which the resource is the period."@en ;
+    rdfs:domain dul:Region ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:range vds:PeriodicBinning ;
     rdfs:subPropertyOf dul:isRegionFor .
@@ -941,6 +951,7 @@ vds:hasResolution a owl:ObjectProperty ;
     rdfs:comment "Associates a quantization with its resolution (to associate directly a literal use vds:hasResolutionValue)."@en ;
     rdfs:domain vds:Quantization ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range dul:Region ;
     rdfs:subPropertyOf dul:hasRegion ;
     owl:inverseOf vds:isResolutionOf .
 
@@ -1072,6 +1083,7 @@ vds:isExactRegionFor a owl:ObjectProperty ;
 vds:isResolutionOf a owl:ObjectProperty ;
     rdfs:label "is resolution of"@en ;
     rdfs:comment "Associates a resource with a quantization of which the resource is the resolution."@en ;
+    rdfs:domain dul:Region ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:range vds:Quantization ;
     rdfs:subPropertyOf dul:isRegionFor .
@@ -1126,10 +1138,6 @@ Gli estremi sono Region dello stesso spazio dimensionale (tipicamente punti, cio
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onClass dul:Region ;
-            owl:onProperty vds:hasLowerBoundary ],
-        [ a owl:Restriction ;
-            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onDataRange rdfs:Literal ;
             owl:onProperty vds:lowerBoundaryValue ],
         [ a owl:Restriction ;
@@ -1140,6 +1148,10 @@ Gli estremi sono Region dello stesso spazio dimensionale (tipicamente punti, cio
             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onClass dul:Region ;
             owl:onProperty vds:hasUpperBoundary ],
+        [ a owl:Restriction ;
+            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass dul:Region ;
+            owl:onProperty vds:hasLowerBoundary ],
         dul:Region ;
     prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/Interval> .
 
@@ -1230,7 +1242,7 @@ vds:DeterministicVariable a owl:Class ;
     owl:disjointWith vds:RandomVariable .
 
 vds:Region a owl:Class ;
-    rdfs:label "Region"@en ;
+    rdfs:label "Region of a dimensional space"@en ;
     rdfs:comment "A region of a dimensional space, i.e. a set of its values, used as a value for the variables defined on that space (e.g., a time interval, or the area of a country)."@en ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:subClassOf dul:Region .
@@ -1255,11 +1267,11 @@ vds:Variable a owl:Class ;
     rdfs:label "Variable"@en ;
     rdfs:comment "A variable is an abstraction that has meaning in the context of some relation between different variables and can be associated to different values in a set that is usually well defined. The set of possible values is represented by a vds:DimensionalSpace; the two are linked via the vds:hasValuesOn property."@en ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
-    rdfs:subClassOf [ a owl:Class ;
-            owl:unionOf ( vds:DeterministicVariable vds:RandomVariable ) ],
-        [ a owl:Restriction ;
+    rdfs:subClassOf [ a owl:Restriction ;
             owl:allValuesFrom vds:Variable ;
             owl:onProperty dul:hasPart ],
+        [ a owl:Class ;
+            owl:unionOf ( vds:DeterministicVariable vds:RandomVariable ) ],
         dul:Concept .
 
 dul:associatedWith a owl:ObjectProperty .
@@ -1291,9 +1303,9 @@ In order to avoid unnecessary complexity in concrete usage, a vds:DimensionalSpa
 
 VDS was the data module of the ontology network of the HACID project (https://w3id.org/hacid/onto/data, version 1.0). Version 2.0 is its first version under its own name and namespace: it is based directly on DOLCE+DnS Ultralite (DUL), in place of the HACID top-level, and it includes the terms of the top-level it needs that are not in DUL (exact and approximate regions, units of measure, intervals). The old IRIs are deprecated, and declared equivalent to the new ones by https://w3id.org/hacid/onto/data."""@en ;
     owl:imports <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl> ;
-    owl:priorVersion <https://w3id.org/vds/2.0/> ;
-    owl:versionIRI <https://w3id.org/vds/2.0.1/> ;
-    owl:versionInfo "2.0.1" ;
+    owl:priorVersion <https://w3id.org/vds/2.0.1/> ;
+    owl:versionIRI <https://w3id.org/vds/2.0.2/> ;
+    owl:versionInfo "2.0.2" ;
     prov:wasRevisionOf <https://w3id.org/hacid/onto/data/1.0/> .
 
 [] a owl:Class ;

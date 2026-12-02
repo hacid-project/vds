@@ -10,14 +10,14 @@ datasets that serialize them. It is domain-agnostic; its first application is th
 |:--|:--|
 | Ontology IRI | `https://w3id.org/vds` |
 | Namespace and prefix | `https://w3id.org/vds/`, `vds:` |
-| Version | 2.0.1 (`https://w3id.org/vds/2.0.1/`) |
+| Version | 2.0.2 (`https://w3id.org/vds/2.0.2/`) |
 | Imports | [DOLCE+DnS Ultralite](http://www.ontologydesignpatterns.org/ont/dul/DUL.owl) (DUL) 3.34 |
 | Creators | Miguel Ceriani ([0000-0002-5074-2112](https://orcid.org/0000-0002-5074-2112)), Andrea Giovanni Nuzzolese ([0000-0003-2928-9496](https://orcid.org/0000-0003-2928-9496)) |
 | Licence | [CC BY 4.0](LICENSE) |
 | Citation | [`CITATION.cff`](CITATION.cff); all versions: [10.5281/zenodo.24715690](https://doi.org/10.5281/zenodo.24715690) |
 
 > **Status (2026-12-02): released, IRIs pending.** Version 2.0.1 is released and archived on
-> Zenodo; the IRIs above resolve once the w3id.org pull request for `/vds/` is merged. Until then the ontology is
+> Zenodo, and 2.0.2 is prepared (see [Changes in 2.0.2](#changes-in-202)); the IRIs above resolve once the w3id.org pull request for `/vds/` is merged. Until then the ontology is
 > published as the HACID data module, `https://w3id.org/hacid/onto/data`, from
 > [`hacid-project/knowledge-graph`](https://github.com/hacid-project/knowledge-graph).
 
@@ -48,6 +48,24 @@ Version 2.0 changes, with respect to the data module 1.0:
 [`legacy/hacid-data.ttl`](legacy/hacid-data.ttl) (and `.owl`) is the bridge to be served at the old IRI: it imports
 VDS and declares each old term deprecated, equivalent to its new term and replaced by it (`dcterms:isReplacedBy`),
 so that data and queries with the old IRIs keep their meaning.
+
+## Changes in 2.0.2
+
+A patch version, after a check with [OOPS!](https://oops.linkeddata.es/) (2026-12-02), which found no critical pitfall.
+It changes no inference: the new axioms were already entailed through DUL.
+
+- **Explicit ranges and domains.** The object properties of the resolution, period and offset of a quantization
+  (`vds:hasResolution`, `vds:hasExactResolution`, `vds:hasApproximateResolution`, `vds:hasInPeriodResolution`,
+  `vds:hasPeriod`, `vds:hasOffset`) now state their range, `dul:Region`, which they inherited from `dul:hasRegion`; their
+  inverses state the same class as domain. The datatype counterparts (`vds:hasResolutionValue` and the others) keep no
+  range on purpose: their values are numbers or durations, and `xsd:duration` is not in the OWL 2 datatype map.
+- **Label of `vds:Region`.** "Region of a dimensional space", so that it differs from the label of `dul:Region`, its
+  super-class.
+
+Left as they are, after review: the universal restrictions `vds:Variable`, `vds:FiniteVariable` and
+`vds:DeterministicVariable` ⊑ ∀`dul:hasPart`.(the same class), which OOPS! reports as recursive definitions, and the
+suggestion of making `vds:hasSubDimensionalSpace` transitive (it would add inferred triples on the endpoints of the
+knowledge graphs that use VDS).
 
 ## Files
 
