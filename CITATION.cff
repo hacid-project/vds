@@ -1,0 +1,52 @@
+cff-version: 1.2.0
+message: >-
+  If you use this ontology, please cite it with these metadata. The version
+  DOIs of the releases are on Zenodo, under the concept DOI given here.
+type: software
+title: "VDS: Variables and Dimensional Spaces"
+abstract: >-
+  An OWL ontology of variables (dependent or independent, deterministic or
+  random, derived, aggregating), the dimensional spaces they take values on
+  (continuous or discrete, quantized, composed of other spaces), and the
+  datasets that serialize them, based on DOLCE+DnS Ultralite (DUL). It is
+  domain-agnostic; its first application is the Climate Change Knowledge
+  Graph. VDS was the data module of the ontology network of the HACID project
+  (https://w3id.org/hacid/onto/data).
+authors:
+  - given-names: Miguel
+    family-names: Ceriani
+    affiliation: >-
+      Institute of Cognitive Sciences and Technologies, National Research
+      Council of Italy (CNR-ISTC)
+    orcid: https://orcid.org/0000-0002-5074-2112
+  - given-names: Andrea Giovanni
+    family-names: Nuzzolese
+    affiliation: >-
+      Institute of Cognitive Sciences and Technologies, National Research
+      Council of Italy (CNR-ISTC)
+    orcid: https://orcid.org/0000-0003-2928-9496
+version: "2.0"
+doi: 10.5281/zenodo.24715690
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24715690
+    description: Concept DOI (all the versions)
+  - type: doi
+    value: 10.5281/zenodo.24715691
+    description: Version 2.0
+  - type: url
+    value: https://w3id.org/vds
+    description: Ontology IRI
+license: CC-BY-4.0
+repository-code: https://github.com/hacid-project/vds
+url: https://w3id.org/vds
+keywords:
+  - ontology
+  - OWL
+  - variables
+  - dimensional spaces
+  - datasets
+  - data description
+  - DOLCE+DnS Ultralite
+  - ontology design patterns
+date-released: '2026-12-01'
