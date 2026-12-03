@@ -67,7 +67,9 @@ A minor version: the resolutions, periods and offsets of the quantizations are a
 No term is added or removed; `dul:Amount` is a sub-class of `dul:Region`, so the new axioms narrow the old ones. Checked
 (2026-12-03): HermiT finds VDS, CliSO 3.0.2, DnS Workflows 1.0.2 and DUL consistent and coherent, accepting every usage
 pattern of release 2.0.0 of the CCKG and the running examples of the CCKG paper; OOPS! reports the same pitfalls as for
-2.1.0; metrics unchanged but for the DUL terms used (20, with `dul:Amount`).
+2.1.0; metrics unchanged but for the DUL terms used (20, with `dul:Amount`); the SHACL shapes of the CCKG (with the two
+shapes added for its next release) give the same 54 results with 2.1.0 and 2.2.0, on release 2.0.0 with the fixes of its
+next release applied.
 
 ## Changes in 2.1.0
 
