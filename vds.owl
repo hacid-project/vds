@@ -624,7 +624,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
         <owl:inverseOf rdf:resource="https://w3id.org/vds/isResolutionOf"/>
         <rdfs:domain rdf:resource="https://w3id.org/vds/Quantization"/>
         <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Amount"/>
-        <rdfs:comment xml:lang="en">Associates a quantization with its resolution, an amount (dul:Amount: e.g., 1 day for a daily time axis, 0.11 degrees or 2.2 km for a geodetic grid), which can have its number and unit of measure (to associate directly a literal use vds:hasResolutionValue).</rdfs:comment>
+        <rdfs:comment xml:lang="en">Associates a quantization with its resolution, an amount (dul:Amount: e.g., 1 day for a daily time axis, 0.11 degrees or 2.2 km for a geodetic grid), which can have its number and unit of measure (to associate directly a literal use vds:hasResolutionValue). A quantization of a multi-dimensional space with different resolutions along different dimensions (e.g., a grid of 1.875 by 1.25 degrees) has no single resolution: the resolution of each dimension is given on the quantization of the corresponding sub-dimensional space (vds:hasSubDimensionalSpace).</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
         <rdfs:label xml:lang="en">has resolution</rdfs:label>
     </owl:ObjectProperty>
@@ -2064,7 +2064,7 @@ Gli estremi sono Region dello stesso spazio dimensionale (tipicamente punti, cio
     <!-- https://w3id.org/vds/RegularBinning -->
 
     <owl:Class rdf:about="https://w3id.org/vds/RegularBinning">
-        <rdfs:comment xml:lang="en">A binning whose bins all have the same size, which is the resolution of the binning (e.g., a regular latitude-longitude grid, or daily bins).</rdfs:comment>
+        <rdfs:comment xml:lang="en">A binning whose bins all have the same size, which is the resolution of the binning (e.g., a regular latitude-longitude grid, or daily bins). In a multi-dimensional space whose bins have different sizes along different dimensions (e.g., a grid of 1.875 by 1.25 degrees), the resolution is given for each dimension, on the quantizations of its sub-dimensional spaces (vds:hasSubDimensionalSpace).</rdfs:comment>
         <rdfs:subClassOf rdf:resource="https://w3id.org/vds/Binning"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
         <rdfs:label xml:lang="en">Regular Binning</rdfs:label>

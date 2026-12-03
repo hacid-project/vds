@@ -63,6 +63,11 @@ A minor version: the resolutions, periods and offsets of the quantizations are a
   number and unit of measure (`dul:hasDataValue`, `vds:hasUnitOfMeasure`), as the resolutions in metres of the grids of
   the CCKG. The comments of the twelve properties say so, with examples. The datatype counterparts
   (`vds:hasResolutionValue` and the others) are unchanged.
+- **Resolutions per dimension.** The comments of `vds:hasResolution` and `vds:RegularBinning` say how to describe a
+  quantization of a multi-dimensional space whose steps differ along its dimensions (e.g., a grid of 1.875 by 1.25
+  degrees): it has no single resolution, and the resolution of each dimension is given on the quantization of the
+  corresponding sub-dimensional space (`vds:hasSubDimensionalSpace`). VDS does not state that such a quantization is
+  the product of the quantizations of its dimensions.
 
 No term is added or removed; `dul:Amount` is a sub-class of `dul:Region`, so the new axioms narrow the old ones. Checked
 (2026-12-03): HermiT finds VDS, CliSO 3.0.2, DnS Workflows 1.0.2 and DUL consistent and coherent, accepting every usage

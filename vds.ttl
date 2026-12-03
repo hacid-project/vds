@@ -892,7 +892,7 @@ vds:DataFormat a owl:Class ;
 
 vds:RegularBinning a owl:Class ;
     rdfs:label "Regular Binning"@en ;
-    rdfs:comment "A binning whose bins all have the same size, which is the resolution of the binning (e.g., a regular latitude-longitude grid, or daily bins)."@en ;
+    rdfs:comment "A binning whose bins all have the same size, which is the resolution of the binning (e.g., a regular latitude-longitude grid, or daily bins). In a multi-dimensional space whose bins have different sizes along different dimensions (e.g., a grid of 1.875 by 1.25 degrees), the resolution is given for each dimension, on the quantizations of its sub-dimensional spaces (vds:hasSubDimensionalSpace)."@en ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:subClassOf vds:Binning .
 
@@ -948,7 +948,7 @@ vds:hasOppositeValueOf a owl:ObjectProperty,
 
 vds:hasResolution a owl:ObjectProperty ;
     rdfs:label "has resolution"@en ;
-    rdfs:comment "Associates a quantization with its resolution, an amount (dul:Amount: e.g., 1 day for a daily time axis, 0.11 degrees or 2.2 km for a geodetic grid), which can have its number and unit of measure (to associate directly a literal use vds:hasResolutionValue)."@en ;
+    rdfs:comment "Associates a quantization with its resolution, an amount (dul:Amount: e.g., 1 day for a daily time axis, 0.11 degrees or 2.2 km for a geodetic grid), which can have its number and unit of measure (to associate directly a literal use vds:hasResolutionValue). A quantization of a multi-dimensional space with different resolutions along different dimensions (e.g., a grid of 1.875 by 1.25 degrees) has no single resolution: the resolution of each dimension is given on the quantization of the corresponding sub-dimensional space (vds:hasSubDimensionalSpace)."@en ;
     rdfs:domain vds:Quantization ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:range dul:Amount ;
@@ -1142,16 +1142,16 @@ Gli estremi sono Region dello stesso spazio dimensionale (tipicamente punti, cio
             owl:onProperty vds:hasLowerBoundary ],
         [ a owl:Restriction ;
             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onDataRange rdfs:Literal ;
+            owl:onProperty vds:lowerBoundaryValue ],
+        [ a owl:Restriction ;
+            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onClass vds:Region ;
             owl:onProperty vds:hasUpperBoundary ],
         [ a owl:Restriction ;
             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onDataRange rdfs:Literal ;
             owl:onProperty vds:upperBoundaryValue ],
-        [ a owl:Restriction ;
-            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onDataRange rdfs:Literal ;
-            owl:onProperty vds:lowerBoundaryValue ],
         vds:Region ;
     prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/Interval> .
 
@@ -1267,11 +1267,11 @@ vds:Variable a owl:Class ;
     rdfs:label "Variable"@en ;
     rdfs:comment "A variable is an abstraction that has meaning in the context of some relation between different variables and can be associated to different values in a set that is usually well defined. The set of possible values is represented by a vds:DimensionalSpace; the two are linked via the vds:hasValuesOn property."@en ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
-    rdfs:subClassOf [ a owl:Class ;
-            owl:unionOf ( vds:DeterministicVariable vds:RandomVariable ) ],
-        [ a owl:Restriction ;
+    rdfs:subClassOf [ a owl:Restriction ;
             owl:allValuesFrom vds:Variable ;
             owl:onProperty dul:hasPart ],
+        [ a owl:Class ;
+            owl:unionOf ( vds:DeterministicVariable vds:RandomVariable ) ],
         dul:Concept .
 
 dul:associatedWith a owl:ObjectProperty .
