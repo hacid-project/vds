@@ -10,14 +10,14 @@
      xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
      xmlns:terms="http://purl.org/dc/terms/">
     <owl:Ontology rdf:about="https://w3id.org/vds">
-        <owl:versionIRI rdf:resource="https://w3id.org/vds/2.1.0/"/>
-        <owl:priorVersion rdf:resource="https://w3id.org/vds/2.0.2/"/>
+        <owl:versionIRI rdf:resource="https://w3id.org/vds/2.2.0/"/>
+        <owl:priorVersion rdf:resource="https://w3id.org/vds/2.1.0/"/>
         <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <terms:replaces rdf:resource="https://w3id.org/hacid/onto/data"/>
         <prov:wasRevisionOf rdf:resource="https://w3id.org/hacid/onto/data/1.0/"/>
         <vann:preferredNamespacePrefix>vds</vann:preferredNamespacePrefix>
         <vann:preferredNamespaceUri>https://w3id.org/vds/</vann:preferredNamespaceUri>
-        <owl:versionInfo>2.1.0</owl:versionInfo>
+        <owl:versionInfo>2.2.0</owl:versionInfo>
         <terms:creator rdf:resource="https://orcid.org/0000-0002-5074-2112"/>
         <terms:creator rdf:resource="https://orcid.org/0000-0003-2928-9496"/>
         <terms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
@@ -136,6 +136,21 @@ VDS was the data module of the ontology network of the HACID project (https://w3
         <rdfs:comment xml:lang="en">Associates a discrete dimensional space (based on a continuum) with the quantization it adopts, i.e. the discretization of the continuum of which it is a restriction (e.g., the daily time steps of 2024 adopt the quantization of time in daily bins).</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
         <rdfs:label xml:lang="en">adopts quantization</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/vds/adoptsUnitOfMeasure -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/vds/adoptsUnitOfMeasure">
+        <rdfs:subPropertyOf rdf:resource="https://w3id.org/vds/basedOnDimensionalSpace"/>
+        <rdfs:subPropertyOf rdf:resource="https://w3id.org/vds/hasUnitOfMeasure"/>
+        <owl:inverseOf rdf:resource="https://w3id.org/vds/isUnitOfMeasureAdoptedBy"/>
+        <rdfs:domain rdf:resource="https://w3id.org/vds/DimensionalSpace"/>
+        <rdfs:range rdf:resource="https://w3id.org/vds/UnitOfMeasure"/>
+        <rdfs:comment xml:lang="en">Associates a dimensional space with the unit of measure it adopts, i.e. the scale on which its values are measured, of which the dimensional space is a restriction or a structuring (e.g., the temperatures between 200 K and 330 K adopt the kelvin). It is to units of measure what vds:adoptsQuantization is to quantizations. The unit of measure of a variable is the dimensional space it has values on (vds:hasValuesOn), if that is a unit of measure, or the unit of measure that this dimensional space adopts.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
+        <rdfs:label xml:lang="en">adopts unit of measure</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -275,8 +290,8 @@ VDS was the data module of the ontology network of the HACID project (https://w3
         <rdfs:subPropertyOf rdf:resource="https://w3id.org/vds/hasApproximateRegion"/>
         <owl:inverseOf rdf:resource="https://w3id.org/vds/isApproximateResolutionOf"/>
         <rdfs:domain rdf:resource="https://w3id.org/vds/Quantization"/>
-        <rdfs:range rdf:resource="https://w3id.org/vds/Region"/>
-        <rdfs:comment xml:lang="en">Associates a quantization with its approximate resolution.</rdfs:comment>
+        <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Amount"/>
+        <rdfs:comment xml:lang="en">Associates a quantization with its approximate resolution, an amount (dul:Amount).</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
         <rdfs:label xml:lang="en">has approximate resolution</rdfs:label>
     </owl:ObjectProperty>
@@ -438,8 +453,8 @@ VDS was the data module of the ontology network of the HACID project (https://w3
         <rdfs:subPropertyOf rdf:resource="https://w3id.org/vds/hasExactRegion"/>
         <owl:inverseOf rdf:resource="https://w3id.org/vds/isExactResolutionOf"/>
         <rdfs:domain rdf:resource="https://w3id.org/vds/Quantization"/>
-        <rdfs:range rdf:resource="https://w3id.org/vds/Region"/>
-        <rdfs:comment xml:lang="en">Associates a quantization with its exact resolution.</rdfs:comment>
+        <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Amount"/>
+        <rdfs:comment xml:lang="en">Associates a quantization with its exact resolution, an amount (dul:Amount).</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
         <rdfs:label xml:lang="en">has exact resolution</rdfs:label>
     </owl:ObjectProperty>
@@ -452,8 +467,8 @@ VDS was the data module of the ontology network of the HACID project (https://w3
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasRegion"/>
         <owl:inverseOf rdf:resource="https://w3id.org/vds/isInPeriodResolutionOf"/>
         <rdfs:domain rdf:resource="https://w3id.org/vds/PeriodicBinning"/>
-        <rdfs:range rdf:resource="https://w3id.org/vds/Region"/>
-        <rdfs:comment xml:lang="en">Associates a periodic binning with the resolution adopted inside each period (to associate a literal resource use vds:hasInPeriodResolutionValue).</rdfs:comment>
+        <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Amount"/>
+        <rdfs:comment xml:lang="en">Associates a periodic binning with the resolution adopted inside each period, an amount (dul:Amount: e.g., 1 month for the months of each year) (to associate a literal resource use vds:hasInPeriodResolutionValue).</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
         <rdfs:label xml:lang="en">has in period resolution</rdfs:label>
     </owl:ObjectProperty>
@@ -497,8 +512,8 @@ VDS was the data module of the ontology network of the HACID project (https://w3
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasRegion"/>
         <owl:inverseOf rdf:resource="https://w3id.org/vds/isOffsetOf"/>
         <rdfs:domain rdf:resource="https://w3id.org/vds/Quantization"/>
-        <rdfs:range rdf:resource="https://w3id.org/vds/Region"/>
-        <rdfs:comment xml:lang="en">Optionally associates a quantization with an offset in respect to the given reference frame (to associate directly a literal use vds:hasOffsetValue).</rdfs:comment>
+        <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Amount"/>
+        <rdfs:comment xml:lang="en">Optionally associates a quantization with its offset with respect to the given reference frame, an amount (dul:Amount: e.g., 12 hours for a daily sampling at noon, or 0.055 degrees for a grid shifted by half of its resolution of 0.11 degrees) (to associate directly a literal use vds:hasOffsetValue).</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
         <rdfs:label xml:lang="en">has offset</rdfs:label>
     </owl:ObjectProperty>
@@ -539,8 +554,8 @@ VDS was the data module of the ontology network of the HACID project (https://w3
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasRegion"/>
         <owl:inverseOf rdf:resource="https://w3id.org/vds/isPeriodOf"/>
         <rdfs:domain rdf:resource="https://w3id.org/vds/PeriodicBinning"/>
-        <rdfs:range rdf:resource="https://w3id.org/vds/Region"/>
-        <rdfs:comment xml:lang="en">Associates a periodic regular grid with its period (to associate directly a literal use vds:hasPeriodValue).</rdfs:comment>
+        <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Amount"/>
+        <rdfs:comment xml:lang="en">Associates a periodic regular grid with its period, an amount (dul:Amount: e.g., 1 year for the months of each year) (to associate directly a literal use vds:hasPeriodValue).</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
         <rdfs:label xml:lang="en">has period</rdfs:label>
     </owl:ObjectProperty>
@@ -623,8 +638,8 @@ VDS was the data module of the ontology network of the HACID project (https://w3
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasRegion"/>
         <owl:inverseOf rdf:resource="https://w3id.org/vds/isResolutionOf"/>
         <rdfs:domain rdf:resource="https://w3id.org/vds/Quantization"/>
-        <rdfs:range rdf:resource="https://w3id.org/vds/Region"/>
-        <rdfs:comment xml:lang="en">Associates a quantization with its resolution (to associate directly a literal use vds:hasResolutionValue).</rdfs:comment>
+        <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Amount"/>
+        <rdfs:comment xml:lang="en">Associates a quantization with its resolution, an amount (dul:Amount: e.g., 1 day for a daily time axis, 0.11 degrees or 2.2 km for a geodetic grid), which can have its number and unit of measure (to associate directly a literal use vds:hasResolutionValue). A quantization of a multi-dimensional space with different resolutions along different dimensions (e.g., a grid of 1.875 by 1.25 degrees) has no single resolution: the resolution of each dimension is given on the quantization of the corresponding sub-dimensional space (vds:hasSubDimensionalSpace).</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
         <rdfs:label xml:lang="en">has resolution</rdfs:label>
     </owl:ObjectProperty>
@@ -682,7 +697,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
         <owl:inverseOf rdf:resource="https://w3id.org/vds/isUnitOfMeasureOf"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Entity"/>
         <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#UnitOfMeasure"/>
-        <rdfs:comment xml:lang="en">Property that links an object that can be measured to its corresponding unit of measure.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Links an entity that can be measured to its unit of measure. For a dimensional space use its sub-property vds:adoptsUnitOfMeasure, and for a region (e.g., an amount) vds:isMeasuredIn; the unit of measure of a variable is given by the dimensional space it has values on (vds:hasValuesOn).</rdfs:comment>
         <rdfs:comment xml:lang="it">Proprietà che collega un oggetto misurabile alla sua unità di misura corrispondente.</rdfs:comment>
         <rdfs:label xml:lang="it">ha unità di misura</rdfs:label>
         <rdfs:label xml:lang="en">has unit of measure</rdfs:label>
@@ -836,9 +851,9 @@ VDS was the data module of the ontology network of the HACID project (https://w3
     <owl:ObjectProperty rdf:about="https://w3id.org/vds/isApproximateResolutionOf">
         <rdfs:subPropertyOf rdf:resource="https://w3id.org/vds/isResolutionOf"/>
         <rdfs:subPropertyOf rdf:resource="https://w3id.org/vds/isApproximateRegionFor"/>
-        <rdfs:domain rdf:resource="https://w3id.org/vds/Region"/>
+        <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Amount"/>
         <rdfs:range rdf:resource="https://w3id.org/vds/Quantization"/>
-        <rdfs:comment xml:lang="en">Associates a resource with a quantization of which the resource is an approximate resolution.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Associates an amount with a quantization of which the amount is an approximate resolution.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
         <rdfs:label xml:lang="en">is approximate resolution of</rdfs:label>
     </owl:ObjectProperty>
@@ -1016,9 +1031,9 @@ VDS was the data module of the ontology network of the HACID project (https://w3
     <owl:ObjectProperty rdf:about="https://w3id.org/vds/isExactResolutionOf">
         <rdfs:subPropertyOf rdf:resource="https://w3id.org/vds/isResolutionOf"/>
         <rdfs:subPropertyOf rdf:resource="https://w3id.org/vds/isExactRegionFor"/>
-        <rdfs:domain rdf:resource="https://w3id.org/vds/Region"/>
+        <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Amount"/>
         <rdfs:range rdf:resource="https://w3id.org/vds/Quantization"/>
-        <rdfs:comment xml:lang="en">Associates a resource with a quantization of which the resource is the exact resolution.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Associates an amount with a quantization of which the amount is the exact resolution.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
         <rdfs:label xml:lang="en">is exact resolution of</rdfs:label>
     </owl:ObjectProperty>
@@ -1029,9 +1044,9 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:ObjectProperty rdf:about="https://w3id.org/vds/isInPeriodResolutionOf">
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isRegionFor"/>
-        <rdfs:domain rdf:resource="https://w3id.org/vds/Region"/>
+        <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Amount"/>
         <rdfs:range rdf:resource="https://w3id.org/vds/PeriodicBinning"/>
-        <rdfs:comment xml:lang="en">Associates a resource with a periodic binning of which the resource is the resolution adopted inside each period.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Associates an amount with a periodic binning of which the amount is the resolution adopted inside each period.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
         <rdfs:label xml:lang="en">is in period resolution of</rdfs:label>
     </owl:ObjectProperty>
@@ -1082,13 +1097,28 @@ VDS was the data module of the ontology network of the HACID project (https://w3
     
 
 
+    <!-- https://w3id.org/vds/isMeasuredIn -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/vds/isMeasuredIn">
+        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isParametrizedBy"/>
+        <rdfs:subPropertyOf rdf:resource="https://w3id.org/vds/hasUnitOfMeasure"/>
+        <owl:inverseOf rdf:resource="https://w3id.org/vds/isUnitOfMeasureOfRegion"/>
+        <rdfs:domain rdf:resource="https://w3id.org/vds/Region"/>
+        <rdfs:range rdf:resource="https://w3id.org/vds/UnitOfMeasure"/>
+        <rdfs:comment xml:lang="en">Associates a region with the unit of measure in which it is expressed, which parametrizes it, as in DOLCE+DnS Ultralite (e.g., the amount of 2.2 km, with data value 2200, is measured in metres).</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
+        <rdfs:label xml:lang="en">is measured in</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
     <!-- https://w3id.org/vds/isOffsetOf -->
 
     <owl:ObjectProperty rdf:about="https://w3id.org/vds/isOffsetOf">
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isRegionFor"/>
-        <rdfs:domain rdf:resource="https://w3id.org/vds/Region"/>
+        <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Amount"/>
         <rdfs:range rdf:resource="https://w3id.org/vds/Quantization"/>
-        <rdfs:comment xml:lang="en">Associates a resource with a quantization of which the resource is the offset.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Associates an amount with a quantization of which the amount is the offset.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
         <rdfs:label xml:lang="en">is offset of</rdfs:label>
     </owl:ObjectProperty>
@@ -1112,9 +1142,9 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:ObjectProperty rdf:about="https://w3id.org/vds/isPeriodOf">
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isRegionFor"/>
-        <rdfs:domain rdf:resource="https://w3id.org/vds/Region"/>
+        <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Amount"/>
         <rdfs:range rdf:resource="https://w3id.org/vds/PeriodicBinning"/>
-        <rdfs:comment xml:lang="en">Associates a resource with a periodic binning of which the resource is the period.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Associates an amount with a periodic binning of which the amount is the period.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
         <rdfs:label xml:lang="en">is period of</rdfs:label>
     </owl:ObjectProperty>
@@ -1220,9 +1250,9 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:ObjectProperty rdf:about="https://w3id.org/vds/isResolutionOf">
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isRegionFor"/>
-        <rdfs:domain rdf:resource="https://w3id.org/vds/Region"/>
+        <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Amount"/>
         <rdfs:range rdf:resource="https://w3id.org/vds/Quantization"/>
-        <rdfs:comment xml:lang="en">Associates a resource with a quantization of which the resource is the resolution.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Associates an amount with a quantization of which the amount is the resolution.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
         <rdfs:label xml:lang="en">is resolution of</rdfs:label>
     </owl:ObjectProperty>
@@ -1317,10 +1347,38 @@ VDS was the data module of the ontology network of the HACID project (https://w3
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#UnitOfMeasure"/>
         <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Entity"/>
-        <rdfs:comment xml:lang="en">Property that links a unit of measure to the object or measured value.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Links a unit of measure to the entity or measured value. See its sub-properties vds:isUnitOfMeasureAdoptedBy (dimensional spaces) and vds:isUnitOfMeasureOfRegion (regions).</rdfs:comment>
         <rdfs:comment xml:lang="it">Proprietà che collega un&apos;unità di misura all&apos;oggetto o al valore misurato.</rdfs:comment>
         <rdfs:label xml:lang="en">is unit of measure of</rdfs:label>
         <rdfs:label xml:lang="it">è unità di misura di</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/vds/isUnitOfMeasureAdoptedBy -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/vds/isUnitOfMeasureAdoptedBy">
+        <rdfs:subPropertyOf rdf:resource="https://w3id.org/vds/isBasisOfDimensionalSpace"/>
+        <rdfs:subPropertyOf rdf:resource="https://w3id.org/vds/isUnitOfMeasureOf"/>
+        <rdfs:domain rdf:resource="https://w3id.org/vds/UnitOfMeasure"/>
+        <rdfs:range rdf:resource="https://w3id.org/vds/DimensionalSpace"/>
+        <rdfs:comment xml:lang="en">Associates a unit of measure with a dimensional space that adopts it.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
+        <rdfs:label xml:lang="en">is unit of measure adopted by</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/vds/isUnitOfMeasureOfRegion -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/vds/isUnitOfMeasureOfRegion">
+        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#parametrizes"/>
+        <rdfs:subPropertyOf rdf:resource="https://w3id.org/vds/isUnitOfMeasureOf"/>
+        <rdfs:domain rdf:resource="https://w3id.org/vds/UnitOfMeasure"/>
+        <rdfs:range rdf:resource="https://w3id.org/vds/Region"/>
+        <rdfs:comment xml:lang="en">Associates a unit of measure with a region measured in it, which it parametrizes.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
+        <rdfs:label xml:lang="en">is unit of measure of region</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -2064,7 +2122,7 @@ Gli estremi sono Region dello stesso spazio dimensionale (tipicamente punti, cio
     <!-- https://w3id.org/vds/RegularBinning -->
 
     <owl:Class rdf:about="https://w3id.org/vds/RegularBinning">
-        <rdfs:comment xml:lang="en">A binning whose bins all have the same size, which is the resolution of the binning (e.g., a regular latitude-longitude grid, or daily bins).</rdfs:comment>
+        <rdfs:comment xml:lang="en">A binning whose bins all have the same size, which is the resolution of the binning (e.g., a regular latitude-longitude grid, or daily bins). In a multi-dimensional space whose bins have different sizes along different dimensions (e.g., a grid of 1.875 by 1.25 degrees), the resolution is given for each dimension, on the quantizations of its sub-dimensional spaces (vds:hasSubDimensionalSpace).</rdfs:comment>
         <rdfs:subClassOf rdf:resource="https://w3id.org/vds/Binning"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
         <rdfs:label xml:lang="en">Regular Binning</rdfs:label>
@@ -2171,6 +2229,26 @@ Gli estremi sono Region dello stesso spazio dimensionale (tipicamente punti, cio
         <rdfs:comment xml:lang="en">A region in time.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
         <rdfs:label xml:lang="en">Temporal Region</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/vds/UnitOfMeasure -->
+
+    <owl:Class rdf:about="https://w3id.org/vds/UnitOfMeasure">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#UnitOfMeasure"/>
+                    <rdf:Description rdf:about="https://w3id.org/vds/DimensionalSpace"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#UnitOfMeasure"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/vds/DimensionalSpace"/>
+        <rdfs:comment xml:lang="en">A unit of measure that is also a dimensional space: the scale of the values measured in that unit (e.g., the kelvin, as the space of the temperatures in kelvin). As a quantization, it is both a dimensional space and a property of the dimensional spaces that adopt it (vds:adoptsUnitOfMeasure); regions are measured in it (vds:isMeasuredIn). It can be based on the dimension of the quantity it measures (vds:basedOnDimensionalSpace: e.g., the second on the dimension of durations, the kelvin on that of temperatures). A unit gives a scale but no origin: e.g., the instants of time counted in seconds since an epoch are a reference frame, based on the dimension of time, that adopts the second. Every unit of measure of DOLCE+DnS Ultralite (dul:UnitOfMeasure) that is a dimensional space is a unit of measure of VDS.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
+        <rdfs:label xml:lang="en">Unit of Measure as Dimensional Space</rdfs:label>
     </owl:Class>
     
 
