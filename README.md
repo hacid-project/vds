@@ -54,13 +54,14 @@ so that data and queries with the old IRIs keep their meaning.
 
 ## Changes in 2.2.0
 
-A minor version: the resolutions, periods and offsets of the quantizations are amounts.
+A minor version: the resolutions, periods and offsets of the quantizations are amounts, and the units of measure are
+dimensional spaces.
 
 - **Range `dul:Amount`** (in place of `vds:Region`) for `vds:hasResolution`, `vds:hasExactResolution`,
   `vds:hasApproximateResolution`, `vds:hasInPeriodResolution`, `vds:hasPeriod` and `vds:hasOffset`, and domain
   `dul:Amount` for their inverses. A resolution, a period or an offset is a magnitude (1 day, 1 year, 0.11 degrees,
   2.2 km, 12 hours), i.e. an amount, a quantity independent of how it is measured, not any region; it can have its
-  number and unit of measure (`dul:hasDataValue`, `vds:hasUnitOfMeasure`), as the resolutions in metres of the grids of
+  number (`dul:hasDataValue`) and unit of measure (`vds:isMeasuredIn`), as the resolutions in metres of the grids of
   the CCKG. The comments of the twelve properties say so, with examples. The datatype counterparts
   (`vds:hasResolutionValue` and the others) are unchanged.
 - **Resolutions per dimension.** The comments of `vds:hasResolution` and `vds:RegularBinning` say how to describe a
@@ -68,13 +69,32 @@ A minor version: the resolutions, periods and offsets of the quantizations are a
   degrees): it has no single resolution, and the resolution of each dimension is given on the quantization of the
   corresponding sub-dimensional space (`vds:hasSubDimensionalSpace`). VDS does not state that such a quantization is
   the product of the quantizations of its dimensions.
+- **Units of measure as dimensional spaces.** New class `vds:UnitOfMeasure` ("Unit of Measure as Dimensional Space"),
+  equivalent to `dul:UnitOfMeasure` ⊓ `vds:DimensionalSpace`: a unit is the scale of the values measured in it (the
+  kelvin, as the space of temperatures in kelvin), based on the dimension of the quantity it measures
+  (`vds:basedOnDimensionalSpace`: the second on durations, the kelvin on temperatures). As a quantization, it is both a
+  dimensional space and a property of the dimensional spaces that adopt it. A unit gives a scale but no origin: instants
+  counted in seconds since an epoch are a reference frame that adopts the second.
+- **Two properties for the unit of measure**, in place of the generic `vds:hasUnitOfMeasure`:
+  - `vds:adoptsUnitOfMeasure` (inverse `vds:isUnitOfMeasureAdoptedBy`): from a dimensional space to the unit it
+    adopts; a sub-property of `vds:basedOnDimensionalSpace` (and so of `vds:isSpecializationOfVariable`), as
+    `vds:adoptsQuantization`;
+  - `vds:isMeasuredIn` (inverse `vds:isUnitOfMeasureOfRegion`): from a region (e.g. an amount) to its unit; a
+    sub-property of `dul:isParametrizedBy`, as in DUL, where units of measure are parameters on regions.
 
-No term is added or removed; `dul:Amount` is a sub-class of `dul:Region`, so the new axioms narrow the old ones. Checked
-(2026-12-03): HermiT finds VDS, CliSO 3.0.2, DnS Workflows 1.0.2 and DUL consistent and coherent, accepting every usage
-pattern of release 2.0.0 of the CCKG and the running examples of the CCKG paper; OOPS! reports the same pitfalls as for
-2.1.0; metrics unchanged but for the DUL terms used (20, with `dul:Amount`); the SHACL shapes of the CCKG (with the two
-shapes added for its next release) give the same 54 results with 2.1.0 and 2.2.0, on release 2.0.0 with the fixes of its
-next release applied.
+  The unit of measure of a variable is the dimensional space it has values on (`vds:hasValuesOn`), if that is a unit,
+  or the unit that this dimensional space adopts. `vds:hasUnitOfMeasure` and `vds:isUnitOfMeasureOf` are kept, unchanged
+  (domain `dul:Entity`), as super-properties of the new ones, so that data using them keep their meaning; their
+  comments point to the new ones.
+
+No term is removed: the axioms of the terms of 2.1.0 are unchanged or narrowed (`dul:Amount` is a sub-class of
+`dul:Region`), and the new terms add one class and four properties. Checked (2026-12-03): HermiT finds VDS, CliSO 3.0.2,
+DnS Workflows 1.0.2 and DUL consistent and coherent, accepting every usage pattern of release 2.0.0 of the CCKG (whose
+units, typed `dul:UnitOfMeasure` and `vds:DimensionalSpace`, are classified as `vds:UnitOfMeasure`) and the running
+examples of the CCKG paper; OOPS! reports the same pitfalls as for 2.1.0; metrics: 50 classes, 93 object and 11
+datatype properties, 456 logical axioms, 20 DUL terms used (with `dul:Amount`), SRIQ(D); the SHACL shapes of the CCKG
+(with the two shapes added for its next release) give the same 54 results with 2.1.0 and 2.2.0, on release 2.0.0 with
+the fixes of its next release applied.
 
 ## Changes in 2.1.0
 
