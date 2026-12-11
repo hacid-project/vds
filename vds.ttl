@@ -1186,6 +1186,10 @@ Gli estremi sono Region dello stesso spazio dimensionale (tipicamente punti, cio
     rdfs:subClassOf [ a owl:Restriction ;
             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onDataRange rdfs:Literal ;
+            owl:onProperty vds:lowerBoundaryValue ],
+        [ a owl:Restriction ;
+            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onDataRange rdfs:Literal ;
             owl:onProperty vds:upperBoundaryValue ],
         [ a owl:Restriction ;
             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
@@ -1195,10 +1199,6 @@ Gli estremi sono Region dello stesso spazio dimensionale (tipicamente punti, cio
             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onClass vds:Region ;
             owl:onProperty vds:hasUpperBoundary ],
-        [ a owl:Restriction ;
-            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onDataRange rdfs:Literal ;
-            owl:onProperty vds:lowerBoundaryValue ],
         vds:Region ;
     prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/Interval> .
 
@@ -1314,11 +1314,11 @@ vds:Variable a owl:Class ;
     rdfs:label "Variable"@en ;
     rdfs:comment "A variable is an abstraction that has meaning in the context of some relation between different variables and can be associated to different values in a set that is usually well defined. The set of possible values is represented by a vds:DimensionalSpace; the two are linked via the vds:hasValuesOn property."@en ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
-    rdfs:subClassOf [ a owl:Class ;
-            owl:unionOf ( vds:DeterministicVariable vds:RandomVariable ) ],
-        [ a owl:Restriction ;
+    rdfs:subClassOf [ a owl:Restriction ;
             owl:allValuesFrom vds:Variable ;
             owl:onProperty dul:hasPart ],
+        [ a owl:Class ;
+            owl:unionOf ( vds:DeterministicVariable vds:RandomVariable ) ],
         dul:Concept .
 
 dul:associatedWith a owl:ObjectProperty .
@@ -1329,7 +1329,7 @@ dul:associatedWith a owl:ObjectProperty .
     dcterms:creator <https://orcid.org/0000-0002-5074-2112>,
         <https://orcid.org/0000-0003-2928-9496> ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:modified "2026-12-03"^^xsd:date ;
+    dcterms:modified "2026-12-11"^^xsd:date ;
     dcterms:replaces <https://w3id.org/hacid/onto/data> ;
     dcterms:title "VDS: Variables and Dimensional Spaces"@en ;
     vann:preferredNamespacePrefix "vds" ;
@@ -1350,17 +1350,10 @@ In order to avoid unnecessary complexity in concrete usage, a vds:DimensionalSpa
 
 VDS was the data module of the ontology network of the HACID project (https://w3id.org/hacid/onto/data, version 1.0). Version 2.0 is its first version under its own name and namespace: it is based directly on DOLCE+DnS Ultralite (DUL), in place of the HACID top-level, and it includes the terms of the top-level it needs that are not in DUL (exact and approximate regions, units of measure, intervals). The old IRIs are deprecated, and declared equivalent to the new ones by https://w3id.org/hacid/onto/data."""@en ;
     owl:imports <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl> ;
-    owl:priorVersion <https://w3id.org/vds/2.1.0/> ;
-    owl:versionIRI <https://w3id.org/vds/2.2.0/> ;
-    owl:versionInfo "2.2.0" ;
+    owl:priorVersion <https://w3id.org/vds/2.2.0/> ;
+    owl:versionIRI <https://w3id.org/vds/2.3.0/> ;
+    owl:versionInfo "2.3.0" ;
     prov:wasRevisionOf <https://w3id.org/hacid/onto/data/1.0/> .
-
-[] a owl:Class ;
-    owl:equivalentClass [ a owl:Class ;
-            owl:intersectionOf ( vds:DependentVariable [ a owl:Restriction ;
-                        owl:allValuesFrom vds:FiniteVariable ;
-                        owl:onProperty vds:dependsOnVariable ] ) ] ;
-    owl:intersectionOf ( vds:DependentVariable vds:FiniteVariable ) .
 
 [] a owl:Class ;
     owl:equivalentClass [ a owl:Class ;
@@ -1368,4 +1361,11 @@ VDS was the data module of the ontology network of the HACID project (https://w3
                         owl:onProperty vds:hasValuesOn ;
                         owl:someValuesFrom vds:FiniteDimensionalSpace ] ) ] ;
     owl:intersectionOf ( vds:FiniteVariable vds:IndependentVariable ) .
+
+[] a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( vds:DependentVariable [ a owl:Restriction ;
+                        owl:allValuesFrom vds:FiniteVariable ;
+                        owl:onProperty vds:dependsOnVariable ] ) ] ;
+    owl:intersectionOf ( vds:DependentVariable vds:FiniteVariable ) .
 
