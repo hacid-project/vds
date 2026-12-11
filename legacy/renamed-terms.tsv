@@ -16,3 +16,5 @@ https://w3id.org/hacid/onto/top-level/isUnitOfMeasureOf	https://w3id.org/vds/isU
 https://w3id.org/hacid/onto/top-level/isUpperBoundaryOf	https://w3id.org/vds/isUpperBoundaryOf	moved to VDS
 https://w3id.org/hacid/onto/top-level/lowerBoundaryValue	https://w3id.org/vds/lowerBoundaryValue	moved to VDS
 https://w3id.org/hacid/onto/top-level/upperBoundaryValue	https://w3id.org/vds/upperBoundaryValue	moved to VDS
+https://w3id.org/hacid/onto/data/hasRegion	https://w3id.org/vds/containsRegion	renamed in the data module before 1.0
+https://w3id.org/hacid/onto/data/Aggregation	https://w3id.org/vds/AggregationSpecification	renamed in the data module before 1.0

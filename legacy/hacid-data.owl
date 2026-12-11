@@ -15,7 +15,7 @@
         <owl:versionInfo>bridge to VDS 2.0</owl:versionInfo>
         <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
         <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds"/>
-        <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-30</dcterms:modified>
+        <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-11</dcterms:modified>
         <dcterms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
         <dcterms:creator rdf:resource="https://orcid.org/0000-0002-5074-2112"/>
         <dcterms:creator rdf:resource="https://orcid.org/0000-0003-2928-9496"/>
@@ -998,5 +998,19 @@
     <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
     <owl:equivalentClass rdf:resource="https://w3id.org/vds/Dataset"/>
     <rdfs:label xml:lang="en">Dataset</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/hacid/onto/data/hasRegion">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/containsRegion"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentProperty rdf:resource="https://w3id.org/vds/containsRegion"/>
+    <rdfs:label xml:lang="en">has region (deprecated)</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/hacid/onto/data/Aggregation">
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://w3id.org/vds/AggregationSpecification"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/hacid/onto/data"/>
+    <owl:equivalentClass rdf:resource="https://w3id.org/vds/AggregationSpecification"/>
+    <rdfs:label xml:lang="en">Aggregation (deprecated)</rdfs:label>
   </owl:Class>
 </rdf:RDF>

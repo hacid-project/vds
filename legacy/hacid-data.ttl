@@ -12,6 +12,13 @@ olddata:AbsoluteAnomaly a owl:Class ;
     owl:deprecated true ;
     owl:equivalentClass vds:AbsoluteAnomaly .
 
+olddata:Aggregation a owl:Class ;
+    rdfs:label "Aggregation (deprecated)"@en ;
+    dcterms:isReplacedBy vds:AggregationSpecification ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentClass vds:AggregationSpecification .
+
 olddata:AggregationSpecification a owl:Class ;
     rdfs:label "Aggregation Specification"@en ;
     dcterms:isReplacedBy vds:AggregationSpecification ;
@@ -607,6 +614,13 @@ olddata:hasReferencePoint a owl:ObjectProperty ;
     owl:deprecated true ;
     owl:equivalentProperty vds:hasReferencePoint .
 
+olddata:hasRegion a owl:ObjectProperty ;
+    rdfs:label "has region (deprecated)"@en ;
+    dcterms:isReplacedBy vds:containsRegion ;
+    rdfs:isDefinedBy <https://w3id.org/hacid/onto/data> ;
+    owl:deprecated true ;
+    owl:equivalentProperty vds:containsRegion .
+
 olddata:hasRegionValue a owl:DatatypeProperty ;
     rdfs:label "has region value"@en ;
     dcterms:isReplacedBy vds:hasRegionValue ;
@@ -991,7 +1005,7 @@ olddata:specifiesVariableSpecializationFor a owl:ObjectProperty ;
         <https://orcid.org/0000-0003-2928-9496> ;
     dcterms:isReplacedBy <https://w3id.org/vds> ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:modified "2026-11-30"^^xsd:date ;
+    dcterms:modified "2026-12-11"^^xsd:date ;
     rdfs:comment "Deprecated. This module of the HACID ontology network now continues as VDS: Variables and Dimensional Spaces (https://w3id.org/vds, version 2.0), based directly on DOLCE+DnS Ultralite. This bridge imports it and declares each term of the old namespace (https://w3id.org/hacid/onto/data/) deprecated and equivalent to the term that replaces it, so that data and queries that use the old IRIs keep their meaning. Version 1.0 of the module, as it was last published here, is https://w3id.org/hacid/onto/data/1.0/."@en ;
     owl:deprecated true ;
     owl:imports <https://w3id.org/vds> ;
