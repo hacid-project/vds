@@ -1,0 +1,73 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qb: <http://purl.org/linked-data/cube#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix vds: <https://w3id.org/vds/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dcterms:created a owl:AnnotationProperty .
+
+dcterms:creator a owl:AnnotationProperty .
+
+dcterms:license a owl:AnnotationProperty .
+
+dcterms:modified a owl:AnnotationProperty .
+
+dcterms:title a owl:AnnotationProperty .
+
+skos:closeMatch a owl:AnnotationProperty .
+
+skos:narrowMatch a owl:AnnotationProperty .
+
+skos:relatedMatch a owl:AnnotationProperty .
+
+vds:DataConsumingProcess rdfs:subClassOf prov:Activity .
+
+vds:DataGeneratingProcess rdfs:subClassOf prov:Activity .
+
+vds:DataSource skos:closeMatch dcat:Distribution .
+
+vds:Dataset rdfs:subClassOf prov:Entity ;
+    skos:closeMatch qb:DataSet,
+        dcat:Dataset .
+
+vds:DependentVariable skos:closeMatch qb:MeasureProperty .
+
+vds:IndependentVariable skos:closeMatch qb:DimensionProperty .
+
+vds:Instant skos:narrowMatch time:Instant .
+
+vds:Interval skos:narrowMatch time:Interval .
+
+vds:Region skos:relatedMatch geo:SpatialObject .
+
+vds:UnitOfMeasure skos:closeMatch <http://qudt.org/schema/qudt/Unit> .
+
+vds:Variable skos:relatedMatch sosa:ObservableProperty .
+
+vds:alignments a owl:Ontology ;
+    rdfs:label "VDS alignments"@en ;
+    dcterms:created "2026-12-11"^^xsd:date ;
+    dcterms:creator <https://orcid.org/0000-0002-5074-2112>,
+        <https://orcid.org/0000-0003-2928-9496> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-11"^^xsd:date ;
+    dcterms:title "VDS alignments: Variables and Dimensional Spaces and standard vocabularies"@en ;
+    rdfs:comment """The alignment of VDS with standard vocabularies. With PROV-O, it states OWL axioms, since the notions agree: data-generating and data-consuming processes are activities, datasets are entities, and inputs and outputs are usage and generation. With DCAT, the RDF Data Cube vocabulary, OWL-Time, GeoSPARQL, QUDT and SOSA, whose notions are close but differ, it states SKOS mapping relations, used here as annotations, so that the correspondence is documented without importing those ontologies.
+
+The derivation of a dataset from another (prov:wasDerivedFrom), when the first is the output of a process of which the second is an input, is not stated as an axiom on PROV-O terms; it can be computed with the SPARQL query given in the documentation of the module."""@en ;
+    owl:imports <http://www.w3.org/ns/prov-o>,
+        <https://w3id.org/vds> ;
+    owl:versionIRI <https://w3id.org/vds/2.3.0/alignments> ;
+    owl:versionInfo "2.3.0" .
+
+vds:hasInput rdfs:subPropertyOf prov:used .
+
+vds:isOutputOf rdfs:subPropertyOf prov:wasGeneratedBy .
+
