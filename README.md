@@ -11,7 +11,7 @@ datasets that serialize them. It is domain-agnostic; its first application is th
 | Ontology IRI | `https://w3id.org/vds` |
 | Namespace and prefix | `https://w3id.org/vds/`, `vds:` |
 | Version | 2.3.0 (`https://w3id.org/vds/2.3.0/`), in preparation; latest release 2.2.0 |
-| Alignments | `https://w3id.org/vds/alignments` ([`alignments.owl`](alignments.owl)): PROV-O, DCAT, RDF Data Cube, OWL-Time, GeoSPARQL, QUDT, SOSA |
+| Alignments | `https://w3id.org/vds/alignments` ([`alignments.owl`](alignments.owl)): PROV-O and OWL-Time (OWL axioms); DCAT, RDF Data Cube, QUDT, SOSA (SKOS mappings). GeoSPARQL: in VDS itself |
 | Imports | [DOLCE+DnS Ultralite](http://www.ontologydesignpatterns.org/ont/dul/DUL.owl) (DUL) 3.34 |
 | Creators | Miguel Ceriani ([0000-0002-5074-2112](https://orcid.org/0000-0002-5074-2112)), Andrea Giovanni Nuzzolese ([0000-0003-2928-9496](https://orcid.org/0000-0003-2928-9496)) |
 | Licence | [CC BY 4.0](LICENSE) |
@@ -58,15 +58,24 @@ so that data and queries with the old IRIs keep their meaning.
 A minor version: VDS itself is unchanged (only its version), and a new module is added.
 
 - **Alignment module** ([`alignments.owl`](alignments.owl), `https://w3id.org/vds/alignments`, version IRI
-  `https://w3id.org/vds/2.3.0/alignments`), which imports VDS and PROV-O:
-  - **PROV-O, OWL axioms:** `vds:DataGeneratingProcess` and `vds:DataConsumingProcess` ⊑ `prov:Activity`;
-    `vds:Dataset` ⊑ `prov:Entity`; `vds:hasInput` ⊑ `prov:used`; `vds:isOutputOf` ⊑ `prov:wasGeneratedBy`.
-  - **SKOS mapping relations**, as annotations (no import of the target vocabularies): `vds:Dataset` with
-    `dcat:Dataset` and `qb:DataSet`, `vds:DataSource` with `dcat:Distribution`, `vds:DependentVariable` and
-    `vds:IndependentVariable` with `qb:MeasureProperty` and `qb:DimensionProperty`, `vds:Instant` and `vds:Interval`
-    with `time:Instant` and `time:Interval` (narrower: VDS instants and intervals are on any ordered dimension),
-    `vds:Region` with `geo:SpatialObject` (related), `vds:UnitOfMeasure` with `qudt:Unit`, and `vds:Variable` with
-    `sosa:ObservableProperty` (related: only the variables that are observable properties).
+  `https://w3id.org/vds/2.3.0/alignments`), which imports VDS and PROV-O. Its policy: an **OWL axiom** where every
+  instance of the VDS term falls under the other term and the axioms of the other vocabulary agree with VDS and DUL
+  (checked with HermiT and on the CCKG); a **SKOS mapping relation**, declared as an annotation property so that it
+  has no logical consequence, where the notions overlap without one including the other, are of different kinds, or
+  are modelled differently.
+  - **PROV-O (OWL):** `vds:DataGeneratingProcess` and `vds:DataConsumingProcess` ⊑ `prov:Activity`; `vds:Dataset` ⊑
+    `prov:Entity`; `vds:hasInput` ⊑ `prov:used`; `vds:isOutputOf` ⊑ `prov:wasGeneratedBy`.
+  - **OWL-Time (OWL):** `vds:Instant` ⊑ `time:Instant`; `vds:TemporalRegion` ⊑ `time:TemporalEntity`;
+    `vds:TemporalRegion` ⊓ `vds:Interval` ⊑ `time:Interval`. `vds:Interval`, which is on any ordered dimension, is
+    only `skos:narrowMatch time:Interval`. OWL-Time is not imported: it uses datatypes outside the OWL 2 datatype map
+    (e.g. `xsd:gYear`), so the module declares its three classes, as VDS does for GeoSPARQL.
+  - **GeoSPARQL:** already in VDS (`vds:GeodeticPoint` and `vds:GeodeticRegion` ⊑ `geo:Geometry`); nothing added.
+  - **SKOS mappings:** `vds:Dataset` with `dcat:Dataset` and `qb:DataSet` (close: DCAT and Data Cube datasets are
+    published collections, not every VDS dataset is); `vds:DataSource` with `dcat:Distribution` (close);
+    `vds:DependentVariable` and `vds:IndependentVariable` with `qb:MeasureProperty` and `qb:DimensionProperty` (close;
+    those are classes of RDF properties, VDS variables are individuals); `vds:UnitOfMeasure` with `qudt:Unit`
+    (close; the CCKG maps each unit to QUDT with `skos:exactMatch`); `vds:Variable` with `sosa:ObservableProperty`
+    (related: only some variables are observable properties).
   - The derivation of datasets (`prov:wasDerivedFrom`) is not asserted on PROV-O terms; it can be computed with:
 
     ```sparql
@@ -77,8 +86,9 @@ A minor version: VDS itself is unchanged (only its version), and a new module is
     ```
 
 Checks (2026-12-11): DUL, VDS 2.3.0, PROV-O, the alignment module and CliSO 3.1.0 are consistent and coherent for
-HermiT, also with the examples of CliSO. On the public endpoint of the CCKG, no node is both a dataset and a process
-(the classes that the alignment makes disjoint through PROV-O).
+HermiT, also with the examples of CliSO, and also with OWL-Time (with its non-OWL 2 datatypes replaced by
+`rdfs:Literal`). On the public endpoint of the CCKG, no node is both a dataset and a process (disjoint through
+PROV-O), and no node is a `vds:Instant` (the only OWL-Time disjointness is between instants and proper intervals).
 
 Release steps (not done yet): `CITATION.cff` (version and date), the w3id rules for the alignment module, the
 `v2.3.0` tag and GitHub release, and the Zenodo version DOI.
