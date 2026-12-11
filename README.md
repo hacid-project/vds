@@ -89,6 +89,8 @@ Checks (2026-12-11): DUL, VDS 2.3.0, PROV-O, the alignment module and CliSO 3.1.
 HermiT, also with the examples of CliSO, and also with OWL-Time (with its non-OWL 2 datatypes replaced by
 `rdfs:Literal`). On the public endpoint of the CCKG, no node is both a dataset and a process (disjoint through
 PROV-O), and no node is a `vds:Instant` (the only OWL-Time disjointness is between instants and proper intervals).
+OOPS! (2026-12-11, [`doc/quality/`](doc/quality/)): no pitfall on VDS terms beyond those of 2.2.0; the only critical one
+(P19) is on two properties of PROV-O itself.
 
 Release steps (not done yet): `CITATION.cff` (version and date), the w3id rules for the alignment module, the
 `v2.3.0` tag and GitHub release, and the Zenodo version DOI.
