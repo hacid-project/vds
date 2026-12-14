@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- Lets Protégé (and the OWL API) load DUL from the copy in imports/ rather than from the ODP portal. -->
+<!-- Lets Protégé (and the OWL API) load DUL from the copy in imports/ rather than from the ODP portal, and SKOS (imported
+     by the alignment module) from the subset of SKOS that the W3C publishes for OWL DL (imports/skos-owl1-dl.rdf), rather
+     than from the full schema, which is not in OWL 2 DL (the range rdf:List of skos:memberList). -->
 <catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:1.0:catalog">
     <uri id="DUL 3.34" name="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl" uri="imports/DUL.owl"/>
+    <uri id="SKOS (OWL DL subset)" name="http://www.w3.org/2004/02/skos/core" uri="imports/skos-owl1-dl.rdf"/>
 </catalog>
