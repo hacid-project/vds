@@ -1608,12 +1608,6 @@ VDS was the data module of the ontology network of the HACID project (https://w3
     
 
 
-    <!-- http://www.opengis.net/ont/geosparql#Geometry -->
-
-    <owl:Class rdf:about="http://www.opengis.net/ont/geosparql#Geometry"/>
-    
-
-
     <!-- https://w3id.org/vds/AbsoluteAnomaly -->
 
     <owl:Class rdf:about="https://w3id.org/vds/AbsoluteAnomaly">
@@ -1915,7 +1909,6 @@ VDS was the data module of the ontology network of the HACID project (https://w3
     <!-- https://w3id.org/vds/GeodeticPoint -->
 
     <owl:Class rdf:about="https://w3id.org/vds/GeodeticPoint">
-        <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/vds/Point"/>
         <rdfs:comment xml:lang="en">A point in a geodetic dimensional space, i.e. a geographic location of the Earth surface.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
@@ -1927,7 +1920,6 @@ VDS was the data module of the ontology network of the HACID project (https://w3
     <!-- https://w3id.org/vds/GeodeticRegion -->
 
     <owl:Class rdf:about="https://w3id.org/vds/GeodeticRegion">
-        <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/vds/Region"/>
         <rdfs:comment xml:lang="en">A region in a geodetic dimensional space, i.e. a geographic area of the Earth surface (e.g., the area of a country).</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>

@@ -1,6 +1,5 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
-@prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -62,15 +61,13 @@ vds:GeodeticPoint a owl:Class ;
     rdfs:label "Geodetic Point"@en ;
     rdfs:comment "A point in a geodetic dimensional space, i.e. a geographic location of the Earth surface."@en ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
-    rdfs:subClassOf geo:Geometry,
-        vds:Point .
+    rdfs:subClassOf vds:Point .
 
 vds:GeodeticRegion a owl:Class ;
     rdfs:label "Geodetic Region"@en ;
     rdfs:comment "A region in a geodetic dimensional space, i.e. a geographic area of the Earth surface (e.g., the area of a country)."@en ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
-    rdfs:subClassOf geo:Geometry,
-        vds:Region .
+    rdfs:subClassOf vds:Region .
 
 vds:Instant a owl:Class ;
     rdfs:label "Instant"@en ;
@@ -882,8 +879,6 @@ vds:upperBoundaryValue a owl:DatatypeProperty ;
     rdfs:subPropertyOf dul:hasRegionDataValue ;
     prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/upperBoundaryValue> .
 
-geo:Geometry a owl:Class .
-
 vds:BoundedDimensionalSpace a owl:Class ;
     rdfs:label "Bounded Dimensional Space"@en ;
     rdfs:comment "A dimensional space that has finite boundaries (does not extend indefinitely), although not necessarily discrete and so still holding possibly infinite values (e.g., a finite interval of time)."@en ;
@@ -1190,15 +1185,15 @@ Gli estremi sono Region dello stesso spazio dimensionale (tipicamente punti, cio
         [ a owl:Restriction ;
             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onDataRange rdfs:Literal ;
+            owl:onProperty vds:upperBoundaryValue ],
+        [ a owl:Restriction ;
+            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onDataRange rdfs:Literal ;
             owl:onProperty vds:lowerBoundaryValue ],
         [ a owl:Restriction ;
             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onClass vds:Region ;
             owl:onProperty vds:hasLowerBoundary ],
-        [ a owl:Restriction ;
-            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onDataRange rdfs:Literal ;
-            owl:onProperty vds:upperBoundaryValue ],
         vds:Region ;
     prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/Interval> .
 

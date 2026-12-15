@@ -1,0 +1,29 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix vds: <https://w3id.org/vds/> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+
+# Draft: the OWL 2 axioms that align VDS with vocabularies other than DUL, collected one by one for review.
+# Where these axioms will live (the alignment module, VDS itself, or elsewhere) is still to be decided.
+# The external classes are declared, not imported.
+
+[] a owl:Ontology ;
+    owl:imports <https://w3id.org/vds> .
+
+# GeoSPARQL (moved from VDS): a geodetic point or region of VDS is a value (the area, not the feature it is the
+# area of), i.e. a GeoSPARQL geometry. In the KG, the 95 nodes with geo:asWKT (whose domain is geo:Geometry) are
+# exactly the geodetic regions (80) and points (15).
+geo:Geometry a owl:Class .
+vds:GeodeticPoint rdfs:subClassOf geo:Geometry .
+vds:GeodeticRegion rdfs:subClassOf geo:Geometry .
+
+# OWL-Time: not imported, because it uses datatypes outside the OWL 2 datatype map (e.g. xsd:gYear).
+time:TemporalEntity a owl:Class .
+time:Instant a owl:Class .
+time:Interval a owl:Class .
+vds:Instant rdfs:subClassOf time:Instant .
+vds:TemporalRegion rdfs:subClassOf time:TemporalEntity .
+# A VDS interval is on any ordered dimension: the temporal ones are exactly the OWL-Time intervals (in the alignment
+# module, one direction as an axiom and the other as skos:narrowMatch).
+time:Interval owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( vds:TemporalRegion vds:Interval ) ] .
