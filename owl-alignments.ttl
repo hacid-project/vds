@@ -24,3 +24,6 @@ time:Interval a owl:Class .
 vds:Instant owl:equivalentClass time:Instant .
 # A VDS interval is on any ordered dimension: the temporal ones (vds:TemporalInterval) are the OWL-Time intervals.
 vds:TemporalInterval owl:equivalentClass time:Interval .
+# The duration of a temporal interval, as an xsd:duration.
+time:hasXSDDuration a owl:DatatypeProperty .
+vds:hasDurationValue rdfs:subPropertyOf time:hasXSDDuration .

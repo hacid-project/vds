@@ -253,6 +253,13 @@ vds:hasDistributionRepresentation a owl:ObjectProperty ;
     rdfs:subPropertyOf dul:associatedWith ;
     owl:inverseOf vds:isDistributionRepresentationOf .
 
+vds:hasDurationValue a owl:DatatypeProperty ;
+    rdfs:label "has duration value"@en ;
+    rdfs:comment "Associates a temporal interval with its duration, as an xsd:duration (e.g., P20Y), also when its start and end are not known (e.g., the 20-year period in which a level of global warming is reached in a scenario)."@en ;
+    rdfs:domain vds:TemporalInterval ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subPropertyOf dul:hasRegionDataValue .
+
 vds:hasEndDateTime a owl:DatatypeProperty ;
     rdfs:label "has end date-time"@en ;
     rdfs:comment "Associates a temporal interval with its end date-time."@en ;
@@ -903,15 +910,6 @@ vds:StandardizedAnomaly a owl:Class ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:subClassOf vds:Anomaly .
 
-vds:TemporalInterval a owl:Class ;
-    rdfs:label "Temporal Interval"@en ;
-    rdfs:comment "An interval in time, i.e. a temporal region that is an interval (e.g. the period from 1991 to 2020). Its boundaries can be given as date-times with vds:hasStartDateTime and vds:hasEndDateTime."@en ;
-    rdfs:isDefinedBy <https://w3id.org/vds> ;
-    rdfs:subClassOf vds:Interval,
-        vds:TemporalRegion ;
-    owl:equivalentClass [ a owl:Class ;
-            owl:intersectionOf ( vds:Interval vds:TemporalRegion ) ] .
-
 vds:TemporalRegion a owl:Class ;
     rdfs:label "Temporal Region"@en ;
     rdfs:comment "A region in time."@en ;
@@ -1060,6 +1058,15 @@ vds:DataGeneratingProcess a owl:Class ;
     rdfs:comment "A process that generates some data as output."@en ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:subClassOf dul:Event .
+
+vds:TemporalInterval a owl:Class ;
+    rdfs:label "Temporal Interval"@en ;
+    rdfs:comment "An interval in time, i.e. a temporal region that is an interval (e.g. the period from 1991 to 2020). Its boundaries can be given as date-times with vds:hasStartDateTime and vds:hasEndDateTime."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:Interval,
+        vds:TemporalRegion ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( vds:Interval vds:TemporalRegion ) ] .
 
 vds:holdsSpecializationOfVariable a owl:ObjectProperty ;
     rdfs:label "holds specialization of variable"@en ;
@@ -1248,12 +1255,12 @@ Gli estremi sono Region dello stesso spazio dimensionale (tipicamente punti, cio
             owl:onProperty vds:upperBoundaryValue ],
         [ a owl:Restriction ;
             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onDataRange rdfs:Literal ;
-            owl:onProperty vds:lowerBoundaryValue ],
-        [ a owl:Restriction ;
-            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onClass vds:Region ;
             owl:onProperty vds:hasLowerBoundary ],
+        [ a owl:Restriction ;
+            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onDataRange rdfs:Literal ;
+            owl:onProperty vds:lowerBoundaryValue ],
         vds:Region ;
     prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/Interval> .
 
