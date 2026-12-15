@@ -914,7 +914,7 @@ vds:TemporalInterval a owl:Class ;
 
 vds:TemporalRegion a owl:Class ;
     rdfs:label "Temporal Region"@en ;
-    rdfs:comment "A region of the time line: an instant (vds:Instant) or a temporal interval (vds:TemporalInterval, e.g. the period from 1991 to 2020). A region of a cyclic temporal dimensional space (e.g., January as a month of the year), or the parts of the time line at the same position in every period (e.g., all the Januaries, a vds:PeriodicRegion), is not a temporal region."@en ;
+    rdfs:comment "A region in time."@en ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:subClassOf vds:Region .
 
@@ -1241,19 +1241,19 @@ Gli estremi sono Region dello stesso spazio dimensionale (tipicamente punti, cio
     rdfs:subClassOf [ a owl:Restriction ;
             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onClass vds:Region ;
+            owl:onProperty vds:hasLowerBoundary ],
+        [ a owl:Restriction ;
+            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass vds:Region ;
             owl:onProperty vds:hasUpperBoundary ],
         [ a owl:Restriction ;
             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onDataRange rdfs:Literal ;
-            owl:onProperty vds:upperBoundaryValue ],
-        [ a owl:Restriction ;
-            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onClass vds:Region ;
-            owl:onProperty vds:hasLowerBoundary ],
+            owl:onProperty vds:lowerBoundaryValue ],
         [ a owl:Restriction ;
             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onDataRange rdfs:Literal ;
-            owl:onProperty vds:lowerBoundaryValue ],
+            owl:onProperty vds:upperBoundaryValue ],
         vds:Region ;
     prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/Interval> .
 
@@ -1318,11 +1318,11 @@ vds:Variable a owl:Class ;
     rdfs:label "Variable"@en ;
     rdfs:comment "A variable is an abstraction that has meaning in the context of some relation between different variables and can be associated to different values in a set that is usually well defined. The set of possible values is represented by a vds:DimensionalSpace; the two are linked via the vds:hasValuesOn property."@en ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
-    rdfs:subClassOf [ a owl:Restriction ;
+    rdfs:subClassOf [ a owl:Class ;
+            owl:unionOf ( vds:DeterministicVariable vds:RandomVariable ) ],
+        [ a owl:Restriction ;
             owl:allValuesFrom vds:Variable ;
             owl:onProperty dul:hasPart ],
-        [ a owl:Class ;
-            owl:unionOf ( vds:DeterministicVariable vds:RandomVariable ) ],
         dul:Concept .
 
 dul:associatedWith a owl:ObjectProperty .
@@ -1361,15 +1361,15 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
 [] a owl:Class ;
     owl:equivalentClass [ a owl:Class ;
-            owl:intersectionOf ( vds:IndependentVariable [ a owl:Restriction ;
-                        owl:onProperty vds:hasValuesOn ;
-                        owl:someValuesFrom vds:FiniteDimensionalSpace ] ) ] ;
-    owl:intersectionOf ( vds:FiniteVariable vds:IndependentVariable ) .
-
-[] a owl:Class ;
-    owl:equivalentClass [ a owl:Class ;
             owl:intersectionOf ( vds:DependentVariable [ a owl:Restriction ;
                         owl:allValuesFrom vds:FiniteVariable ;
                         owl:onProperty vds:dependsOnVariable ] ) ] ;
     owl:intersectionOf ( vds:DependentVariable vds:FiniteVariable ) .
+
+[] a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( vds:IndependentVariable [ a owl:Restriction ;
+                        owl:onProperty vds:hasValuesOn ;
+                        owl:someValuesFrom vds:FiniteDimensionalSpace ] ) ] ;
+    owl:intersectionOf ( vds:FiniteVariable vds:IndependentVariable ) .
 

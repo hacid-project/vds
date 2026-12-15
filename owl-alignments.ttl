@@ -19,10 +19,8 @@ vds:GeodeticPoint rdfs:subClassOf geo:Geometry .
 vds:GeodeticRegion rdfs:subClassOf geo:Geometry .
 
 # OWL-Time: not imported, because it uses datatypes outside the OWL 2 datatype map (e.g. xsd:gYear).
-time:TemporalEntity a owl:Class .
 time:Instant a owl:Class .
 time:Interval a owl:Class .
 vds:Instant owl:equivalentClass time:Instant .
 # A VDS interval is on any ordered dimension: the temporal ones (vds:TemporalInterval) are the OWL-Time intervals.
 vds:TemporalInterval owl:equivalentClass time:Interval .
-vds:TemporalRegion rdfs:subClassOf time:TemporalEntity .

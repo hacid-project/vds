@@ -2238,7 +2238,7 @@ Gli estremi sono Region dello stesso spazio dimensionale (tipicamente punti, cio
 
     <owl:Class rdf:about="https://w3id.org/vds/TemporalRegion">
         <rdfs:subClassOf rdf:resource="https://w3id.org/vds/Region"/>
-        <rdfs:comment xml:lang="en">A region of the time line: an instant (vds:Instant) or a temporal interval (vds:TemporalInterval, e.g. the period from 1991 to 2020). A region of a cyclic temporal dimensional space (e.g., January as a month of the year), or the parts of the time line at the same position in every period (e.g., all the Januaries, a vds:PeriodicRegion), is not a temporal region.</rdfs:comment>
+        <rdfs:comment xml:lang="en">A region in time.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
         <rdfs:label xml:lang="en">Temporal Region</rdfs:label>
     </owl:Class>
