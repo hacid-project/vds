@@ -71,7 +71,7 @@ vds:GeodeticRegion a owl:Class ;
 
 vds:Instant a owl:Class ;
     rdfs:label "Instant"@en ;
-    rdfs:comment "An instant in time, i.e. a point in a temporal dimensional space."@en ;
+    rdfs:comment "An instant of the time line, i.e. a point of a temporal dimensional space whose points are ordered along time (e.g., 2000-01-01T00:00:00Z). A position in a cyclic temporal dimensional space (e.g., the first of January as a day of the year) is a point (vds:Point) but not an instant."@en ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:subClassOf vds:Point .
 
@@ -914,7 +914,7 @@ vds:TemporalInterval a owl:Class ;
 
 vds:TemporalRegion a owl:Class ;
     rdfs:label "Temporal Region"@en ;
-    rdfs:comment "A region in time."@en ;
+    rdfs:comment "A region of the time line: an instant (vds:Instant) or a temporal interval (vds:TemporalInterval, e.g. the period from 1991 to 2020). A region of a cyclic temporal dimensional space (e.g., January as a month of the year), or the parts of the time line at the same position in every period (e.g., all the Januaries, a vds:PeriodicRegion), is not a temporal region."@en ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:subClassOf vds:Region .
 
@@ -1240,8 +1240,8 @@ Gli estremi sono Region dello stesso spazio dimensionale (tipicamente punti, cio
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onDataRange rdfs:Literal ;
-            owl:onProperty vds:lowerBoundaryValue ],
+            owl:onClass vds:Region ;
+            owl:onProperty vds:hasUpperBoundary ],
         [ a owl:Restriction ;
             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onDataRange rdfs:Literal ;
@@ -1249,11 +1249,11 @@ Gli estremi sono Region dello stesso spazio dimensionale (tipicamente punti, cio
         [ a owl:Restriction ;
             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onClass vds:Region ;
-            owl:onProperty vds:hasUpperBoundary ],
+            owl:onProperty vds:hasLowerBoundary ],
         [ a owl:Restriction ;
             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onClass vds:Region ;
-            owl:onProperty vds:hasLowerBoundary ],
+            owl:onDataRange rdfs:Literal ;
+            owl:onProperty vds:lowerBoundaryValue ],
         vds:Region ;
     prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/Interval> .
 
@@ -1318,11 +1318,11 @@ vds:Variable a owl:Class ;
     rdfs:label "Variable"@en ;
     rdfs:comment "A variable is an abstraction that has meaning in the context of some relation between different variables and can be associated to different values in a set that is usually well defined. The set of possible values is represented by a vds:DimensionalSpace; the two are linked via the vds:hasValuesOn property."@en ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
-    rdfs:subClassOf [ a owl:Class ;
-            owl:unionOf ( vds:DeterministicVariable vds:RandomVariable ) ],
-        [ a owl:Restriction ;
+    rdfs:subClassOf [ a owl:Restriction ;
             owl:allValuesFrom vds:Variable ;
             owl:onProperty dul:hasPart ],
+        [ a owl:Class ;
+            owl:unionOf ( vds:DeterministicVariable vds:RandomVariable ) ],
         dul:Concept .
 
 dul:associatedWith a owl:ObjectProperty .
