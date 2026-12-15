@@ -1465,9 +1465,9 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:DatatypeProperty rdf:about="https://w3id.org/vds/hasEndDateTime">
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasIntervalDate"/>
-        <rdfs:domain rdf:resource="https://w3id.org/vds/TemporalRegion"/>
+        <rdfs:domain rdf:resource="https://w3id.org/vds/TemporalInterval"/>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
-        <rdfs:comment xml:lang="en">Associates a temporal region (which happens to be an interval) with its end date time.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Associates a temporal interval with its end date-time.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
         <rdfs:label xml:lang="en">has end date-time</rdfs:label>
     </owl:DatatypeProperty>
@@ -1544,9 +1544,9 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:DatatypeProperty rdf:about="https://w3id.org/vds/hasStartDateTime">
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasIntervalDate"/>
-        <rdfs:domain rdf:resource="https://w3id.org/vds/TemporalRegion"/>
+        <rdfs:domain rdf:resource="https://w3id.org/vds/TemporalInterval"/>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
-        <rdfs:comment xml:lang="en">Associates a temporal region (which happens to be an interval) with its start date time.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Associates a temporal interval with its start date-time.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
         <rdfs:label xml:lang="en">has start date-time</rdfs:label>
     </owl:DatatypeProperty>
@@ -2210,6 +2210,26 @@ Gli estremi sono Region dello stesso spazio dimensionale (tipicamente punti, cio
         <rdfs:comment xml:lang="en">An anomaly whose values are the differences between the values x of the variable and the corresponding values b of the baseline, divided by the standard deviation σ of the variable over the baseline period, i.e. (x − b) / σ (e.g., standardized precipitation or temperature indices).</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
         <rdfs:label xml:lang="en">Standardized Anomaly</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/vds/TemporalInterval -->
+
+    <owl:Class rdf:about="https://w3id.org/vds/TemporalInterval">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://w3id.org/vds/Interval"/>
+                    <rdf:Description rdf:about="https://w3id.org/vds/TemporalRegion"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/vds/Interval"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/vds/TemporalRegion"/>
+        <rdfs:comment xml:lang="en">An interval in time, i.e. a temporal region that is an interval (e.g. the period from 1991 to 2020). Its boundaries can be given as date-times with vds:hasStartDateTime and vds:hasEndDateTime.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
+        <rdfs:label xml:lang="en">Temporal Interval</rdfs:label>
     </owl:Class>
     
 

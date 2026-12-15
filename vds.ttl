@@ -255,8 +255,8 @@ vds:hasDistributionRepresentation a owl:ObjectProperty ;
 
 vds:hasEndDateTime a owl:DatatypeProperty ;
     rdfs:label "has end date-time"@en ;
-    rdfs:comment "Associates a temporal region (which happens to be an interval) with its end date time."@en ;
-    rdfs:domain vds:TemporalRegion ;
+    rdfs:comment "Associates a temporal interval with its end date-time."@en ;
+    rdfs:domain vds:TemporalInterval ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:range xsd:dateTime ;
     rdfs:subPropertyOf dul:hasIntervalDate .
@@ -409,8 +409,8 @@ vds:hasResolutionValue a owl:DatatypeProperty ;
 
 vds:hasStartDateTime a owl:DatatypeProperty ;
     rdfs:label "has start date-time"@en ;
-    rdfs:comment "Associates a temporal region (which happens to be an interval) with its start date time."@en ;
-    rdfs:domain vds:TemporalRegion ;
+    rdfs:comment "Associates a temporal interval with its start date-time."@en ;
+    rdfs:domain vds:TemporalInterval ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:range xsd:dateTime ;
     rdfs:subPropertyOf dul:hasIntervalDate .
@@ -903,6 +903,15 @@ vds:StandardizedAnomaly a owl:Class ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:subClassOf vds:Anomaly .
 
+vds:TemporalInterval a owl:Class ;
+    rdfs:label "Temporal Interval"@en ;
+    rdfs:comment "An interval in time, i.e. a temporal region that is an interval (e.g. the period from 1991 to 2020). Its boundaries can be given as date-times with vds:hasStartDateTime and vds:hasEndDateTime."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:Interval,
+        vds:TemporalRegion ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( vds:Interval vds:TemporalRegion ) ] .
+
 vds:TemporalRegion a owl:Class ;
     rdfs:label "Temporal Region"@en ;
     rdfs:comment "A region in time."@en ;
@@ -1166,37 +1175,6 @@ vds:IndependentVariable a owl:Class ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:subClassOf vds:Variable .
 
-vds:Interval a owl:Class ;
-    rdfs:label "Interval"@en,
-        "Intervallo"@it ;
-    rdfs:comment """A Region delimited by a lower and an upper boundary.
-In the linear case, i.e. in a one-dimensional dimensional space whose points are totally ordered (e.g. time, temperature, altitude), an Interval is the set of the points lying between its lower boundary and its upper boundary, e.g. the period from 1991 to 2020, or the temperatures from 10 to 20 degrees Celsius.
-The definition extends to any dimensional space whose points are (possibly partially) ordered: an Interval is the set of the points x such that lower boundary ≤ x ≤ upper boundary. In a multi-dimensional space ordered component-wise (e.g. latitude × longitude, or the combination of several quantities), the two boundaries are opposite corners and the Interval is a box (hyperrectangle), i.e. the Cartesian product of the linear intervals it spans on each dimension, e.g. a latitude-longitude bounding box. In a cyclic dimensional space (e.g. longitude, direction, day of the year), an Interval is the arc going from the lower boundary to the upper boundary in the positive direction, so that e.g. the longitude interval from 170° E to 170° W crosses the antimeridian. The notion does not apply to dimensional spaces with no order, such as nominal ones.
-The boundaries are Regions of the same dimensional space (typically points, i.e. degenerate regions) and are given with hasLowerBoundary and hasUpperBoundary; in the linear case their values can also be given directly as literals with lowerBoundaryValue and upperBoundaryValue. An Interval with no boundary on one side is unbounded on that side. Whether the boundaries themselves belong to the Interval (closed, open or half-open interval) is not specified by this class."""@en,
-        """Una Region delimitata da un estremo inferiore e da un estremo superiore.
-Nel caso lineare, cioè in uno spazio dimensionale unidimensionale i cui punti sono totalmente ordinati (ad es. tempo, temperatura, altitudine), un Interval è l'insieme dei punti compresi tra il suo estremo inferiore e il suo estremo superiore, ad es. il periodo dal 1991 al 2020, o le temperature da 10 a 20 gradi Celsius.
-La definizione si estende a qualsiasi spazio dimensionale i cui punti siano ordinati (anche parzialmente): un Interval è l'insieme dei punti x tali che estremo inferiore ≤ x ≤ estremo superiore. In uno spazio multidimensionale ordinato componente per componente (ad es. latitudine × longitudine, o la combinazione di più grandezze), i due estremi sono vertici opposti e l'Interval è un parallelepipedo (iperrettangolo), cioè il prodotto cartesiano degli intervalli lineari che esso copre su ciascuna dimensione, ad es. un riquadro di latitudine e longitudine. In uno spazio dimensionale ciclico (ad es. longitudine, direzione, giorno dell'anno), un Interval è l'arco che va dall'estremo inferiore all'estremo superiore in senso positivo, così che ad es. l'intervallo di longitudine da 170° E a 170° O attraversa l'antimeridiano. La nozione non si applica a spazi dimensionali privi di ordine, come quelli nominali.
-Gli estremi sono Region dello stesso spazio dimensionale (tipicamente punti, cioè regioni degeneri) e sono indicati con hasLowerBoundary e hasUpperBoundary; nel caso lineare i loro valori possono anche essere indicati direttamente come letterali con lowerBoundaryValue e upperBoundaryValue. Un Interval privo di estremo da un lato è illimitato da quel lato. Questa classe non specifica se gli estremi appartengano all'Interval (intervallo chiuso, aperto o semiaperto)."""@it ;
-    rdfs:isDefinedBy <https://w3id.org/vds> ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onClass vds:Region ;
-            owl:onProperty vds:hasUpperBoundary ],
-        [ a owl:Restriction ;
-            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onDataRange rdfs:Literal ;
-            owl:onProperty vds:upperBoundaryValue ],
-        [ a owl:Restriction ;
-            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onDataRange rdfs:Literal ;
-            owl:onProperty vds:lowerBoundaryValue ],
-        [ a owl:Restriction ;
-            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onClass vds:Region ;
-            owl:onProperty vds:hasLowerBoundary ],
-        vds:Region ;
-    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/Interval> .
-
 vds:Point a owl:Class ;
     rdfs:label "Point"@en ;
     rdfs:comment "A point of a dimensional space, i.e. a degenerate region with no extension, used as a value (e.g., an instant in time, or a geographic location given by its coordinates)."@en ;
@@ -1247,6 +1225,37 @@ vds:RandomVariable a owl:Class ;
     rdfs:comment "A variable whose value is not fully determined but is described by a probability distribution. For a dependent variable, it means that the values of the variables it depends on determine a probability distribution over its values, rather than a single value. Together with vds:DeterministicVariable, it forms a dichotomy of variables."@en ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:subClassOf vds:Variable .
+
+vds:Interval a owl:Class ;
+    rdfs:label "Interval"@en,
+        "Intervallo"@it ;
+    rdfs:comment """A Region delimited by a lower and an upper boundary.
+In the linear case, i.e. in a one-dimensional dimensional space whose points are totally ordered (e.g. time, temperature, altitude), an Interval is the set of the points lying between its lower boundary and its upper boundary, e.g. the period from 1991 to 2020, or the temperatures from 10 to 20 degrees Celsius.
+The definition extends to any dimensional space whose points are (possibly partially) ordered: an Interval is the set of the points x such that lower boundary ≤ x ≤ upper boundary. In a multi-dimensional space ordered component-wise (e.g. latitude × longitude, or the combination of several quantities), the two boundaries are opposite corners and the Interval is a box (hyperrectangle), i.e. the Cartesian product of the linear intervals it spans on each dimension, e.g. a latitude-longitude bounding box. In a cyclic dimensional space (e.g. longitude, direction, day of the year), an Interval is the arc going from the lower boundary to the upper boundary in the positive direction, so that e.g. the longitude interval from 170° E to 170° W crosses the antimeridian. The notion does not apply to dimensional spaces with no order, such as nominal ones.
+The boundaries are Regions of the same dimensional space (typically points, i.e. degenerate regions) and are given with hasLowerBoundary and hasUpperBoundary; in the linear case their values can also be given directly as literals with lowerBoundaryValue and upperBoundaryValue. An Interval with no boundary on one side is unbounded on that side. Whether the boundaries themselves belong to the Interval (closed, open or half-open interval) is not specified by this class."""@en,
+        """Una Region delimitata da un estremo inferiore e da un estremo superiore.
+Nel caso lineare, cioè in uno spazio dimensionale unidimensionale i cui punti sono totalmente ordinati (ad es. tempo, temperatura, altitudine), un Interval è l'insieme dei punti compresi tra il suo estremo inferiore e il suo estremo superiore, ad es. il periodo dal 1991 al 2020, o le temperature da 10 a 20 gradi Celsius.
+La definizione si estende a qualsiasi spazio dimensionale i cui punti siano ordinati (anche parzialmente): un Interval è l'insieme dei punti x tali che estremo inferiore ≤ x ≤ estremo superiore. In uno spazio multidimensionale ordinato componente per componente (ad es. latitudine × longitudine, o la combinazione di più grandezze), i due estremi sono vertici opposti e l'Interval è un parallelepipedo (iperrettangolo), cioè il prodotto cartesiano degli intervalli lineari che esso copre su ciascuna dimensione, ad es. un riquadro di latitudine e longitudine. In uno spazio dimensionale ciclico (ad es. longitudine, direzione, giorno dell'anno), un Interval è l'arco che va dall'estremo inferiore all'estremo superiore in senso positivo, così che ad es. l'intervallo di longitudine da 170° E a 170° O attraversa l'antimeridiano. La nozione non si applica a spazi dimensionali privi di ordine, come quelli nominali.
+Gli estremi sono Region dello stesso spazio dimensionale (tipicamente punti, cioè regioni degeneri) e sono indicati con hasLowerBoundary e hasUpperBoundary; nel caso lineare i loro valori possono anche essere indicati direttamente come letterali con lowerBoundaryValue e upperBoundaryValue. Un Interval privo di estremo da un lato è illimitato da quel lato. Questa classe non specifica se gli estremi appartengano all'Interval (intervallo chiuso, aperto o semiaperto)."""@it ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onDataRange rdfs:Literal ;
+            owl:onProperty vds:lowerBoundaryValue ],
+        [ a owl:Restriction ;
+            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onDataRange rdfs:Literal ;
+            owl:onProperty vds:upperBoundaryValue ],
+        [ a owl:Restriction ;
+            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass vds:Region ;
+            owl:onProperty vds:hasUpperBoundary ],
+        [ a owl:Restriction ;
+            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass vds:Region ;
+            owl:onProperty vds:hasLowerBoundary ],
+        vds:Region ;
+    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/Interval> .
 
 vds:PeriodicBinning a owl:Class ;
     rdfs:label "Periodic Binning"@en ;
