@@ -95,3 +95,11 @@ vds:isSpecializationOfVariable owl:propertyChainAxiom ( qb:structure qb:componen
 # would become dimensional spaces.
 qudt:Unit a owl:Class .
 vds:UnitOfMeasure owl:equivalentClass qudt:Unit .
+
+# SOSA/SSN: no axiom. An observable property is "an observable quality (property, characteristic) of a feature of
+# interest" (sosa:ObservableProperty ⊑ ssn:Property), and the W3C alignment of SSN with DUL (https://www.w3.org/ns/ssn/dul)
+# makes it a quality (ssn:Property ⊑ dul:Quality), which DUL declares disjoint from dul:Object, under which the
+# variables of VDS are (as dul:Concept). Either sub-class axiom would make the classes of one side empty (HermiT) with
+# that alignment. A variable and an observable property are related, not the same kind of thing: the variable is a
+# concept, whose values describe the quality. The correspondence stays a SKOS mapping
+# (vds:Variable skos:relatedMatch sosa:ObservableProperty, in the alignment module).
