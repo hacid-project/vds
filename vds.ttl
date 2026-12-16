@@ -1139,7 +1139,7 @@ vds:isUnitOfMeasureOf a owl:ObjectProperty ;
 
 vds:UnitOfMeasure a owl:Class ;
     rdfs:label "Unit of Measure as Dimensional Space"@en ;
-    rdfs:comment "A unit of measure that is also a dimensional space: the scale of the values measured in that unit (e.g., the kelvin, as the space of the temperatures in kelvin). As a quantization, it is both a dimensional space and a property of the dimensional spaces that adopt it (vds:adoptsUnitOfMeasure); regions are measured in it (vds:isMeasuredIn). It can be based on the dimension of the quantity it measures (vds:basedOnDimensionalSpace: e.g., the second on the dimension of durations, the kelvin on that of temperatures). A unit gives a scale but no origin: e.g., the instants of time counted in seconds since an epoch are a reference frame, based on the dimension of time, that adopts the second. Every unit of measure of DOLCE+DnS Ultralite (dul:UnitOfMeasure) that is a dimensional space is a unit of measure of VDS."@en ;
+    rdfs:comment "A unit of measure that is also a dimensional space: the scale of the values measured in that unit (e.g., the kelvin, as the space of the temperatures in kelvin). As a quantization, it is both a dimensional space and a property of the dimensional spaces that adopt it (vds:adoptsUnitOfMeasure); regions are measured in it (vds:isMeasuredIn). It can be based on the dimension of the quantity it measures (vds:basedOnDimensionalSpace: e.g., the second on the dimension of durations, the kelvin on that of temperatures). Every unit of measure of DOLCE+DnS Ultralite (dul:UnitOfMeasure) that is a dimensional space is a unit of measure of VDS."@en ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:subClassOf dul:UnitOfMeasure,
         vds:DimensionalSpace ;

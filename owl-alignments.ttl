@@ -87,8 +87,8 @@ vds:isSpecializationOfVariable owl:propertyChainAxiom ( qb:structure qb:componen
 # (qudt:QuantityValue), as individuals with a dimension vector and conversion factors, and its restrictions on
 # qudt:Unit concern only its own properties. In the KG, 120 of the 134 units are skos:exactMatch to a QUDT unit; the
 # others (e.g. dB{Z}, 10^3 km3) are units in the same sense, not in QUDT's catalogue. Not stated:
-# - the converse: QUDT units include units with an offset (e.g. the degree Celsius, with qudt:conversionOffset), while
-#   a unit of VDS gives a scale but no origin;
+# - the converse, to review: it would make every QUDT unit a dimensional space of VDS (and so an independent
+#   variable);
 # - vds:basedOnDimensionalSpace and qudt:hasDimensionVector: the dimension of the quantities that a unit measures
 #   (e.g. the dimensional space of the quantities of dimension L T-1 in the KG, exactMatch to a QUDT dimension
 #   vector) has no class in VDS, and vds:basedOnDimensionalSpace relates any two dimensional spaces.
