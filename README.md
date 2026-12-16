@@ -11,7 +11,7 @@ datasets that serialize them. It is domain-agnostic; its first application is th
 | Ontology IRI | `https://w3id.org/vds` |
 | Namespace and prefix | `https://w3id.org/vds/`, `vds:` |
 | Version | 2.3.1 (`https://w3id.org/vds/2.3.1/`) |
-| Alignments | `https://w3id.org/vds/alignments` ([`alignments.owl`](alignments.owl)): PROV-O and OWL-Time (OWL axioms); DCAT, RDF Data Cube, QUDT, SOSA (SKOS mappings; the module imports SKOS, in its OWL DL subset). GeoSPARQL: in VDS itself |
+| Alignments | `https://w3id.org/vds/alignments` ([`alignments.owl`](alignments.owl)): GeoSPARQL, OWL-Time, PROV-O, DCAT, RDF Data Cube, QUDT (OWL axioms, their terms declared); RDF Data Cube, SOSA (SKOS mappings; the module imports SKOS, in its OWL DL subset) |
 | Imports | [DOLCE+DnS Ultralite](http://www.ontologydesignpatterns.org/ont/dul/DUL.owl) (DUL) 3.34 |
 | Creators | Miguel Ceriani ([0000-0002-5074-2112](https://orcid.org/0000-0002-5074-2112)), Andrea Giovanni Nuzzolese ([0000-0003-2928-9496](https://orcid.org/0000-0003-2928-9496)) |
 | Licence | [CC BY 4.0](LICENSE) |
@@ -52,6 +52,66 @@ Version 2.0 changes, with respect to the data module 1.0:
 [`legacy/hacid-data.ttl`](legacy/hacid-data.ttl) (and `.owl`) is the bridge to be served at the old IRI: it imports
 VDS and declares each old term deprecated, equivalent to its new term and replaced by it (`dcterms:isReplacedBy`),
 so that data and queries with the old IRIs keep their meaning.
+
+## Changes in the next version (draft, branch `claude/vds-owl-alignments`)
+
+Not yet versioned: the version IRIs are still those of 2.3.1. VDS changes, and the alignment module is rewritten.
+
+**VDS**
+- **`vds:TemporalInterval`**, equivalent to `vds:Interval` ⊓ `vds:TemporalRegion`: an interval in time (e.g. the
+  period from 1991 to 2020). It is the domain of `vds:hasStartDateTime` and `vds:hasEndDateTime` (was
+  `vds:TemporalRegion`).
+- **`vds:hasDurationValue`**: the duration of a temporal interval, as an `xsd:duration`, whether or not its start and
+  end are given. A sub-property of `dul:hasRegionDataValue`, with no range, as `vds:hasResolutionValue` (`xsd:duration`
+  is outside the OWL 2 datatype map).
+- **`vds:Interval`**: the comment no longer covers cyclic dimensional spaces (arcs), in English and Italian, and makes
+  no commitment on a boundary that is not given (was: unbounded on that side); the interval may have a boundary there
+  that is unknown or not stated, or be unbounded.
+- **`vds:UnitOfMeasure`**: the comment no longer says that a unit gives no origin, which excluded units with an
+  offset, such as the degree Celsius.
+- **GeoSPARQL leaves VDS**: `vds:GeodeticPoint` and `vds:GeodeticRegion` ⊑ `geo:Geometry`, and the declaration of
+  `geo:Geometry`, move to the alignment module. VDS depends only on DUL. Data that use `geo:asWKT` (domain
+  `geo:Geometry`) on geodetic regions load the alignment module to keep that inference.
+
+**Alignment module.** An OWL axiom where every instance of a term of one vocabulary falls under a term of the other
+and the axioms of the other vocabulary agree with VDS and DUL, in the direction that holds or as an equivalence; a SKOS
+mapping only where no axiom holds. The terms of the other vocabularies are declared, not imported: PROV-O is no longer
+imported (it declares `prov:wasRevisionOf` and `prov:specializationOf` as both annotation and object properties), so
+the module and its imports (VDS, DUL, SKOS in its OWL DL subset) are in OWL 2 DL.
+- **GeoSPARQL**: geodetic points and regions ⊑ `geo:Geometry` (moved from VDS). A geodetic region is a value (the
+  area, not the feature it is the area of), i.e. a geometry.
+- **OWL-Time**: `vds:Instant` ≡ `time:Instant`; `vds:TemporalInterval` ≡ `time:Interval` (`time:Interval` does not
+  require a position on the standard time line); `vds:hasDurationValue` ⊑ `time:hasXSDDuration`. In place of
+  `vds:Instant` ⊑ `time:Instant`, `vds:TemporalRegion` ⊑ `time:TemporalEntity` (dropped: a temporal region can be
+  periodic, or a union of disjoint intervals), `vds:TemporalRegion` ⊓ `vds:Interval` ⊑ `time:Interval` and
+  `vds:Interval skos:narrowMatch time:Interval`.
+- **PROV-O**: as before (processes that generate or use data ⊑ `prov:Activity`, `vds:Dataset` ⊑ `prov:Entity`,
+  `vds:hasInput` ⊑ `prov:used`, `vds:isOutputOf` ⊑ `prov:wasGeneratedBy`), and `vds:hasOutput` ⊑ `prov:generated`,
+  which the inverse in PROV-O entailed while it was imported. `vds:isInputOf` has no counterpart.
+- **DCAT**: `vds:Dataset` ⊑ `dcat:Dataset` (DCAT's dataset is the conceptual one, "broad and inclusive"; finite
+  dimensional spaces, datasets in VDS, are DCAT datasets too); `vds:DataSource` ⊑ `dcat:Distribution` (DCAT does not
+  limit a distribution to one format). In place of the two `skos:closeMatch`.
+- **RDF Data Cube**: `qb:DataSet` ⊑ `vds:Dataset` (a data cube is finite, and deterministic by its integrity constraint
+  IC-12; not conversely: a finite dimensional space has no measure, and sub-variables on different dimensional spaces
+  need more than one structure), in place of the `skos:closeMatch`; a data set specializes each measure of its
+  structure (`qb:structure` ∘ `qb:component` ∘ `qb:measure` ⊑ `vds:isSpecializationOfVariable`). Not stated:
+  measure and dimension properties as dependent and independent variables (Data Cube allows one property as a measure
+  in a structure and as a dimension in another, which the disjointness of dependent and independent variables would
+  make inconsistent: their `skos:closeMatch` stay); `qb:concept` ⊑ `vds:isSpecializationOfVariable` (`qb:concept`
+  also links attributes, and loosely, to themes); the chain through `qb:dimension` ⊑ `vds:dependsOnVariable` (a VDS
+  dataset depends on its own axis, a dimension property is the general one: with the data set finite, VDS would infer
+  the dimension property finite).
+- **QUDT**: `vds:UnitOfMeasure` ≡ `qudt:Unit` (every QUDT unit is a scale of values; checked with the 2,575 units of
+  QUDT 2.1 that have a dimension vector), in place of the `skos:closeMatch`. Not stated: `qudt:hasDimensionVector` ⊑
+  `vds:basedOnDimensionalSpace`, which holds for units but would make dimensional spaces of the quantity kinds and
+  physical constants (e.g. the Planck constant) that QUDT also gives a dimension vector.
+- **SOSA**: `vds:Variable skos:relatedMatch sosa:ObservableProperty`, as before. No axiom: the W3C alignment of SSN
+  with DUL makes observable properties qualities, disjoint from the objects of DUL, under which variables are; either
+  sub-class axiom empties the classes of one side.
+
+Checks (2026-12-16): the module and its imports closure, and VDS alone, are in the OWL 2 DL profile (ROBOT 1.9.6,
+OWL API); they are consistent and coherent for HermiT (ROBOT). Each alignment was also checked with HermiT on
+examples (a data cube, QUDT's units, quantity kinds and constants, the SSN alignment with DUL).
 
 ## Changes in 2.3.1
 

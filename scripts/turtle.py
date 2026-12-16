@@ -10,7 +10,9 @@ PREFIXES = {"dul": "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#", "vd
             "cliso": "https://w3id.org/cliso/", "dnswf": "https://w3id.org/dnswf/",
             "skos": "http://www.w3.org/2004/02/skos/core#", "dcterms": "http://purl.org/dc/terms/",
             "prov": "http://www.w3.org/ns/prov#", "vann": "http://purl.org/vocab/vann/",
-            "dcat": "http://www.w3.org/ns/dcat#"}
+            "dcat": "http://www.w3.org/ns/dcat#", "geo": "http://www.opengis.net/ont/geosparql#",
+            "time": "http://www.w3.org/2006/time#", "qb": "http://purl.org/linked-data/cube#",
+            "qudt": "http://qudt.org/schema/qudt/", "sosa": "http://www.w3.org/ns/sosa/"}
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 stale = []
 for owl in sorted(glob.glob(os.path.join(root, "*.owl"))):
