@@ -51,8 +51,8 @@ Version 2.0 changes, with respect to the data module 1.0:
 
 [`legacy/renamed-terms.tsv`](legacy/renamed-terms.tsv) lists the terms whose IRI changes other than by the prefix.
 [`legacy/hacid-data.ttl`](legacy/hacid-data.ttl) (and `.owl`) is the bridge to be served at the old IRI: it imports
-VDS and declares each old term deprecated, equivalent to its new term and replaced by it (`dcterms:isReplacedBy`),
-so that data and queries with the old IRIs keep their meaning.
+VDS and declares each old term deprecated (`owl:deprecated`) and equivalent to its new term, so that data and queries
+with the old IRIs keep their meaning.
 
 ## Changes in 2.4.0
 
@@ -83,6 +83,12 @@ VDS alone, but they stay published with VDS, in the module: this is not taken as
   `prov:wasDerivedFrom`). The ontology replaces the data module 1.0 and the top-level 1.0, by their version IRIs (was
   `dcterms:replaces` the data module and `prov:wasRevisionOf` its version 1.0). VDS no longer uses any PROV term:
   PROV-O is only in the alignment module, as an aligned vocabulary.
+
+**Bridge.** In `legacy/hacid-data`, the 143 links of `dcterms:isReplacedBy`, from each old term to its new term and from
+the old module to VDS, are dropped. Dublin Core gives the property no OWL kind, the bridge used it undeclared (an
+annotation property for OWL tools), and the KG declares it as an object property; each old term stays deprecated and
+equivalent to its new term, which says the same. The deprecation of terms with `owl:deprecated` alone follows the
+common practice for ontology metadata (e.g. the WIDOCO checklist).
 
 **Alignment module.** An OWL axiom where every instance of a term of one vocabulary falls under a term of the other
 and the axioms of the other vocabulary agree with VDS and DUL, in the direction that holds or as an equivalence; a SKOS
