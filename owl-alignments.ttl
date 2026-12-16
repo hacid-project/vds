@@ -5,6 +5,7 @@
 @prefix time: <http://www.w3.org/2006/time#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix qb: <http://purl.org/linked-data/cube#> .
 
 # Draft: the OWL 2 axioms that align VDS with vocabularies other than DUL, collected one by one for review.
 # Where these axioms will live (the alignment module, VDS itself, or elsewhere) is still to be decided.
@@ -57,3 +58,25 @@ dcat:Dataset a owl:Class .
 dcat:Distribution a owl:Class .
 vds:Dataset rdfs:subClassOf dcat:Dataset .
 vds:DataSource rdfs:subClassOf dcat:Distribution .
+
+# RDF Data Cube: declared, not imported. Its classes and properties are narrower than those of VDS, so the axioms go
+# from Data Cube to VDS. A data set is a VDS dataset: finite, and deterministic (no two observations with the same
+# values of the dimensions, integrity constraint IC-12); the converse does not hold (e.g. a finite dimensional space
+# has no measure, and a dataset of sub-variables on different dimensional spaces needs more than one structure). A
+# data set specializes each measure of its structure, as a dataset of the KG specializes its variable (e.g.
+# precipitation in mm/day): the chain from the data set to the measure property, through its structure and the
+# component specification. Not stated:
+# - qb:MeasureProperty ⊑ vds:DependentVariable and qb:DimensionProperty ⊑ vds:IndependentVariable: Data Cube allows
+#   one property as a measure in one structure and as a dimension in another (e.g. temperature, measured in a
+#   projection, the threshold of an exceedance probability), which VDS's disjointness of dependent and independent
+#   variables would make inconsistent;
+# - qb:concept ⊑ vds:isSpecializationOfVariable: qb:concept also links attributes, and loosely, to themes;
+# - the chain through qb:dimension ⊑ vds:dependsOnVariable: a VDS dataset depends on its own axis (e.g. a bounded
+#   monthly grid), while a dimension property is the general one, reused across data sets, which that axis
+#   specializes; with the data set finite, VDS would infer the dimension property finite too.
+qb:DataSet a owl:Class .
+qb:structure a owl:ObjectProperty .
+qb:component a owl:ObjectProperty .
+qb:measure a owl:ObjectProperty .
+qb:DataSet rdfs:subClassOf vds:Dataset .
+vds:isSpecializationOfVariable owl:propertyChainAxiom ( qb:structure qb:component qb:measure ) .
