@@ -82,15 +82,16 @@ qb:measure a owl:ObjectProperty .
 qb:DataSet rdfs:subClassOf vds:Dataset .
 vds:isSpecializationOfVariable owl:propertyChainAxiom ( qb:structure qb:component qb:measure ) .
 
-# QUDT: declared, not imported. A unit of VDS (the scale of the values measured in it, e.g. the kelvin) is a QUDT
-# unit, "a particular quantity value that has been chosen as a scale": QUDT models units apart from quantity values
-# (qudt:QuantityValue), as individuals with a dimension vector and conversion factors, and its restrictions on
-# qudt:Unit concern only its own properties. In the KG, 120 of the 134 units are skos:exactMatch to a QUDT unit; the
-# others (e.g. dB{Z}, 10^3 km3) are units in the same sense, not in QUDT's catalogue. Not stated:
-# - the converse, to review: it would make every QUDT unit a dimensional space of VDS (and so an independent
-#   variable);
-# - vds:basedOnDimensionalSpace and qudt:hasDimensionVector: the dimension of the quantities that a unit measures
-#   (e.g. the dimensional space of the quantities of dimension L T-1 in the KG, exactMatch to a QUDT dimension
-#   vector) has no class in VDS, and vds:basedOnDimensionalSpace relates any two dimensional spaces.
+# QUDT: declared, not imported. The units of VDS (the scale of the values measured in it, e.g. the kelvin) are the
+# QUDT units, "a particular quantity value that has been chosen as a scale". QUDT models units apart from quantity
+# values (qudt:QuantityValue), as individuals with a dimension vector and conversion factors, and its restrictions on
+# qudt:Unit concern only its own properties. Every QUDT unit is a scale of values, i.e. a dimensional space, including
+# the derived, counting, currency, logarithmic and angle units and the units with an offset (e.g. the degree Celsius).
+# Consistent (HermiT) with the 2,575 units of QUDT 2.1 that have a dimension vector. In the KG, 120 of the 134 units
+# are skos:exactMatch to a QUDT unit; the others (e.g. dB{Z}, 10^3 km3) are units in the same sense, not in QUDT's
+# catalogue. Not stated: qudt:hasDimensionVector ⊑ vds:basedOnDimensionalSpace. It holds for the units (in the KG, a
+# unit is based on the dimensional space of the quantities of its dimension, exactMatch to the QUDT dimension vector),
+# but QUDT also gives a dimension vector to quantity kinds and to physical constants (e.g. the Planck constant), which
+# would become dimensional spaces.
 qudt:Unit a owl:Class .
-vds:UnitOfMeasure rdfs:subClassOf qudt:Unit .
+vds:UnitOfMeasure owl:equivalentClass qudt:Unit .
