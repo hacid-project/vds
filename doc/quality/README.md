@@ -1,4 +1,14 @@
-# OOPS! report of the alignment module (VDS 2.3.0)
+# OOPS! reports
+
+## VDS 2.4.0
+
+[`oops-vds-2.4.0.xml`](oops-vds-2.4.0.xml): the response of the [OOPS!](https://oops.linkeddata.es/) REST service (all
+pitfalls, 2026-12-16) on `vds.owl`, with its import of DUL. No critical pitfall. On the terms of VDS, the same pitfalls
+as VDS 2.2.0 (see below), and `vds:hasDurationValue` among the datatype properties with no range (P11): deliberate, as
+for the others (`xsd:duration` is outside the OWL 2 datatype map). `geo:Geometry` is no longer reported (P04, P08), the
+GeoSPARQL axioms having moved to the alignment module. The other pitfalls are on DUL.
+
+## The alignment module of VDS 2.3.0
 
 [`oops-alignments-2.3.0.xml`](oops-alignments-2.3.0.xml): the response of the [OOPS!](https://oops.linkeddata.es/)
 REST service (all pitfalls, 2026-12-11) on `alignments.owl`, with the import of VDS replaced by the content of VDS

@@ -115,7 +115,9 @@ the module and its imports (VDS, DUL, SKOS in its OWL DL subset) are in OWL 2 DL
   sub-class axiom empties the classes of one side.
 
 Checks (2026-12-16): the module and its imports closure, and VDS alone, are in the OWL 2 DL profile (ROBOT 1.9.6,
-OWL API); they are consistent and coherent for HermiT (ROBOT). Each alignment was also checked with HermiT on
+OWL API); they are consistent and coherent for HermiT (ROBOT). OOPS! on `vds.owl`
+([`doc/quality/oops-vds-2.4.0.xml`](doc/quality/oops-vds-2.4.0.xml)): no critical pitfall; on the terms of VDS, the
+same pitfalls as 2.2.0, with `vds:hasDurationValue` among the datatype properties with no range (P11, deliberate). Each alignment was also checked with HermiT on
 examples (a data cube, QUDT's units, quantity kinds and constants, the SSN alignment with DUL).
 
 Release steps after the merge (after those of 2.3.1): the `v2.4.0` tag and GitHub release, from which Zenodo creates
