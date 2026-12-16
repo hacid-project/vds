@@ -4,6 +4,7 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix time: <http://www.w3.org/2006/time#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
 
 # Draft: the OWL 2 axioms that align VDS with vocabularies other than DUL, collected one by one for review.
 # Where these axioms will live (the alignment module, VDS itself, or elsewhere) is still to be decided.
@@ -45,3 +46,14 @@ vds:Dataset rdfs:subClassOf prov:Entity .
 vds:hasInput rdfs:subPropertyOf prov:used .
 vds:isOutputOf rdfs:subPropertyOf prov:wasGeneratedBy .
 vds:hasOutput rdfs:subPropertyOf prov:generated .
+
+# DCAT 3: declared, not imported. A VDS dataset is a dataset in DCAT's sense, which "describes the conceptual dataset"
+# and is "broad and inclusive"; the converse does not hold (DCAT datasets include, e.g., documents and images). In VDS,
+# finite dimensional spaces (e.g. a daily time axis over a bounded period) are datasets too, and so DCAT datasets. A
+# data source is a distribution, "a specific representation of a dataset" (e.g. a netCDF file): DCAT does not limit
+# a distribution to one format (dcat:packageFormat groups several files), so a data source available in several
+# formats is still one. In the KG, every data source has dcat:byteSize, whose domain is dcat:Distribution.
+dcat:Dataset a owl:Class .
+dcat:Distribution a owl:Class .
+vds:Dataset rdfs:subClassOf dcat:Dataset .
+vds:DataSource rdfs:subClassOf dcat:Distribution .
