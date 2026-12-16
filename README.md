@@ -149,9 +149,10 @@ A minor version: VDS itself is unchanged (only its version), and a new module is
 - **Alignment module** ([`alignments.owl`](alignments.owl), `https://w3id.org/vds/alignments`, version IRI
   `https://w3id.org/vds/2.3.0/alignments`), which imports VDS and PROV-O. Its policy: an **OWL axiom** where every
   instance of the VDS term falls under the other term and the axioms of the other vocabulary agree with VDS and DUL
-  (checked with HermiT and on the CCKG); a **SKOS mapping relation**, declared as an annotation property so that it
-  has no logical consequence (since 2.3.1, an object property as SKOS defines it, SKOS being imported), where the notions overlap without one including the other, are of different kinds, or
-  are modelled differently.
+  (checked with HermiT and on the CCKG); a **SKOS mapping relation** where the notions overlap without one including
+  the other, are of different kinds, or are modelled differently. In this version the module declared the SKOS
+  mapping properties as annotation properties, so that the mappings had no logical consequence. Version 2.3.1
+  imports SKOS instead, which defines them as object properties.
   - **PROV-O (OWL):** `vds:DataGeneratingProcess` and `vds:DataConsumingProcess` ⊑ `prov:Activity`; `vds:Dataset` ⊑
     `prov:Entity`; `vds:hasInput` ⊑ `prov:used`; `vds:isOutputOf` ⊑ `prov:wasGeneratedBy`.
   - **OWL-Time (OWL):** `vds:Instant` ⊑ `time:Instant`; `vds:TemporalRegion` ⊑ `time:TemporalEntity`;
