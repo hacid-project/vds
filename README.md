@@ -56,7 +56,7 @@ so that data and queries with the old IRIs keep their meaning.
 
 ## Changes in 2.4.0
 
-A minor version: VDS adds a class and a property, changes comments, and moves its two GeoSPARQL axioms to the alignment
+A minor version: VDS adds a class and a property, changes comments and the properties of its provenance, and moves its two GeoSPARQL axioms to the alignment
 module, which is rewritten. Version IRIs `https://w3id.org/vds/2.4.0/` and `https://w3id.org/vds/2.4.0/alignments`,
 prior versions those of 2.3.1. No term is removed. The domain of the start and end date-times is narrowed to temporal
 intervals, which adds inferences on the data that use them. Moving the GeoSPARQL axioms removes their inference from
@@ -77,6 +77,12 @@ VDS alone, but they stay published with VDS, in the module: this is not taken as
 - **GeoSPARQL leaves VDS**: `vds:GeodeticPoint` and `vds:GeodeticRegion` ⊑ `geo:Geometry`, and the declaration of
   `geo:Geometry`, move to the alignment module. VDS depends only on DUL. Data that use `geo:asWKT` (domain
   `geo:Geometry`) on geodetic regions load the alignment module to keep that inference.
+- **Provenance with `dcterms:replaces`**, in place of the PROV-O properties, which PROV-O defines as object properties
+  and VDS used as annotation properties. The 13 terms taken from the HACID top-level (`vds:Interval`, its boundaries,
+  the exact and approximate regions, the units of measure) each replace their term of the top-level (was
+  `prov:wasDerivedFrom`). The ontology replaces the data module 1.0 and the top-level 1.0, by their version IRIs (was
+  `dcterms:replaces` the data module and `prov:wasRevisionOf` its version 1.0). VDS no longer uses any PROV term:
+  PROV-O is only in the alignment module, as an aligned vocabulary.
 
 **Alignment module.** An OWL axiom where every instance of a term of one vocabulary falls under a term of the other
 and the axioms of the other vocabulary agree with VDS and DUL, in the direction that holds or as an equivalence; a SKOS

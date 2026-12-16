@@ -1,7 +1,6 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix vann: <http://purl.org/vocab/vann/> .
@@ -23,10 +22,6 @@ dcterms:title a owl:AnnotationProperty .
 vann:preferredNamespacePrefix a owl:AnnotationProperty .
 
 vann:preferredNamespaceUri a owl:AnnotationProperty .
-
-prov:wasDerivedFrom a owl:AnnotationProperty .
-
-prov:wasRevisionOf a owl:AnnotationProperty .
 
 vds:AbsoluteAnomaly a owl:Class ;
     rdfs:label "Absolute Anomaly"@en ;
@@ -545,14 +540,14 @@ vds:hasDependentOnVariable a owl:ObjectProperty ;
 vds:hasLowerBoundary a owl:ObjectProperty ;
     rdfs:label "has lower boundary"@en,
         "ha estremo inferiore"@it ;
+    dcterms:replaces <https://w3id.org/hacid/onto/top-level/hasLowerBoundary> ;
     rdfs:comment "The relation between an Interval and the Region that is its lower boundary. In the linear case the lower boundary is the point where the interval begins, e.g. the start of a time interval or the minimum of a range of values; in a multi-dimensional space ordered component-wise it is the corner whose coordinates are all minimal, e.g. the south-west corner of a latitude-longitude bounding box."@en,
         "La relazione tra un Interval e la Region che ne costituisce l'estremo inferiore. Nel caso lineare l'estremo inferiore è il punto in cui l'intervallo inizia, ad es. l'inizio di un intervallo di tempo o il minimo di un intervallo di valori; in uno spazio multidimensionale ordinato componente per componente è il vertice con tutte le coordinate minime, ad es. il vertice sud-ovest di un riquadro di latitudine e longitudine."@it ;
     rdfs:domain vds:Interval ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:range vds:Region ;
     rdfs:subPropertyOf dul:associatedWith ;
-    owl:inverseOf vds:isLowerBoundaryOf ;
-    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/hasLowerBoundary> .
+    owl:inverseOf vds:isLowerBoundaryOf .
 
 vds:hasSelectedRegion a owl:ObjectProperty ;
     rdfs:label "has selected region"@en ;
@@ -566,14 +561,14 @@ vds:hasSelectedRegion a owl:ObjectProperty ;
 vds:hasUpperBoundary a owl:ObjectProperty ;
     rdfs:label "has upper boundary"@en,
         "ha estremo superiore"@it ;
+    dcterms:replaces <https://w3id.org/hacid/onto/top-level/hasUpperBoundary> ;
     rdfs:comment "The relation between an Interval and the Region that is its upper boundary. In the linear case the upper boundary is the point where the interval ends, e.g. the end of a time interval or the maximum of a range of values; in a multi-dimensional space ordered component-wise it is the corner whose coordinates are all maximal, e.g. the north-east corner of a latitude-longitude bounding box."@en,
         "La relazione tra un Interval e la Region che ne costituisce l'estremo superiore. Nel caso lineare l'estremo superiore è il punto in cui l'intervallo finisce, ad es. la fine di un intervallo di tempo o il massimo di un intervallo di valori; in uno spazio multidimensionale ordinato componente per componente è il vertice con tutte le coordinate massime, ad es. il vertice nord-est di un riquadro di latitudine e longitudine."@it ;
     rdfs:domain vds:Interval ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:range vds:Region ;
     rdfs:subPropertyOf dul:associatedWith ;
-    owl:inverseOf vds:isUpperBoundaryOf ;
-    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/hasUpperBoundary> .
+    owl:inverseOf vds:isUpperBoundaryOf .
 
 vds:hasVariableSpecialization a owl:ObjectProperty ;
     rdfs:label "has variable specialization"@en ;
@@ -689,13 +684,13 @@ vds:isInputOf a owl:ObjectProperty ;
 vds:isLowerBoundaryOf a owl:ObjectProperty ;
     rdfs:label "is lower boundary of"@en,
         "è estremo inferiore di"@it ;
+    dcterms:replaces <https://w3id.org/hacid/onto/top-level/isLowerBoundaryOf> ;
     rdfs:comment "The relation between a Region and an Interval of which it is the lower boundary."@en,
         "La relazione tra una Region e un Interval di cui costituisce l'estremo inferiore."@it ;
     rdfs:domain vds:Region ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:range vds:Interval ;
-    rdfs:subPropertyOf dul:associatedWith ;
-    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/isLowerBoundaryOf> .
+    rdfs:subPropertyOf dul:associatedWith .
 
 vds:isOffsetOf a owl:ObjectProperty ;
     rdfs:label "is offset of"@en ;
@@ -832,13 +827,13 @@ vds:isUnitOfMeasureOfRegion a owl:ObjectProperty ;
 vds:isUpperBoundaryOf a owl:ObjectProperty ;
     rdfs:label "is upper boundary of"@en,
         "è estremo superiore di"@it ;
+    dcterms:replaces <https://w3id.org/hacid/onto/top-level/isUpperBoundaryOf> ;
     rdfs:comment "The relation between a Region and an Interval of which it is the upper boundary."@en,
         "La relazione tra una Region e un Interval di cui costituisce l'estremo superiore."@it ;
     rdfs:domain vds:Region ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:range vds:Interval ;
-    rdfs:subPropertyOf dul:associatedWith ;
-    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/isUpperBoundaryOf> .
+    rdfs:subPropertyOf dul:associatedWith .
 
 vds:isVariableAggregatedBy a owl:ObjectProperty ;
     rdfs:label "is variable aggregated by"@en ;
@@ -851,13 +846,13 @@ vds:isVariableAggregatedBy a owl:ObjectProperty ;
 vds:lowerBoundaryValue a owl:DatatypeProperty ;
     rdfs:label "lower boundary value"@en,
         "valore dell'estremo inferiore"@it ;
+    dcterms:replaces <https://w3id.org/hacid/onto/top-level/lowerBoundaryValue> ;
     rdfs:comment "The literal value of the lower boundary of an Interval in a linear dimensional space, e.g. 10 for the temperature range from 10 to 20 degrees Celsius. It is a shortcut for hasLowerBoundary followed by hasRegionDataValue. The unit of measure, if any, is the one of the Interval."@en,
         "Il valore letterale dell'estremo inferiore di un Interval in uno spazio dimensionale lineare, ad es. 10 per l'intervallo di temperatura da 10 a 20 gradi Celsius. È una scorciatoia per hasLowerBoundary seguita da hasRegionDataValue. L'eventuale unità di misura è quella dell'Interval."@it ;
     rdfs:domain vds:Interval ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:range rdfs:Literal ;
-    rdfs:subPropertyOf dul:hasRegionDataValue ;
-    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/lowerBoundaryValue> .
+    rdfs:subPropertyOf dul:hasRegionDataValue .
 
 vds:providesValuesFor a owl:ObjectProperty ;
     rdfs:label "provides values for"@en ;
@@ -878,13 +873,13 @@ vds:specifiesVariableSpecializationFor a owl:ObjectProperty ;
 vds:upperBoundaryValue a owl:DatatypeProperty ;
     rdfs:label "upper boundary value"@en,
         "valore dell'estremo superiore"@it ;
+    dcterms:replaces <https://w3id.org/hacid/onto/top-level/upperBoundaryValue> ;
     rdfs:comment "The literal value of the upper boundary of an Interval in a linear dimensional space, e.g. 20 for the temperature range from 10 to 20 degrees Celsius. It is a shortcut for hasUpperBoundary followed by hasRegionDataValue. The unit of measure, if any, is the one of the Interval."@en,
         "Il valore letterale dell'estremo superiore di un Interval in uno spazio dimensionale lineare, ad es. 20 per l'intervallo di temperatura da 10 a 20 gradi Celsius. È una scorciatoia per hasUpperBoundary seguita da hasRegionDataValue. L'eventuale unità di misura è quella dell'Interval."@it ;
     rdfs:domain vds:Interval ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:range rdfs:Literal ;
-    rdfs:subPropertyOf dul:hasRegionDataValue ;
-    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/upperBoundaryValue> .
+    rdfs:subPropertyOf dul:hasRegionDataValue .
 
 vds:BoundedDimensionalSpace a owl:Class ;
     rdfs:label "Bounded Dimensional Space"@en ;
@@ -927,13 +922,13 @@ vds:basedOnDimensionalSpace a owl:ObjectProperty ;
 
 vds:hasApproximateRegion a owl:ObjectProperty ;
     rdfs:label "has approximate region"@en ;
+    dcterms:replaces <https://w3id.org/hacid/onto/top-level/hasApproximateRegion> ;
     rdfs:comment "A relation between an entity and a region representing an approximate quantification of some aspect/quality of that entity."@en ;
     rdfs:domain dul:Entity ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:range vds:Region ;
     rdfs:subPropertyOf dul:hasRegion ;
-    owl:inverseOf vds:isApproximateRegionFor ;
-    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/hasApproximateRegion> .
+    owl:inverseOf vds:isApproximateRegionFor .
 
 vds:hasBoundingRegion a owl:ObjectProperty ;
     rdfs:label "has bounding region"@en ;
@@ -946,13 +941,13 @@ vds:hasBoundingRegion a owl:ObjectProperty ;
 
 vds:hasExactRegion a owl:ObjectProperty ;
     rdfs:label "has exact region"@en ;
+    dcterms:replaces <https://w3id.org/hacid/onto/top-level/hasExactRegion> ;
     rdfs:comment "A relation between an entity and a region representing an exact quantification of some aspect/quality of that entity."@en ;
     rdfs:domain dul:Entity ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:range vds:Region ;
     rdfs:subPropertyOf dul:hasRegion ;
-    owl:inverseOf vds:isExactRegionFor ;
-    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/hasExactRegion> .
+    owl:inverseOf vds:isExactRegionFor .
 
 vds:hasOppositeValueOf a owl:ObjectProperty,
         owl:SymmetricProperty ;
@@ -975,14 +970,14 @@ vds:hasResolution a owl:ObjectProperty ;
 vds:hasUnitOfMeasure a owl:ObjectProperty ;
     rdfs:label "has unit of measure"@en,
         "ha unità di misura"@it ;
+    dcterms:replaces <https://w3id.org/hacid/onto/top-level/hasUnitOfMeasure> ;
     rdfs:comment "Links an entity that can be measured to its unit of measure. For a dimensional space use its sub-property vds:adoptsUnitOfMeasure, and for a region (e.g., an amount) vds:isMeasuredIn; the unit of measure of a variable is given by the dimensional space it has values on (vds:hasValuesOn)."@en,
         "Proprietà che collega un oggetto misurabile alla sua unità di misura corrispondente."@it ;
     rdfs:domain dul:Entity ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:range dul:UnitOfMeasure ;
     rdfs:subPropertyOf dul:associatedWith ;
-    owl:inverseOf vds:isUnitOfMeasureOf ;
-    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/hasUnitOfMeasure> .
+    owl:inverseOf vds:isUnitOfMeasureOf .
 
 vds:hasValuesOn a owl:ObjectProperty ;
     rdfs:label "has values on"@en ;
@@ -1078,12 +1073,12 @@ vds:holdsSpecializationOfVariable a owl:ObjectProperty ;
 
 vds:isApproximateRegionFor a owl:ObjectProperty ;
     rdfs:label "is approximate region for"@en ;
+    dcterms:replaces <https://w3id.org/hacid/onto/top-level/isApproximateRegionFor> ;
     rdfs:comment "A relation between a region and an entity such that the region is an approximate quantification of some aspect/quality of the entity."@en ;
     rdfs:domain vds:Region ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:range dul:Entity ;
-    rdfs:subPropertyOf dul:isRegionFor ;
-    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/isApproximateRegionFor> .
+    rdfs:subPropertyOf dul:isRegionFor .
 
 vds:isBasisOfDimensionalSpace a owl:ObjectProperty ;
     rdfs:label "is basis of dimensional space"@en ;
@@ -1111,12 +1106,12 @@ vds:isDistributionRepresentationOf a owl:ObjectProperty ;
 
 vds:isExactRegionFor a owl:ObjectProperty ;
     rdfs:label "is exact region for"@en ;
+    dcterms:replaces <https://w3id.org/hacid/onto/top-level/isExactRegionFor> ;
     rdfs:comment "A relation between a region and an entity such that the region is an exact quantification of some aspect/quality of the entity."@en ;
     rdfs:domain vds:Region ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:range dul:Entity ;
-    rdfs:subPropertyOf dul:isRegionFor ;
-    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/isExactRegionFor> .
+    rdfs:subPropertyOf dul:isRegionFor .
 
 vds:isResolutionOf a owl:ObjectProperty ;
     rdfs:label "is resolution of"@en ;
@@ -1129,13 +1124,13 @@ vds:isResolutionOf a owl:ObjectProperty ;
 vds:isUnitOfMeasureOf a owl:ObjectProperty ;
     rdfs:label "is unit of measure of"@en,
         "è unità di misura di"@it ;
+    dcterms:replaces <https://w3id.org/hacid/onto/top-level/isUnitOfMeasureOf> ;
     rdfs:comment "Links a unit of measure to the entity or measured value. See its sub-properties vds:isUnitOfMeasureAdoptedBy (dimensional spaces) and vds:isUnitOfMeasureOfRegion (regions)."@en,
         "Proprietà che collega un'unità di misura all'oggetto o al valore misurato."@it ;
     rdfs:domain dul:UnitOfMeasure ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:range dul:Entity ;
-    rdfs:subPropertyOf dul:associatedWith ;
-    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/isUnitOfMeasureOf> .
+    rdfs:subPropertyOf dul:associatedWith .
 
 vds:UnitOfMeasure a owl:Class ;
     rdfs:label "Unit of Measure as Dimensional Space"@en ;
@@ -1236,6 +1231,7 @@ vds:RandomVariable a owl:Class ;
 vds:Interval a owl:Class ;
     rdfs:label "Interval"@en,
         "Intervallo"@it ;
+    dcterms:replaces <https://w3id.org/hacid/onto/top-level/Interval> ;
     rdfs:comment """A Region delimited by a lower and an upper boundary.
 In the linear case, i.e. in a one-dimensional dimensional space whose points are totally ordered (e.g. time, temperature, altitude), an Interval is the set of the points lying between its lower boundary and its upper boundary, e.g. the period from 1991 to 2020, or the temperatures from 10 to 20 degrees Celsius.
 The definition extends to any dimensional space whose points are (possibly partially) ordered: an Interval is the set of the points x such that lower boundary ≤ x ≤ upper boundary. In a multi-dimensional space ordered component-wise (e.g. latitude × longitude, or the combination of several quantities), the two boundaries are opposite corners and the Interval is a box (hyperrectangle), i.e. the Cartesian product of the linear intervals it spans on each dimension, e.g. a latitude-longitude bounding box. The notion does not apply to dimensional spaces with no order, such as nominal ones.
@@ -1247,22 +1243,21 @@ Gli estremi sono Region dello stesso spazio dimensionale (tipicamente punti, cio
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onClass vds:Region ;
-            owl:onProperty vds:hasUpperBoundary ],
-        [ a owl:Restriction ;
-            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onDataRange rdfs:Literal ;
-            owl:onProperty vds:upperBoundaryValue ],
+            owl:onProperty vds:lowerBoundaryValue ],
         [ a owl:Restriction ;
             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onClass vds:Region ;
             owl:onProperty vds:hasLowerBoundary ],
         [ a owl:Restriction ;
             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass vds:Region ;
+            owl:onProperty vds:hasUpperBoundary ],
+        [ a owl:Restriction ;
+            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onDataRange rdfs:Literal ;
-            owl:onProperty vds:lowerBoundaryValue ],
-        vds:Region ;
-    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/Interval> .
+            owl:onProperty vds:upperBoundaryValue ],
+        vds:Region .
 
 vds:PeriodicBinning a owl:Class ;
     rdfs:label "Periodic Binning"@en ;
@@ -1325,11 +1320,11 @@ vds:Variable a owl:Class ;
     rdfs:label "Variable"@en ;
     rdfs:comment "A variable is an abstraction that has meaning in the context of some relation between different variables and can be associated to different values in a set that is usually well defined. The set of possible values is represented by a vds:DimensionalSpace; the two are linked via the vds:hasValuesOn property."@en ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
-    rdfs:subClassOf [ a owl:Restriction ;
+    rdfs:subClassOf [ a owl:Class ;
+            owl:unionOf ( vds:DeterministicVariable vds:RandomVariable ) ],
+        [ a owl:Restriction ;
             owl:allValuesFrom vds:Variable ;
             owl:onProperty dul:hasPart ],
-        [ a owl:Class ;
-            owl:unionOf ( vds:DeterministicVariable vds:RandomVariable ) ],
         dul:Concept .
 
 dul:associatedWith a owl:ObjectProperty .
@@ -1341,7 +1336,8 @@ dul:associatedWith a owl:ObjectProperty .
         <https://orcid.org/0000-0003-2928-9496> ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:modified "2026-12-16"^^xsd:date ;
-    dcterms:replaces <https://w3id.org/hacid/onto/data> ;
+    dcterms:replaces <https://w3id.org/hacid/onto/data/1.0/>,
+        <https://w3id.org/hacid/onto/top-level/1.0/> ;
     dcterms:title "VDS: Variables and Dimensional Spaces"@en ;
     vann:preferredNamespacePrefix "vds" ;
     vann:preferredNamespaceUri "https://w3id.org/vds/" ;
@@ -1363,15 +1359,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
     owl:imports <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl> ;
     owl:priorVersion <https://w3id.org/vds/2.3.1/> ;
     owl:versionIRI <https://w3id.org/vds/2.4.0/> ;
-    owl:versionInfo "2.4.0" ;
-    prov:wasRevisionOf <https://w3id.org/hacid/onto/data/1.0/> .
-
-[] a owl:Class ;
-    owl:equivalentClass [ a owl:Class ;
-            owl:intersectionOf ( vds:DependentVariable [ a owl:Restriction ;
-                        owl:allValuesFrom vds:FiniteVariable ;
-                        owl:onProperty vds:dependsOnVariable ] ) ] ;
-    owl:intersectionOf ( vds:DependentVariable vds:FiniteVariable ) .
+    owl:versionInfo "2.4.0" .
 
 [] a owl:Class ;
     owl:equivalentClass [ a owl:Class ;
@@ -1379,4 +1367,11 @@ VDS was the data module of the ontology network of the HACID project (https://w3
                         owl:onProperty vds:hasValuesOn ;
                         owl:someValuesFrom vds:FiniteDimensionalSpace ] ) ] ;
     owl:intersectionOf ( vds:FiniteVariable vds:IndependentVariable ) .
+
+[] a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( vds:DependentVariable [ a owl:Restriction ;
+                        owl:allValuesFrom vds:FiniteVariable ;
+                        owl:onProperty vds:dependsOnVariable ] ) ] ;
+    owl:intersectionOf ( vds:DependentVariable vds:FiniteVariable ) .
 

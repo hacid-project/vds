@@ -1,7 +1,6 @@
 <?xml version="1.0"?>
 <rdf:RDF xmlns="https://w3id.org/vds/"
      xml:base="https://w3id.org/hacid/onto/data/"
-     xmlns:prov="http://www.w3.org/ns/prov#"
      xmlns:vann="http://purl.org/vocab/vann/"
      xmlns:owl="http://www.w3.org/2002/07/owl#"
      xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
@@ -13,8 +12,8 @@
         <owl:versionIRI rdf:resource="https://w3id.org/vds/2.4.0/"/>
         <owl:priorVersion rdf:resource="https://w3id.org/vds/2.3.1/"/>
         <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
-        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/data"/>
-        <prov:wasRevisionOf rdf:resource="https://w3id.org/hacid/onto/data/1.0/"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/data/1.0/"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/1.0/"/>
         <vann:preferredNamespacePrefix>vds</vann:preferredNamespacePrefix>
         <vann:preferredNamespaceUri>https://w3id.org/vds/</vann:preferredNamespaceUri>
         <owl:versionInfo>2.4.0</owl:versionInfo>
@@ -103,16 +102,6 @@ VDS was the data module of the ontology network of the HACID project (https://w3
     
 
 
-    <!-- http://www.w3.org/ns/prov#wasDerivedFrom -->
-
-    <owl:AnnotationProperty rdf:about="http://www.w3.org/ns/prov#wasDerivedFrom"/>
-    
-
-
-    <!-- http://www.w3.org/ns/prov#wasRevisionOf -->
-
-    <owl:AnnotationProperty rdf:about="http://www.w3.org/ns/prov#wasRevisionOf"/>
-    
 
 
     <!-- 
@@ -272,7 +261,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:ObjectProperty rdf:about="https://w3id.org/vds/hasApproximateRegion">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/hasApproximateRegion"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/hasApproximateRegion"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasRegion"/>
         <owl:inverseOf rdf:resource="https://w3id.org/vds/isApproximateRegionFor"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Entity"/>
@@ -435,7 +424,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:ObjectProperty rdf:about="https://w3id.org/vds/hasExactRegion">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/hasExactRegion"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/hasExactRegion"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasRegion"/>
         <owl:inverseOf rdf:resource="https://w3id.org/vds/isExactRegionFor"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Entity"/>
@@ -493,7 +482,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:ObjectProperty rdf:about="https://w3id.org/vds/hasLowerBoundary">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/hasLowerBoundary"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/hasLowerBoundary"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
         <owl:inverseOf rdf:resource="https://w3id.org/vds/isLowerBoundaryOf"/>
         <rdfs:domain rdf:resource="https://w3id.org/vds/Interval"/>
@@ -692,7 +681,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:ObjectProperty rdf:about="https://w3id.org/vds/hasUnitOfMeasure">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/hasUnitOfMeasure"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/hasUnitOfMeasure"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
         <owl:inverseOf rdf:resource="https://w3id.org/vds/isUnitOfMeasureOf"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Entity"/>
@@ -709,7 +698,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:ObjectProperty rdf:about="https://w3id.org/vds/hasUpperBoundary">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/hasUpperBoundary"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/hasUpperBoundary"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
         <owl:inverseOf rdf:resource="https://w3id.org/vds/isUpperBoundaryOf"/>
         <rdfs:domain rdf:resource="https://w3id.org/vds/Interval"/>
@@ -836,7 +825,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:ObjectProperty rdf:about="https://w3id.org/vds/isApproximateRegionFor">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/isApproximateRegionFor"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/isApproximateRegionFor"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isRegionFor"/>
         <rdfs:domain rdf:resource="https://w3id.org/vds/Region"/>
         <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Entity"/>
@@ -1016,7 +1005,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:ObjectProperty rdf:about="https://w3id.org/vds/isExactRegionFor">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/isExactRegionFor"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/isExactRegionFor"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isRegionFor"/>
         <rdfs:domain rdf:resource="https://w3id.org/vds/Region"/>
         <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Entity"/>
@@ -1085,7 +1074,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:ObjectProperty rdf:about="https://w3id.org/vds/isLowerBoundaryOf">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/isLowerBoundaryOf"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/isLowerBoundaryOf"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
         <rdfs:domain rdf:resource="https://w3id.org/vds/Region"/>
         <rdfs:range rdf:resource="https://w3id.org/vds/Interval"/>
@@ -1343,7 +1332,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:ObjectProperty rdf:about="https://w3id.org/vds/isUnitOfMeasureOf">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/isUnitOfMeasureOf"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/isUnitOfMeasureOf"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#UnitOfMeasure"/>
         <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Entity"/>
@@ -1387,7 +1376,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:ObjectProperty rdf:about="https://w3id.org/vds/isUpperBoundaryOf">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/isUpperBoundaryOf"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/isUpperBoundaryOf"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
         <rdfs:domain rdf:resource="https://w3id.org/vds/Region"/>
         <rdfs:range rdf:resource="https://w3id.org/vds/Interval"/>
@@ -1581,7 +1570,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:DatatypeProperty rdf:about="https://w3id.org/vds/lowerBoundaryValue">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/lowerBoundaryValue"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/lowerBoundaryValue"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasRegionDataValue"/>
         <rdfs:domain rdf:resource="https://w3id.org/vds/Interval"/>
         <rdfs:range rdf:resource="http://www.w3.org/2000/01/rdf-schema#Literal"/>
@@ -1597,7 +1586,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:DatatypeProperty rdf:about="https://w3id.org/vds/upperBoundaryValue">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/upperBoundaryValue"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/upperBoundaryValue"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasRegionDataValue"/>
         <rdfs:domain rdf:resource="https://w3id.org/vds/Interval"/>
         <rdfs:range rdf:resource="http://www.w3.org/2000/01/rdf-schema#Literal"/>
@@ -1966,7 +1955,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:Class rdf:about="https://w3id.org/vds/Interval">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/Interval"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/Interval"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/vds/Region"/>
         <rdfs:subClassOf>
             <owl:Restriction>
