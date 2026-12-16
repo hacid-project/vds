@@ -1466,7 +1466,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
     <owl:DatatypeProperty rdf:about="https://w3id.org/vds/hasDurationValue">
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasRegionDataValue"/>
         <rdfs:domain rdf:resource="https://w3id.org/vds/TemporalInterval"/>
-        <rdfs:comment xml:lang="en">Associates a temporal interval with its duration, as an xsd:duration (e.g., P20Y), also when its start and end are not known (e.g., the 20-year period in which a level of global warming is reached in a scenario).</rdfs:comment>
+        <rdfs:comment xml:lang="en">Associates a temporal interval with its duration, as an xsd:duration (e.g., P20Y). Any temporal interval can have one, whether or not its start and end are given.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
         <rdfs:label xml:lang="en">has duration value</rdfs:label>
     </owl:DatatypeProperty>

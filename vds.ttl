@@ -255,7 +255,7 @@ vds:hasDistributionRepresentation a owl:ObjectProperty ;
 
 vds:hasDurationValue a owl:DatatypeProperty ;
     rdfs:label "has duration value"@en ;
-    rdfs:comment "Associates a temporal interval with its duration, as an xsd:duration (e.g., P20Y), also when its start and end are not known (e.g., the 20-year period in which a level of global warming is reached in a scenario)."@en ;
+    rdfs:comment "Associates a temporal interval with its duration, as an xsd:duration (e.g., P20Y). Any temporal interval can have one, whether or not its start and end are given."@en ;
     rdfs:domain vds:TemporalInterval ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:subPropertyOf dul:hasRegionDataValue .
