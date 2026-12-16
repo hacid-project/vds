@@ -15,9 +15,9 @@
     </rdfs:subClassOf>
   </owl:Class>
   <owl:Ontology rdf:about="https://w3id.org/vds/alignments">
-    <owl:versionIRI rdf:resource="https://w3id.org/vds/2.3.1/alignments"/>
-    <owl:priorVersion rdf:resource="https://w3id.org/vds/2.3.0/alignments"/>
-    <owl:versionInfo>2.3.1</owl:versionInfo>
+    <owl:versionIRI rdf:resource="https://w3id.org/vds/2.4.0/alignments"/>
+    <owl:priorVersion rdf:resource="https://w3id.org/vds/2.3.1/alignments"/>
+    <owl:versionInfo>2.4.0</owl:versionInfo>
     <owl:imports rdf:resource="https://w3id.org/vds"/>
     <owl:imports rdf:resource="http://www.w3.org/2004/02/skos/core"/>
     <rdfs:label xml:lang="en">VDS alignments</rdfs:label>
