@@ -3,6 +3,7 @@
 @prefix vds: <https://w3id.org/vds/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix time: <http://www.w3.org/2006/time#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 
 # Draft: the OWL 2 axioms that align VDS with vocabularies other than DUL, collected one by one for review.
 # Where these axioms will live (the alignment module, VDS itself, or elsewhere) is still to be decided.
@@ -27,3 +28,20 @@ vds:TemporalInterval owl:equivalentClass time:Interval .
 # The duration of a temporal interval, as an xsd:duration.
 time:hasXSDDuration a owl:DatatypeProperty .
 vds:hasDurationValue rdfs:subPropertyOf time:hasXSDDuration .
+
+# PROV-O: declared, not imported, as the other vocabularies of this file. A process that generates or uses data is an
+# activity (it occurs and acts on data), a dataset is an entity (PROV-O includes conceptual things), and the input and
+# output of a process are usage and generation. vds:hasOutput is stated with prov:generated, as PROV-O's inverse of
+# prov:wasGeneratedBy does not entail it here, PROV-O being only declared. vds:isInputOf has no counterpart in PROV-O
+# (no inverse of prov:used).
+prov:Activity a owl:Class .
+prov:Entity a owl:Class .
+prov:used a owl:ObjectProperty .
+prov:wasGeneratedBy a owl:ObjectProperty .
+prov:generated a owl:ObjectProperty .
+vds:DataGeneratingProcess rdfs:subClassOf prov:Activity .
+vds:DataConsumingProcess rdfs:subClassOf prov:Activity .
+vds:Dataset rdfs:subClassOf prov:Entity .
+vds:hasInput rdfs:subPropertyOf prov:used .
+vds:isOutputOf rdfs:subPropertyOf prov:wasGeneratedBy .
+vds:hasOutput rdfs:subPropertyOf prov:generated .
