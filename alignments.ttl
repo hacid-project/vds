@@ -1,8 +1,10 @@
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix qb: <http://purl.org/linked-data/cube#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
@@ -11,19 +13,10 @@
 @prefix vds: <https://w3id.org/vds/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-dcterms:created a owl:AnnotationProperty .
-
-dcterms:creator a owl:AnnotationProperty .
-
-dcterms:license a owl:AnnotationProperty .
-
-dcterms:modified a owl:AnnotationProperty .
-
-dcterms:title a owl:AnnotationProperty .
+qb:DataSet a owl:Class ;
+    rdfs:subClassOf vds:Dataset .
 
 skos:closeMatch a owl:AnnotationProperty .
-
-skos:narrowMatch a owl:AnnotationProperty .
 
 skos:relatedMatch a owl:AnnotationProperty .
 
@@ -31,19 +24,21 @@ vds:DataConsumingProcess rdfs:subClassOf prov:Activity .
 
 vds:DataGeneratingProcess rdfs:subClassOf prov:Activity .
 
-vds:DataSource skos:closeMatch dcat:Distribution .
-
-vds:Dataset rdfs:subClassOf prov:Entity ;
-    skos:closeMatch qb:DataSet,
-        dcat:Dataset .
+vds:DataSource rdfs:subClassOf dcat:Distribution .
 
 vds:DependentVariable skos:closeMatch qb:MeasureProperty .
 
+vds:GeodeticPoint rdfs:subClassOf geo:Geometry .
+
+vds:GeodeticRegion rdfs:subClassOf geo:Geometry .
+
 vds:IndependentVariable skos:closeMatch qb:DimensionProperty .
 
-vds:Instant rdfs:subClassOf time:Instant .
+vds:Instant owl:equivalentClass time:Instant .
 
-vds:UnitOfMeasure skos:closeMatch <http://qudt.org/schema/qudt/Unit> .
+vds:TemporalInterval owl:equivalentClass time:Interval .
+
+vds:UnitOfMeasure owl:equivalentClass qudt:Unit .
 
 vds:Variable skos:relatedMatch sosa:ObservableProperty .
 
@@ -53,31 +48,45 @@ vds:alignments a owl:Ontology ;
     dcterms:creator <https://orcid.org/0000-0002-5074-2112>,
         <https://orcid.org/0000-0003-2928-9496> ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:modified "2026-12-11"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     dcterms:title "VDS alignments: Variables and Dimensional Spaces and standard vocabularies"@en ;
-    rdfs:comment """The alignment of VDS with standard vocabularies. Where every instance of a VDS term falls under a term of a standard vocabulary, and the axioms of that vocabulary agree with VDS and DUL, it states OWL axioms: with PROV-O, which it imports (data-generating and data-consuming processes are activities, datasets are entities, and inputs and outputs are usage and generation), and with OWL-Time (instants and temporal regions of VDS are temporal entities of OWL-Time). OWL-Time is not imported, because it uses datatypes outside the OWL 2 datatype map (e.g. xsd:gYear), which would take the module out of OWL 2 DL: its three classes are only declared, as VDS does for GeoSPARQL. Where the notions overlap without one including the other, are of different kinds, or are modelled differently, it states SKOS mapping relations, used here as annotations, so that the correspondence is documented without logical consequences and without importing those vocabularies: with DCAT, the RDF Data Cube vocabulary, QUDT and SOSA. The alignment with GeoSPARQL is in VDS itself (geodetic points and regions are GeoSPARQL geometries).
-
-The derivation of a dataset from another (prov:wasDerivedFrom), when the first is the output of a process of which the second is an input, is not stated as an axiom on PROV-O terms; it can be computed with the SPARQL query given in the documentation of the module."""@en ;
+    rdfs:comment "The alignment of VDS with standard vocabularies other than DUL. Where every instance of a term of one vocabulary falls under a term of the other, and the axioms of the other vocabulary agree with VDS and DUL (checked with HermiT), it states an OWL axiom, in the direction that holds or as an equivalence: with GeoSPARQL (geodetic points and regions are geometries), OWL-Time (instants and temporal intervals are those of OWL-Time; the duration of a temporal interval), PROV-O (processes that generate or use data are activities, datasets are entities, inputs and outputs are usage and generation), DCAT (datasets and their distributions), the RDF Data Cube vocabulary (a data set of Data Cube is a dataset, which specializes each measure of its structure) and QUDT (the units of measure are the QUDT units). PROV-O is imported. The terms of the other vocabularies are declared, not imported, because those vocabularies are outside OWL 2 DL (OWL-Time and GeoSPARQL use datatypes outside the OWL 2 datatype map; DCAT, the RDF Data Cube vocabulary and QUDT use RDF and RDFS terms as classes). PROV-O declares two properties (prov:wasRevisionOf, prov:specializationOf) as both annotation and object properties, as the module does for its SKOS mapping properties: the checks read them as object properties. Where no axiom holds, because the notions overlap without one including the other or are of different kinds, it states a SKOS mapping relation, as an annotation, as is established practice for mappings between ontologies (e.g. SSSOM): SKOS is not imported, and the module declares its mapping properties as annotation properties. Checked with SKOS, where they are object properties, the mappings relate the classes as individuals (punning), with no consequence on their instances: with the RDF Data Cube vocabulary (dependent and independent variables, measure and dimension properties) and SOSA (variables and observable properties). The README of VDS gives the reasons for each statement, and for those not made."@en ;
     owl:imports <http://www.w3.org/ns/prov-o>,
         <https://w3id.org/vds> ;
-    owl:versionIRI <https://w3id.org/vds/2.3.0/alignments> ;
-    owl:versionInfo "2.3.0" .
+    owl:priorVersion <https://w3id.org/vds/2.3.0/alignments> ;
+    owl:versionIRI <https://w3id.org/vds/2.4.0/alignments> ;
+    owl:versionInfo "2.4.0" .
+
+vds:hasDurationValue rdfs:subPropertyOf time:hasXSDDuration .
 
 vds:hasInput rdfs:subPropertyOf prov:used .
 
+vds:hasOutput rdfs:subPropertyOf prov:generated .
+
 vds:isOutputOf rdfs:subPropertyOf prov:wasGeneratedBy .
+
+vds:isSpecializationOfVariable owl:propertyChainAxiom ( qb:structure qb:component qb:measure ) .
+
+qb:component a owl:ObjectProperty .
+
+qb:measure a owl:ObjectProperty .
+
+qb:structure a owl:ObjectProperty .
+
+qudt:Unit a owl:Class .
 
 time:Instant a owl:Class .
 
-time:TemporalEntity a owl:Class .
-
-vds:Interval skos:narrowMatch time:Interval .
-
-vds:TemporalRegion rdfs:subClassOf time:TemporalEntity .
-
 time:Interval a owl:Class .
 
-[] a owl:Class ;
-    rdfs:subClassOf time:Interval ;
-    owl:intersectionOf ( vds:TemporalRegion vds:Interval ) .
+time:hasXSDDuration a owl:DatatypeProperty .
+
+dcat:Dataset a owl:Class .
+
+dcat:Distribution a owl:Class .
+
+vds:Dataset rdfs:subClassOf dcat:Dataset,
+        prov:Entity .
+
+geo:Geometry a owl:Class .
 

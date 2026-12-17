@@ -1,28 +1,29 @@
 <?xml version="1.0"?>
 <rdf:RDF xmlns="https://w3id.org/vds/"
      xml:base="https://w3id.org/hacid/onto/data/"
-     xmlns:prov="http://www.w3.org/ns/prov#"
      xmlns:vann="http://purl.org/vocab/vann/"
      xmlns:owl="http://www.w3.org/2002/07/owl#"
      xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
      xmlns:xml="http://www.w3.org/XML/1998/namespace"
      xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
      xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
-     xmlns:terms="http://purl.org/dc/terms/">
+     xmlns:terms="http://purl.org/dc/terms/"
+     xmlns:bibo="http://purl.org/ontology/bibo/">
     <owl:Ontology rdf:about="https://w3id.org/vds">
-        <owl:versionIRI rdf:resource="https://w3id.org/vds/2.3.0/"/>
-        <owl:priorVersion rdf:resource="https://w3id.org/vds/2.2.0/"/>
+        <owl:versionIRI rdf:resource="https://w3id.org/vds/2.4.0/"/>
+        <owl:priorVersion rdf:resource="https://w3id.org/vds/2.3.0/"/>
         <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
-        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/data"/>
-        <prov:wasRevisionOf rdf:resource="https://w3id.org/hacid/onto/data/1.0/"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/data/1.0/"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/1.0/"/>
         <vann:preferredNamespacePrefix>vds</vann:preferredNamespacePrefix>
         <vann:preferredNamespaceUri>https://w3id.org/vds/</vann:preferredNamespaceUri>
-        <owl:versionInfo>2.3.0</owl:versionInfo>
+        <bibo:doi>10.5281/zenodo.24715690</bibo:doi>
+        <owl:versionInfo>2.4.0</owl:versionInfo>
         <terms:creator rdf:resource="https://orcid.org/0000-0002-5074-2112"/>
         <terms:creator rdf:resource="https://orcid.org/0000-0003-2928-9496"/>
         <terms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
         <terms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-12-05</terms:created>
-        <terms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-11</terms:modified>
+        <terms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-17</terms:modified>
         <terms:title xml:lang="en">VDS: Variables and Dimensional Spaces</terms:title>
         <rdfs:comment xml:lang="en">This module provides a semantically rich way to represent variables (which may be dependent from other variables or not, computationally derived from other variables or not), the dimensional spaces they take values in (which can be discrete or continuous, made of points or extended regions, limited or not, derived-from/part-of other dimensional spaces), and concrete datasets.
 
@@ -91,6 +92,12 @@ VDS was the data module of the ontology network of the HACID project (https://w3
     
 
 
+    <!-- http://purl.org/ontology/bibo/doi -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/ontology/bibo/doi"/>
+    
+
+
     <!-- http://purl.org/vocab/vann/preferredNamespacePrefix -->
 
     <owl:AnnotationProperty rdf:about="http://purl.org/vocab/vann/preferredNamespacePrefix"/>
@@ -103,16 +110,6 @@ VDS was the data module of the ontology network of the HACID project (https://w3
     
 
 
-    <!-- http://www.w3.org/ns/prov#wasDerivedFrom -->
-
-    <owl:AnnotationProperty rdf:about="http://www.w3.org/ns/prov#wasDerivedFrom"/>
-    
-
-
-    <!-- http://www.w3.org/ns/prov#wasRevisionOf -->
-
-    <owl:AnnotationProperty rdf:about="http://www.w3.org/ns/prov#wasRevisionOf"/>
-    
 
 
     <!-- 
@@ -272,7 +269,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:ObjectProperty rdf:about="https://w3id.org/vds/hasApproximateRegion">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/hasApproximateRegion"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/hasApproximateRegion"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasRegion"/>
         <owl:inverseOf rdf:resource="https://w3id.org/vds/isApproximateRegionFor"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Entity"/>
@@ -435,7 +432,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:ObjectProperty rdf:about="https://w3id.org/vds/hasExactRegion">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/hasExactRegion"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/hasExactRegion"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasRegion"/>
         <owl:inverseOf rdf:resource="https://w3id.org/vds/isExactRegionFor"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Entity"/>
@@ -493,7 +490,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:ObjectProperty rdf:about="https://w3id.org/vds/hasLowerBoundary">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/hasLowerBoundary"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/hasLowerBoundary"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
         <owl:inverseOf rdf:resource="https://w3id.org/vds/isLowerBoundaryOf"/>
         <rdfs:domain rdf:resource="https://w3id.org/vds/Interval"/>
@@ -692,7 +689,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:ObjectProperty rdf:about="https://w3id.org/vds/hasUnitOfMeasure">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/hasUnitOfMeasure"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/hasUnitOfMeasure"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
         <owl:inverseOf rdf:resource="https://w3id.org/vds/isUnitOfMeasureOf"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Entity"/>
@@ -709,7 +706,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:ObjectProperty rdf:about="https://w3id.org/vds/hasUpperBoundary">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/hasUpperBoundary"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/hasUpperBoundary"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
         <owl:inverseOf rdf:resource="https://w3id.org/vds/isUpperBoundaryOf"/>
         <rdfs:domain rdf:resource="https://w3id.org/vds/Interval"/>
@@ -836,7 +833,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:ObjectProperty rdf:about="https://w3id.org/vds/isApproximateRegionFor">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/isApproximateRegionFor"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/isApproximateRegionFor"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isRegionFor"/>
         <rdfs:domain rdf:resource="https://w3id.org/vds/Region"/>
         <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Entity"/>
@@ -1016,7 +1013,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:ObjectProperty rdf:about="https://w3id.org/vds/isExactRegionFor">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/isExactRegionFor"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/isExactRegionFor"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isRegionFor"/>
         <rdfs:domain rdf:resource="https://w3id.org/vds/Region"/>
         <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Entity"/>
@@ -1085,7 +1082,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:ObjectProperty rdf:about="https://w3id.org/vds/isLowerBoundaryOf">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/isLowerBoundaryOf"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/isLowerBoundaryOf"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
         <rdfs:domain rdf:resource="https://w3id.org/vds/Region"/>
         <rdfs:range rdf:resource="https://w3id.org/vds/Interval"/>
@@ -1343,7 +1340,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:ObjectProperty rdf:about="https://w3id.org/vds/isUnitOfMeasureOf">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/isUnitOfMeasureOf"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/isUnitOfMeasureOf"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#UnitOfMeasure"/>
         <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Entity"/>
@@ -1387,7 +1384,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:ObjectProperty rdf:about="https://w3id.org/vds/isUpperBoundaryOf">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/isUpperBoundaryOf"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/isUpperBoundaryOf"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
         <rdfs:domain rdf:resource="https://w3id.org/vds/Region"/>
         <rdfs:range rdf:resource="https://w3id.org/vds/Interval"/>
@@ -1461,13 +1458,25 @@ VDS was the data module of the ontology network of the HACID project (https://w3
     
 
 
+    <!-- https://w3id.org/vds/hasDurationValue -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/vds/hasDurationValue">
+        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasRegionDataValue"/>
+        <rdfs:domain rdf:resource="https://w3id.org/vds/TemporalInterval"/>
+        <rdfs:comment xml:lang="en">Associates a temporal interval with its duration. Any temporal interval can have one, whether or not its start and end are given. The value is expected to be an xsd:duration literal (e.g., "P20Y"^^xsd:duration, 20 years). This range is not stated as an axiom because xsd:duration is not in the OWL 2 datatype map: stating it would take the ontology out of OWL 2 DL. The alignment module makes the property a sub-property of time:hasXSDDuration, whose range in OWL-Time is xsd:duration.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
+        <rdfs:label xml:lang="en">has duration value</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
     <!-- https://w3id.org/vds/hasEndDateTime -->
 
     <owl:DatatypeProperty rdf:about="https://w3id.org/vds/hasEndDateTime">
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasIntervalDate"/>
-        <rdfs:domain rdf:resource="https://w3id.org/vds/TemporalRegion"/>
+        <rdfs:domain rdf:resource="https://w3id.org/vds/TemporalInterval"/>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
-        <rdfs:comment xml:lang="en">Associates a temporal region (which happens to be an interval) with its end date time.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Associates a temporal interval with its end date-time.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
         <rdfs:label xml:lang="en">has end date-time</rdfs:label>
     </owl:DatatypeProperty>
@@ -1544,9 +1553,9 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:DatatypeProperty rdf:about="https://w3id.org/vds/hasStartDateTime">
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasIntervalDate"/>
-        <rdfs:domain rdf:resource="https://w3id.org/vds/TemporalRegion"/>
+        <rdfs:domain rdf:resource="https://w3id.org/vds/TemporalInterval"/>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
-        <rdfs:comment xml:lang="en">Associates a temporal region (which happens to be an interval) with its start date time.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Associates a temporal interval with its start date-time.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
         <rdfs:label xml:lang="en">has start date-time</rdfs:label>
     </owl:DatatypeProperty>
@@ -1569,7 +1578,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:DatatypeProperty rdf:about="https://w3id.org/vds/lowerBoundaryValue">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/lowerBoundaryValue"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/lowerBoundaryValue"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasRegionDataValue"/>
         <rdfs:domain rdf:resource="https://w3id.org/vds/Interval"/>
         <rdfs:range rdf:resource="http://www.w3.org/2000/01/rdf-schema#Literal"/>
@@ -1585,7 +1594,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:DatatypeProperty rdf:about="https://w3id.org/vds/upperBoundaryValue">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/upperBoundaryValue"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/upperBoundaryValue"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasRegionDataValue"/>
         <rdfs:domain rdf:resource="https://w3id.org/vds/Interval"/>
         <rdfs:range rdf:resource="http://www.w3.org/2000/01/rdf-schema#Literal"/>
@@ -1605,12 +1614,6 @@ VDS was the data module of the ontology network of the HACID project (https://w3
     ///////////////////////////////////////////////////////////////////////////////////////
      -->
 
-    
-
-
-    <!-- http://www.opengis.net/ont/geosparql#Geometry -->
-
-    <owl:Class rdf:about="http://www.opengis.net/ont/geosparql#Geometry"/>
     
 
 
@@ -1915,7 +1918,6 @@ VDS was the data module of the ontology network of the HACID project (https://w3
     <!-- https://w3id.org/vds/GeodeticPoint -->
 
     <owl:Class rdf:about="https://w3id.org/vds/GeodeticPoint">
-        <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/vds/Point"/>
         <rdfs:comment xml:lang="en">A point in a geodetic dimensional space, i.e. a geographic location of the Earth surface.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
@@ -1927,7 +1929,6 @@ VDS was the data module of the ontology network of the HACID project (https://w3
     <!-- https://w3id.org/vds/GeodeticRegion -->
 
     <owl:Class rdf:about="https://w3id.org/vds/GeodeticRegion">
-        <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/vds/Region"/>
         <rdfs:comment xml:lang="en">A region in a geodetic dimensional space, i.e. a geographic area of the Earth surface (e.g., the area of a country).</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
@@ -1962,7 +1963,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:Class rdf:about="https://w3id.org/vds/Interval">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/Interval"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/Interval"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/vds/Region"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -1994,12 +1995,12 @@ VDS was the data module of the ontology network of the HACID project (https://w3
         </rdfs:subClassOf>
         <rdfs:comment xml:lang="en">A Region delimited by a lower and an upper boundary.
 In the linear case, i.e. in a one-dimensional dimensional space whose points are totally ordered (e.g. time, temperature, altitude), an Interval is the set of the points lying between its lower boundary and its upper boundary, e.g. the period from 1991 to 2020, or the temperatures from 10 to 20 degrees Celsius.
-The definition extends to any dimensional space whose points are (possibly partially) ordered: an Interval is the set of the points x such that lower boundary ≤ x ≤ upper boundary. In a multi-dimensional space ordered component-wise (e.g. latitude × longitude, or the combination of several quantities), the two boundaries are opposite corners and the Interval is a box (hyperrectangle), i.e. the Cartesian product of the linear intervals it spans on each dimension, e.g. a latitude-longitude bounding box. In a cyclic dimensional space (e.g. longitude, direction, day of the year), an Interval is the arc going from the lower boundary to the upper boundary in the positive direction, so that e.g. the longitude interval from 170° E to 170° W crosses the antimeridian. The notion does not apply to dimensional spaces with no order, such as nominal ones.
-The boundaries are Regions of the same dimensional space (typically points, i.e. degenerate regions) and are given with hasLowerBoundary and hasUpperBoundary; in the linear case their values can also be given directly as literals with lowerBoundaryValue and upperBoundaryValue. An Interval with no boundary on one side is unbounded on that side. Whether the boundaries themselves belong to the Interval (closed, open or half-open interval) is not specified by this class.</rdfs:comment>
+The definition extends to any dimensional space whose points are (possibly partially) ordered: an Interval is the set of the points x such that lower boundary ≤ x ≤ upper boundary. In a multi-dimensional space ordered component-wise (e.g. latitude × longitude, or the combination of several quantities), the two boundaries are opposite corners and the Interval is a box (hyperrectangle), i.e. the Cartesian product of the linear intervals it spans on each dimension, e.g. a latitude-longitude bounding box. The notion does not apply to dimensional spaces with no order, such as nominal ones.
+The boundaries are Regions of the same dimensional space (typically points, i.e. degenerate regions) and are given with hasLowerBoundary and hasUpperBoundary; in the linear case their values can also be given directly as literals with lowerBoundaryValue and upperBoundaryValue. A boundary that is not given implies nothing about that side: the Interval may have a boundary there that is unknown or not stated, or be unbounded. Whether the boundaries themselves belong to the Interval (closed, open or half-open interval) is not specified by this class.</rdfs:comment>
         <rdfs:comment xml:lang="it">Una Region delimitata da un estremo inferiore e da un estremo superiore.
 Nel caso lineare, cioè in uno spazio dimensionale unidimensionale i cui punti sono totalmente ordinati (ad es. tempo, temperatura, altitudine), un Interval è l&apos;insieme dei punti compresi tra il suo estremo inferiore e il suo estremo superiore, ad es. il periodo dal 1991 al 2020, o le temperature da 10 a 20 gradi Celsius.
-La definizione si estende a qualsiasi spazio dimensionale i cui punti siano ordinati (anche parzialmente): un Interval è l&apos;insieme dei punti x tali che estremo inferiore ≤ x ≤ estremo superiore. In uno spazio multidimensionale ordinato componente per componente (ad es. latitudine × longitudine, o la combinazione di più grandezze), i due estremi sono vertici opposti e l&apos;Interval è un parallelepipedo (iperrettangolo), cioè il prodotto cartesiano degli intervalli lineari che esso copre su ciascuna dimensione, ad es. un riquadro di latitudine e longitudine. In uno spazio dimensionale ciclico (ad es. longitudine, direzione, giorno dell&apos;anno), un Interval è l&apos;arco che va dall&apos;estremo inferiore all&apos;estremo superiore in senso positivo, così che ad es. l&apos;intervallo di longitudine da 170° E a 170° O attraversa l&apos;antimeridiano. La nozione non si applica a spazi dimensionali privi di ordine, come quelli nominali.
-Gli estremi sono Region dello stesso spazio dimensionale (tipicamente punti, cioè regioni degeneri) e sono indicati con hasLowerBoundary e hasUpperBoundary; nel caso lineare i loro valori possono anche essere indicati direttamente come letterali con lowerBoundaryValue e upperBoundaryValue. Un Interval privo di estremo da un lato è illimitato da quel lato. Questa classe non specifica se gli estremi appartengano all&apos;Interval (intervallo chiuso, aperto o semiaperto).</rdfs:comment>
+La definizione si estende a qualsiasi spazio dimensionale i cui punti siano ordinati (anche parzialmente): un Interval è l&apos;insieme dei punti x tali che estremo inferiore ≤ x ≤ estremo superiore. In uno spazio multidimensionale ordinato componente per componente (ad es. latitudine × longitudine, o la combinazione di più grandezze), i due estremi sono vertici opposti e l&apos;Interval è un parallelepipedo (iperrettangolo), cioè il prodotto cartesiano degli intervalli lineari che esso copre su ciascuna dimensione, ad es. un riquadro di latitudine e longitudine. La nozione non si applica a spazi dimensionali privi di ordine, come quelli nominali.
+Gli estremi sono Region dello stesso spazio dimensionale (tipicamente punti, cioè regioni degeneri) e sono indicati con hasLowerBoundary e hasUpperBoundary; nel caso lineare i loro valori possono anche essere indicati direttamente come letterali con lowerBoundaryValue e upperBoundaryValue. Un estremo non indicato non implica nulla su quel lato: l'Interval può avere da quel lato un estremo non noto o non dichiarato, oppure essere illimitato. Questa classe non specifica se gli estremi appartengano all&apos;Interval (intervallo chiuso, aperto o semiaperto).</rdfs:comment>
         <rdfs:label xml:lang="en">Interval</rdfs:label>
         <rdfs:label xml:lang="it">Intervallo</rdfs:label>
     </owl:Class>
@@ -2222,6 +2223,26 @@ Gli estremi sono Region dello stesso spazio dimensionale (tipicamente punti, cio
     
 
 
+    <!-- https://w3id.org/vds/TemporalInterval -->
+
+    <owl:Class rdf:about="https://w3id.org/vds/TemporalInterval">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://w3id.org/vds/Interval"/>
+                    <rdf:Description rdf:about="https://w3id.org/vds/TemporalRegion"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/vds/Interval"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/vds/TemporalRegion"/>
+        <rdfs:comment xml:lang="en">An interval in time, i.e. a temporal region that is an interval (e.g. the period from 1991 to 2020). Its boundaries can be given as date-times with vds:hasStartDateTime and vds:hasEndDateTime.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
+        <rdfs:label xml:lang="en">Temporal Interval</rdfs:label>
+    </owl:Class>
+    
+
+
     <!-- https://w3id.org/vds/TemporalRegion -->
 
     <owl:Class rdf:about="https://w3id.org/vds/TemporalRegion">
@@ -2246,7 +2267,7 @@ Gli estremi sono Region dello stesso spazio dimensionale (tipicamente punti, cio
         </owl:equivalentClass>
         <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#UnitOfMeasure"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/vds/DimensionalSpace"/>
-        <rdfs:comment xml:lang="en">A unit of measure that is also a dimensional space: the scale of the values measured in that unit (e.g., the kelvin, as the space of the temperatures in kelvin). As a quantization, it is both a dimensional space and a property of the dimensional spaces that adopt it (vds:adoptsUnitOfMeasure); regions are measured in it (vds:isMeasuredIn). It can be based on the dimension of the quantity it measures (vds:basedOnDimensionalSpace: e.g., the second on the dimension of durations, the kelvin on that of temperatures). A unit gives a scale but no origin: e.g., the instants of time counted in seconds since an epoch are a reference frame, based on the dimension of time, that adopts the second. Every unit of measure of DOLCE+DnS Ultralite (dul:UnitOfMeasure) that is a dimensional space is a unit of measure of VDS.</rdfs:comment>
+        <rdfs:comment xml:lang="en">A unit of measure that is also a dimensional space: the scale of the values measured in that unit (e.g., the kelvin, as the space of the temperatures in kelvin). As a quantization, it is both a dimensional space and a property of the dimensional spaces that adopt it (vds:adoptsUnitOfMeasure); regions are measured in it (vds:isMeasuredIn). It can be based on the dimension of the quantity it measures (vds:basedOnDimensionalSpace: e.g., the second on the dimension of durations, the kelvin on that of temperatures). Every unit of measure of DOLCE+DnS Ultralite (dul:UnitOfMeasure) that is a dimensional space is a unit of measure of VDS.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
         <rdfs:label xml:lang="en">Unit of Measure as Dimensional Space</rdfs:label>
     </owl:Class>
