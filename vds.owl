@@ -11,7 +11,7 @@
      xmlns:bibo="http://purl.org/ontology/bibo/">
     <owl:Ontology rdf:about="https://w3id.org/vds">
         <owl:versionIRI rdf:resource="https://w3id.org/vds/2.4.0/"/>
-        <owl:priorVersion rdf:resource="https://w3id.org/vds/2.3.1/"/>
+        <owl:priorVersion rdf:resource="https://w3id.org/vds/2.3.0/"/>
         <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <terms:replaces rdf:resource="https://w3id.org/hacid/onto/data/1.0/"/>
         <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/1.0/"/>
