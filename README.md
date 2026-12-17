@@ -68,8 +68,10 @@ VDS alone, but they stay published with VDS, in the module: this is not taken as
   period from 1991 to 2020). It is the domain of `vds:hasStartDateTime` and `vds:hasEndDateTime` (was
   `vds:TemporalRegion`).
 - **`vds:hasDurationValue`**: the duration of a temporal interval, as an `xsd:duration`, whether or not its start and
-  end are given. A sub-property of `dul:hasRegionDataValue`, with no range, as `vds:hasResolutionValue` (`xsd:duration`
-  is outside the OWL 2 datatype map).
+  end are given. A sub-property of `dul:hasRegionDataValue`. Its expected range, `xsd:duration`, is stated in its
+  comment, not as an axiom: `xsd:duration` is outside the OWL 2 datatype map, and the axiom would take VDS out of OWL 2
+  DL (`vds:hasResolutionValue` has no range either). Through the alignment module it is a sub-property of
+  `time:hasXSDDuration`, whose range in OWL-Time is `xsd:duration`.
 - **`vds:Interval`**: the comment no longer covers cyclic dimensional spaces (arcs), in English and Italian, and makes
   no commitment on a boundary that is not given (was: unbounded on that side); the interval may have a boundary there
   that is unknown or not stated, or be unbounded.

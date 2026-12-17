@@ -1463,7 +1463,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
     <owl:DatatypeProperty rdf:about="https://w3id.org/vds/hasDurationValue">
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasRegionDataValue"/>
         <rdfs:domain rdf:resource="https://w3id.org/vds/TemporalInterval"/>
-        <rdfs:comment xml:lang="en">Associates a temporal interval with its duration, as an xsd:duration (e.g., P20Y). Any temporal interval can have one, whether or not its start and end are given.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Associates a temporal interval with its duration. Any temporal interval can have one, whether or not its start and end are given. The value is expected to be an xsd:duration literal (e.g., "P20Y"^^xsd:duration, 20 years). This range is not stated as an axiom because xsd:duration is not in the OWL 2 datatype map: stating it would take the ontology out of OWL 2 DL. The alignment module makes the property a sub-property of time:hasXSDDuration, whose range in OWL-Time is xsd:duration.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
         <rdfs:label xml:lang="en">has duration value</rdfs:label>
     </owl:DatatypeProperty>

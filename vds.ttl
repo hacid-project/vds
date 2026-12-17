@@ -253,7 +253,7 @@ vds:hasDistributionRepresentation a owl:ObjectProperty ;
 
 vds:hasDurationValue a owl:DatatypeProperty ;
     rdfs:label "has duration value"@en ;
-    rdfs:comment "Associates a temporal interval with its duration, as an xsd:duration (e.g., P20Y). Any temporal interval can have one, whether or not its start and end are given."@en ;
+    rdfs:comment "Associates a temporal interval with its duration. Any temporal interval can have one, whether or not its start and end are given. The value is expected to be an xsd:duration literal (e.g., \"P20Y\"^^xsd:duration, 20 years). This range is not stated as an axiom because xsd:duration is not in the OWL 2 datatype map: stating it would take the ontology out of OWL 2 DL. The alignment module makes the property a sub-property of time:hasXSDDuration, whose range in OWL-Time is xsd:duration."@en ;
     rdfs:domain vds:TemporalInterval ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:subPropertyOf dul:hasRegionDataValue .
@@ -1246,20 +1246,20 @@ Gli estremi sono Region dello stesso spazio dimensionale (tipicamente punti, cio
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onDataRange rdfs:Literal ;
-            owl:onProperty vds:upperBoundaryValue ],
-        [ a owl:Restriction ;
-            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onClass vds:Region ;
-            owl:onProperty vds:hasUpperBoundary ],
-        [ a owl:Restriction ;
-            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onClass vds:Region ;
             owl:onProperty vds:hasLowerBoundary ],
         [ a owl:Restriction ;
             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onDataRange rdfs:Literal ;
+            owl:onProperty vds:upperBoundaryValue ],
+        [ a owl:Restriction ;
+            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onDataRange rdfs:Literal ;
             owl:onProperty vds:lowerBoundaryValue ],
+        [ a owl:Restriction ;
+            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass vds:Region ;
+            owl:onProperty vds:hasUpperBoundary ],
         vds:Region .
 
 vds:PeriodicBinning a owl:Class ;
@@ -1323,11 +1323,11 @@ vds:Variable a owl:Class ;
     rdfs:label "Variable"@en ;
     rdfs:comment "A variable is an abstraction that has meaning in the context of some relation between different variables and can be associated to different values in a set that is usually well defined. The set of possible values is represented by a vds:DimensionalSpace; the two are linked via the vds:hasValuesOn property."@en ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
-    rdfs:subClassOf [ a owl:Class ;
-            owl:unionOf ( vds:DeterministicVariable vds:RandomVariable ) ],
-        [ a owl:Restriction ;
+    rdfs:subClassOf [ a owl:Restriction ;
             owl:allValuesFrom vds:Variable ;
             owl:onProperty dul:hasPart ],
+        [ a owl:Class ;
+            owl:unionOf ( vds:DeterministicVariable vds:RandomVariable ) ],
         dul:Concept .
 
 dul:associatedWith a owl:ObjectProperty .
