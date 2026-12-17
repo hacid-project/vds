@@ -7,7 +7,8 @@
      xmlns:xml="http://www.w3.org/XML/1998/namespace"
      xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
      xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
-     xmlns:terms="http://purl.org/dc/terms/">
+     xmlns:terms="http://purl.org/dc/terms/"
+     xmlns:bibo="http://purl.org/ontology/bibo/">
     <owl:Ontology rdf:about="https://w3id.org/vds">
         <owl:versionIRI rdf:resource="https://w3id.org/vds/2.4.0/"/>
         <owl:priorVersion rdf:resource="https://w3id.org/vds/2.3.1/"/>
@@ -16,12 +17,13 @@
         <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/1.0/"/>
         <vann:preferredNamespacePrefix>vds</vann:preferredNamespacePrefix>
         <vann:preferredNamespaceUri>https://w3id.org/vds/</vann:preferredNamespaceUri>
+        <bibo:doi>10.5281/zenodo.24715690</bibo:doi>
         <owl:versionInfo>2.4.0</owl:versionInfo>
         <terms:creator rdf:resource="https://orcid.org/0000-0002-5074-2112"/>
         <terms:creator rdf:resource="https://orcid.org/0000-0003-2928-9496"/>
         <terms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
         <terms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-12-05</terms:created>
-        <terms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-16</terms:modified>
+        <terms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-17</terms:modified>
         <terms:title xml:lang="en">VDS: Variables and Dimensional Spaces</terms:title>
         <rdfs:comment xml:lang="en">This module provides a semantically rich way to represent variables (which may be dependent from other variables or not, computationally derived from other variables or not), the dimensional spaces they take values in (which can be discrete or continuous, made of points or extended regions, limited or not, derived-from/part-of other dimensional spaces), and concrete datasets.
 
@@ -87,6 +89,12 @@ VDS was the data module of the ontology network of the HACID project (https://w3
     <!-- http://purl.org/dc/terms/title -->
 
     <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/title"/>
+    
+
+
+    <!-- http://purl.org/ontology/bibo/doi -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/ontology/bibo/doi"/>
     
 
 

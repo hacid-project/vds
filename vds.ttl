@@ -1,3 +1,4 @@
+@prefix bibo: <http://purl.org/ontology/bibo/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -18,6 +19,8 @@ dcterms:modified a owl:AnnotationProperty .
 dcterms:replaces a owl:AnnotationProperty .
 
 dcterms:title a owl:AnnotationProperty .
+
+bibo:doi a owl:AnnotationProperty .
 
 vann:preferredNamespacePrefix a owl:AnnotationProperty .
 
@@ -1244,19 +1247,19 @@ Gli estremi sono Region dello stesso spazio dimensionale (tipicamente punti, cio
     rdfs:subClassOf [ a owl:Restriction ;
             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onDataRange rdfs:Literal ;
-            owl:onProperty vds:lowerBoundaryValue ],
+            owl:onProperty vds:upperBoundaryValue ],
         [ a owl:Restriction ;
             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onClass vds:Region ;
-            owl:onProperty vds:hasLowerBoundary ],
+            owl:onDataRange rdfs:Literal ;
+            owl:onProperty vds:lowerBoundaryValue ],
         [ a owl:Restriction ;
             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onClass vds:Region ;
             owl:onProperty vds:hasUpperBoundary ],
         [ a owl:Restriction ;
             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onDataRange rdfs:Literal ;
-            owl:onProperty vds:upperBoundaryValue ],
+            owl:onClass vds:Region ;
+            owl:onProperty vds:hasLowerBoundary ],
         vds:Region .
 
 vds:PeriodicBinning a owl:Class ;
@@ -1320,11 +1323,11 @@ vds:Variable a owl:Class ;
     rdfs:label "Variable"@en ;
     rdfs:comment "A variable is an abstraction that has meaning in the context of some relation between different variables and can be associated to different values in a set that is usually well defined. The set of possible values is represented by a vds:DimensionalSpace; the two are linked via the vds:hasValuesOn property."@en ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
-    rdfs:subClassOf [ a owl:Class ;
-            owl:unionOf ( vds:DeterministicVariable vds:RandomVariable ) ],
-        [ a owl:Restriction ;
+    rdfs:subClassOf [ a owl:Restriction ;
             owl:allValuesFrom vds:Variable ;
             owl:onProperty dul:hasPart ],
+        [ a owl:Class ;
+            owl:unionOf ( vds:DeterministicVariable vds:RandomVariable ) ],
         dul:Concept .
 
 dul:associatedWith a owl:ObjectProperty .
@@ -1335,10 +1338,11 @@ dul:associatedWith a owl:ObjectProperty .
     dcterms:creator <https://orcid.org/0000-0002-5074-2112>,
         <https://orcid.org/0000-0003-2928-9496> ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:modified "2026-12-16"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     dcterms:replaces <https://w3id.org/hacid/onto/data/1.0/>,
         <https://w3id.org/hacid/onto/top-level/1.0/> ;
     dcterms:title "VDS: Variables and Dimensional Spaces"@en ;
+    bibo:doi "10.5281/zenodo.24715690" ;
     vann:preferredNamespacePrefix "vds" ;
     vann:preferredNamespaceUri "https://w3id.org/vds/" ;
     rdfs:comment """This module provides a semantically rich way to represent variables (which may be dependent from other variables or not, computationally derived from other variables or not), the dimensional spaces they take values in (which can be discrete or continuous, made of points or extended regions, limited or not, derived-from/part-of other dimensional spaces), and concrete datasets.
@@ -1363,15 +1367,15 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
 [] a owl:Class ;
     owl:equivalentClass [ a owl:Class ;
-            owl:intersectionOf ( vds:IndependentVariable [ a owl:Restriction ;
-                        owl:onProperty vds:hasValuesOn ;
-                        owl:someValuesFrom vds:FiniteDimensionalSpace ] ) ] ;
-    owl:intersectionOf ( vds:FiniteVariable vds:IndependentVariable ) .
-
-[] a owl:Class ;
-    owl:equivalentClass [ a owl:Class ;
             owl:intersectionOf ( vds:DependentVariable [ a owl:Restriction ;
                         owl:allValuesFrom vds:FiniteVariable ;
                         owl:onProperty vds:dependsOnVariable ] ) ] ;
     owl:intersectionOf ( vds:DependentVariable vds:FiniteVariable ) .
+
+[] a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( vds:IndependentVariable [ a owl:Restriction ;
+                        owl:onProperty vds:hasValuesOn ;
+                        owl:someValuesFrom vds:FiniteDimensionalSpace ] ) ] ;
+    owl:intersectionOf ( vds:FiniteVariable vds:IndependentVariable ) .
 

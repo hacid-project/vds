@@ -11,7 +11,7 @@ datasets that serialize them. It is domain-agnostic; its first application is th
 | Ontology IRI | `https://w3id.org/vds` |
 | Namespace and prefix | `https://w3id.org/vds/`, `vds:` |
 | Version | 2.4.0 (`https://w3id.org/vds/2.4.0/`) |
-| Alignments | `https://w3id.org/vds/alignments` ([`alignments.owl`](alignments.owl)): GeoSPARQL, OWL-Time, PROV-O, DCAT, RDF Data Cube, QUDT (OWL axioms, their terms declared); RDF Data Cube, SOSA (SKOS mappings, declared as annotation properties; SKOS is not imported) |
+| Alignments | `https://w3id.org/vds/alignments` ([`alignments.owl`](alignments.owl)): PROV-O (OWL axioms; imported), GeoSPARQL, OWL-Time, DCAT, RDF Data Cube, QUDT (OWL axioms; their terms declared); RDF Data Cube, SOSA (SKOS mappings, declared as annotation properties; SKOS is not imported) |
 | Imports | [DOLCE+DnS Ultralite](http://www.ontologydesignpatterns.org/ont/dul/DUL.owl) (DUL) 3.34 |
 | Creators | Miguel Ceriani ([0000-0002-5074-2112](https://orcid.org/0000-0002-5074-2112)), Andrea Giovanni Nuzzolese ([0000-0003-2928-9496](https://orcid.org/0000-0003-2928-9496)) |
 | Licence | [CC BY 4.0](LICENSE) |
@@ -51,8 +51,8 @@ Version 2.0 changes, with respect to the data module 1.0:
 
 [`legacy/renamed-terms.tsv`](legacy/renamed-terms.tsv) lists the terms whose IRI changes other than by the prefix.
 [`legacy/hacid-data.ttl`](legacy/hacid-data.ttl) (and `.owl`) is the bridge to be served at the old IRI: it imports
-VDS and declares each old term deprecated (`owl:deprecated`) and equivalent to its new term, so that data and queries
-with the old IRIs keep their meaning.
+VDS and declares each old term deprecated (`owl:deprecated`), equivalent to its new term and replaced by it
+(`dcterms:isReplacedBy`), so that data and queries with the old IRIs keep their meaning.
 
 ## Changes in 2.4.0
 
@@ -83,18 +83,22 @@ VDS alone, but they stay published with VDS, in the module: this is not taken as
   `prov:wasDerivedFrom`). The ontology replaces the data module 1.0 and the top-level 1.0, by their version IRIs (was
   `dcterms:replaces` the data module and `prov:wasRevisionOf` its version 1.0). VDS no longer uses any PROV term:
   PROV-O is only in the alignment module, as an aligned vocabulary.
+- **DOI in the header**: `bibo:doi` gives the DOI of all versions, 10.5281/zenodo.24715690, the property that WIDOCO
+  recommends. BIBO defines it as a datatype property, and VDS declares it so.
 
-**Bridge.** In `legacy/hacid-data`, the 143 links of `dcterms:isReplacedBy`, from each old term to its new term and from
-the old module to VDS, are dropped. Dublin Core gives the property no OWL kind, the bridge used it undeclared (an
-annotation property for OWL tools), and the KG declares it as an object property; each old term stays deprecated and
-equivalent to its new term, which says the same. The deprecation of terms with `owl:deprecated` alone follows the
-common practice for ontology metadata (e.g. the WIDOCO checklist).
+**Bridge.** `legacy/hacid-data` declares `dcterms:isReplacedBy`, which it used undeclared, as an annotation property,
+as is common practice for the link from a deprecated term to its replacement (OBO's "term replaced by" is one too). Its
+143 links, from each old term to its new term and from the old module to VDS, are unchanged. The KG declares
+`dcterms:isReplacedBy` as an object property (Dublin Core gives it no OWL kind): the checks of the ontologies the KG
+loads read it as such.
 
 **Alignment module.** An OWL axiom where every instance of a term of one vocabulary falls under a term of the other
 and the axioms of the other vocabulary agree with VDS and DUL, in the direction that holds or as an equivalence; a SKOS
-mapping only where no axiom holds. The terms of the other vocabularies are declared, not imported: PROV-O is no longer
-imported (it declares `prov:wasRevisionOf` and `prov:specializationOf` as both annotation and object properties), so
-the module and its imports (VDS, DUL) are in OWL 2 DL.
+mapping only where no axiom holds. PROV-O is imported, from a copy (`imports/prov-o.ttl`) through the catalog. The
+terms of the other vocabularies are declared, not imported, because those vocabularies are outside OWL 2 DL (OWL-Time
+and GeoSPARQL use datatypes outside the OWL 2 datatype map; DCAT, the RDF Data Cube vocabulary and QUDT use RDF and RDFS
+terms as classes). PROV-O declares `prov:wasRevisionOf` and `prov:specializationOf` as both annotation and object
+properties, as the module does for its SKOS mapping properties: the checks read them as object properties.
 - **SKOS mappings as annotations.** The module no longer imports SKOS, which 2.3.1 had added, and declares
   `skos:closeMatch` and `skos:relatedMatch` as annotation properties, as is established practice for mappings between
   ontologies (SSSOM, the OBO ontologies). SKOS defines them as object properties: the checks merge SKOS (its OWL DL
@@ -109,7 +113,7 @@ the module and its imports (VDS, DUL) are in OWL 2 DL.
   `vds:Interval skos:narrowMatch time:Interval`.
 - **PROV-O**: as before (processes that generate or use data ⊑ `prov:Activity`, `vds:Dataset` ⊑ `prov:Entity`,
   `vds:hasInput` ⊑ `prov:used`, `vds:isOutputOf` ⊑ `prov:wasGeneratedBy`), and `vds:hasOutput` ⊑ `prov:generated`,
-  which the inverse in PROV-O entailed while it was imported. `vds:isInputOf` has no counterpart.
+  which the inverses in VDS and PROV-O entail, stated for readers of the module. `vds:isInputOf` has no counterpart.
 - **DCAT**: `vds:Dataset` ⊑ `dcat:Dataset` (DCAT's dataset is the conceptual one, "broad and inclusive"; finite
   dimensional spaces, datasets in VDS, are DCAT datasets too); `vds:DataSource` ⊑ `dcat:Distribution` (DCAT does not
   limit a distribution to one format). In place of the two `skos:closeMatch`.
@@ -131,17 +135,21 @@ the module and its imports (VDS, DUL) are in OWL 2 DL.
   with DUL makes observable properties qualities, disjoint from the objects of DUL, under which variables are; either
   sub-class axiom empties the classes of one side.
 
-Checks (2026-12-17): the module and its imports closure, and VDS alone, are in the OWL 2 DL profile (ROBOT 1.9.6,
-OWL API); they are consistent and coherent for HermiT (ROBOT). So is the module merged with SKOS (its OWL DL subset),
-once `skos:closeMatch` and `skos:relatedMatch`, then declared both as annotation and object properties, are read as
-object properties (`notes/ontology-decoupling/check_punning.py` of the CCKG manuscript repository); and so are all the
-ontologies the CCKG loads, which import SKOS. OOPS! on `vds.owl`
+Checks (2026-12-17), with the property-punning reading of OWL 2 DL (`notes/ontology-decoupling/check_punning.py` of
+the CCKG manuscript repository: a property declared both as an annotation property and as an object or datatype
+property is read as the latter, and every other violation of the OWL 2 DL profile fails): VDS alone, with
+`bibo:doi` read as a datatype property (BIBO, which is not in OWL 2 DL, is not merged: its definition of `bibo:doi`
+is); the module, its imports closure and SKOS (its OWL DL subset), with `skos:closeMatch`, `skos:relatedMatch`,
+`prov:wasRevisionOf` and `prov:specializationOf` read as object properties; the bridge; and all the ontologies the
+CCKG loads. All are in the OWL 2 DL profile so read (ROBOT 1.9.6, OWL API) and consistent and coherent for HermiT
+(ROBOT). Read as published, the module is outside OWL 2 DL only by the two properties of PROV-O. OOPS! on `vds.owl`
 ([`doc/quality/oops-vds-2.4.0.xml`](doc/quality/oops-vds-2.4.0.xml)): no critical pitfall; on the terms of VDS, the
 same pitfalls as 2.2.0, with `vds:hasDurationValue` among the datatype properties with no range (P11, deliberate).
 OOPS! on the alignment module ([`doc/quality/oops-alignments-2.4.0.xml`](doc/quality/oops-alignments-2.4.0.xml)): P31
 (wrong equivalent classes, critical) on the equivalences to `qudt:Unit` and `time:Interval`, assessed as a false
-positive (see [`doc/quality/README.md`](doc/quality/README.md)); the other pitfalls are on the terms of the other
-vocabularies, which the module declares, and on SKOS and DUL. Each alignment was also checked with HermiT on
+positive (see [`doc/quality/README.md`](doc/quality/README.md)); P19 (multiple domains or ranges, critical) on
+`prov:hadActivity` and `prov:hadRole`, as PROV-O defines them; the other pitfalls are on the terms of the vocabularies
+that the module declares, and on PROV-O and DUL. Each alignment was also checked with HermiT on
 examples (a data cube, QUDT's units, quantity kinds and constants, the SSN alignment with DUL).
 
 Release steps after the merge (after those of 2.3.1): the `v2.4.0` tag and GitHub release, from which Zenodo creates
@@ -313,7 +321,7 @@ knowledge graphs that use VDS).
 | [`vds.owl`](vds.owl) | The ontology (RDF/XML, edited with Protégé) |
 | [`vds.ttl`](vds.ttl) | The same in Turtle, generated by `python3 scripts/turtle.py` (a GitHub action checks that it is up to date) |
 | [`alignments.owl`](alignments.owl), [`alignments.ttl`](alignments.ttl) | The alignment module (since 2.3.0); the Turtle copy is generated in the same way |
-| [`imports/DUL.owl`](imports/DUL.owl), [`imports/skos-owl1-dl.rdf`](imports/skos-owl1-dl.rdf), [`catalog-v001.xml`](catalog-v001.xml) | Copies of DUL 3.34, which Protégé loads in place of the online one, and of the OWL DL subset of SKOS, which the checks merge with the alignment module |
+| [`imports/DUL.owl`](imports/DUL.owl), [`imports/prov-o.ttl`](imports/prov-o.ttl), [`imports/skos-owl1-dl.rdf`](imports/skos-owl1-dl.rdf), [`catalog-v001.xml`](catalog-v001.xml) | Copies of DUL 3.34 and PROV-O, which Protégé loads in place of the online ones, and of the OWL DL subset of SKOS, which the checks merge with the alignment module |
 | [`competency-questions.md`](competency-questions.md) | The competency questions of the module |
 | [`doc/`](doc/) | The review of its alignment with the HACID top-level and the diagrams (`doc/visual/`; their labels still use the prefixes `data:` and `top:`) |
 | [`legacy/`](legacy/) | The bridge for the old IRIs and the table of renamed terms |
