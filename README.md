@@ -84,7 +84,8 @@ VDS alone, but they stay published with VDS, in the module: this is not taken as
   `dcterms:replaces` the data module and `prov:wasRevisionOf` its version 1.0). VDS no longer uses any PROV term:
   PROV-O is only in the alignment module, as an aligned vocabulary.
 - **DOI in the header**: `bibo:doi` gives the DOI of all versions, 10.5281/zenodo.24715690, the property that WIDOCO
-  recommends. BIBO defines it as a datatype property, and VDS declares it so.
+  recommends, declared as an annotation property, as is common practice. BIBO defines it as a datatype property: the
+  checks read it as such.
 
 **Bridge.** `legacy/hacid-data` declares `dcterms:isReplacedBy`, which it used undeclared, as an annotation property,
 as is common practice for the link from a deprecated term to its replacement (OBO's "term replaced by" is one too). Its
@@ -139,7 +140,7 @@ Checks (2026-12-17), with the property-punning reading of OWL 2 DL (`notes/ontol
 the CCKG manuscript repository: a property declared both as an annotation property and as an object or datatype
 property is read as the latter, and every other violation of the OWL 2 DL profile fails): VDS alone, with
 `bibo:doi` read as a datatype property (BIBO, which is not in OWL 2 DL, is not merged: its definition of `bibo:doi`
-is); the module, its imports closure and SKOS (its OWL DL subset), with `skos:closeMatch`, `skos:relatedMatch`,
+is, from `notes/ontology-decoupling/kinds.ttl`); the module, its imports closure and SKOS (its OWL DL subset), with `skos:closeMatch`, `skos:relatedMatch`,
 `prov:wasRevisionOf` and `prov:specializationOf` read as object properties; the bridge; and all the ontologies the
 CCKG loads. All are in the OWL 2 DL profile so read (ROBOT 1.9.6, OWL API) and consistent and coherent for HermiT
 (ROBOT). Read as published, the module is outside OWL 2 DL only by the two properties of PROV-O. OOPS! on `vds.owl`
