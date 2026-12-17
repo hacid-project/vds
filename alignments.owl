@@ -19,15 +19,14 @@
     <owl:priorVersion rdf:resource="https://w3id.org/vds/2.3.1/alignments"/>
     <owl:versionInfo>2.4.0</owl:versionInfo>
     <owl:imports rdf:resource="https://w3id.org/vds"/>
-    <owl:imports rdf:resource="http://www.w3.org/2004/02/skos/core"/>
     <rdfs:label xml:lang="en">VDS alignments</rdfs:label>
     <dcterms:title xml:lang="en">VDS alignments: Variables and Dimensional Spaces and standard vocabularies</dcterms:title>
     <dcterms:creator rdf:resource="https://orcid.org/0000-0002-5074-2112"/>
     <dcterms:creator rdf:resource="https://orcid.org/0000-0003-2928-9496"/>
     <dcterms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
     <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-11</dcterms:created>
-    <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-16</dcterms:modified>
-    <rdfs:comment xml:lang="en">The alignment of VDS with standard vocabularies other than DUL. Where every instance of a term of one vocabulary falls under a term of the other, and the axioms of the other vocabulary agree with VDS and DUL (checked with HermiT), it states an OWL axiom, in the direction that holds or as an equivalence: with GeoSPARQL (geodetic points and regions are geometries), OWL-Time (instants and temporal intervals are those of OWL-Time; the duration of a temporal interval), PROV-O (processes that generate or use data are activities, datasets are entities, inputs and outputs are usage and generation), DCAT (datasets and their distributions), the RDF Data Cube vocabulary (a data set of Data Cube is a dataset, which specializes each measure of its structure) and QUDT (the units of measure are the QUDT units). The terms of these vocabularies are declared, not imported, so that the module stays in OWL 2 DL (OWL-Time and GeoSPARQL use datatypes outside the OWL 2 datatype map, and PROV-O declares two properties as both annotation and object properties). Where no axiom holds, because the notions overlap without one including the other or are of different kinds, it states a SKOS mapping relation, as SKOS defines it (SKOS is imported, in its subset for OWL DL): the classes are related as individuals (punning), with no consequence on their instances: with the RDF Data Cube vocabulary (dependent and independent variables, measure and dimension properties) and SOSA (variables and observable properties). The README of VDS gives the reasons for each statement, and for those not made.</rdfs:comment>
+    <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-17</dcterms:modified>
+    <rdfs:comment xml:lang="en">The alignment of VDS with standard vocabularies other than DUL. Where every instance of a term of one vocabulary falls under a term of the other, and the axioms of the other vocabulary agree with VDS and DUL (checked with HermiT), it states an OWL axiom, in the direction that holds or as an equivalence: with GeoSPARQL (geodetic points and regions are geometries), OWL-Time (instants and temporal intervals are those of OWL-Time; the duration of a temporal interval), PROV-O (processes that generate or use data are activities, datasets are entities, inputs and outputs are usage and generation), DCAT (datasets and their distributions), the RDF Data Cube vocabulary (a data set of Data Cube is a dataset, which specializes each measure of its structure) and QUDT (the units of measure are the QUDT units). The terms of these vocabularies are declared, not imported, so that the module stays in OWL 2 DL (OWL-Time and GeoSPARQL use datatypes outside the OWL 2 datatype map, and PROV-O declares two properties as both annotation and object properties). Where no axiom holds, because the notions overlap without one including the other or are of different kinds, it states a SKOS mapping relation, as an annotation, as is established practice for mappings between ontologies (e.g. SSSOM): SKOS is not imported, and the module declares its mapping properties as annotation properties. Checked with SKOS, where they are object properties, the mappings relate the classes as individuals (punning), with no consequence on their instances: with the RDF Data Cube vocabulary (dependent and independent variables, measure and dimension properties) and SOSA (variables and observable properties). The README of VDS gives the reasons for each statement, and for those not made.</rdfs:comment>
   </owl:Ontology>
   <rdf:Description rdf:about="https://w3id.org/vds/isOutputOf">
     <rdfs:subPropertyOf>
@@ -100,4 +99,6 @@
   <owl:Class rdf:about="http://www.w3.org/ns/dcat#Distribution"/>
   <owl:ObjectProperty rdf:about="http://purl.org/linked-data/cube#measure"/>
   <owl:Class rdf:about="http://www.w3.org/ns/prov#Entity"/>
+  <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#closeMatch"/>
+  <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#relatedMatch"/>
 </rdf:RDF>

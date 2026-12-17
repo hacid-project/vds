@@ -10,9 +10,9 @@ GeoSPARQL axioms having moved to the alignment module. The other pitfalls are on
 
 ## The alignment module of VDS 2.4.0
 
-[`oops-alignments-2.4.0.xml`](oops-alignments-2.4.0.xml): the response of OOPS! (all pitfalls, 2026-12-16) on
-`alignments.owl`, with the import of VDS replaced by the content of VDS 2.4.0 (and its import of DUL kept); SKOS is
-loaded by the service, from the W3C (the full schema). Besides those of VDS (above) and of DUL:
+[`oops-alignments-2.4.0.xml`](oops-alignments-2.4.0.xml): the response of OOPS! (all pitfalls, 2026-12-17) on
+`alignments.owl`, with the import of VDS replaced by the content of VDS 2.4.0 (and its import of DUL kept). SKOS is not
+imported; its two mapping properties are declared as annotation properties. Besides those of VDS (above) and of DUL:
 - **P31, defining wrong equivalent classes (critical)**, on `vds:UnitOfMeasure` ≡ `qudt:Unit` and
   `vds:TemporalInterval` ≡ `time:Interval`. Assessed as a false positive: the two equivalences were stated after
   checking the definitions (every QUDT unit is a scale of values; `time:Interval` does not require a position on the
@@ -20,13 +20,12 @@ loaded by the service, from the W3C (the full schema). Besides those of VDS (abo
   `vds:Instant` ≡ `time:Instant`, and `vds:Region` ≡ `dul:Region` in VDS, are not reported.
 - **P30** (equivalent classes not declared) on `prov:Activity` and `dul:Action`: not equivalent (a DUL action has an
   agent that executes a task; a PROV-O activity need not); a false positive due to similar names.
-- **P32** (classes with the same label) on `skos:Concept` and `dul:Concept`, `skos:Collection` and `dul:Collection`:
-  the labels are those of SKOS and DUL, which are reused unchanged.
 - **P04, P08, P11, P13** on the terms of the other vocabularies that the module declares (GeoSPARQL, OWL-Time,
   PROV-O, DCAT, Data Cube, QUDT): they are declared without annotations, domains or ranges, which are those of their
-  vocabularies; and on terms of SKOS, as defined by SKOS.
+  vocabularies.
 - The critical pitfall of the 2.3.0 module, P19 on `prov:hadActivity` and `prov:hadRole`, is gone: PROV-O is no longer
-  imported.
+  imported. With SKOS no longer imported, so are the pitfalls on its terms (P11, P13, and P32 on `skos:Concept` and
+  `skos:Collection`, which have the labels of `dul:Concept` and `dul:Collection`).
 
 ## The alignment module of VDS 2.3.0
 
