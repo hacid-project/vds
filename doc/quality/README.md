@@ -6,10 +6,14 @@
 of the [OOPS!](https://oops.linkeddata.es/) REST service (all pitfalls, 2026-12-22), requested as for 2.4.0 (below). On
 the terms of VDS and of the module, the same pitfalls as 2.4.0, and `vds:hasWindowLengthValue` among the datatype
 properties with no range (P11): deliberate, as for the others (`xsd:duration` is outside the OWL 2 datatype map). The
-disjoint unions and `vds:hasWindowLength` give none. The other differences are on terms of DUL, whose version is the
-same: P05 (wrong inverse relationships, critical), P24 and P25 on `dul:isEntityIncludedIn`, P24, P25 and P26 on
-`dul:closeTo`, a suggestion on `dul:isInScopeOf`, and some annotations no longer reported as missing (P08, P13). VDS
-states nothing on these properties.
+disjoint unions and `vds:hasWindowLength` give none.
+
+The other differences are on terms of DUL, which the service loads from the web: version 4.4, published on 2026-12-21,
+while the reports of 2.4.0 are with 3.34 (VDS 2.4.0, submitted again on 2026-12-22, gives them too). Most are on
+properties that are not in 3.34: P05 (wrong inverse relationships, critical), P24 and P25 on `dul:isEntityIncludedIn`,
+declared as the inverse of itself; P24, P25 and P26 on `dul:closeTo`; a suggestion on `dul:isInScopeOf`. VDS uses none
+of them. VDS and its alignment module are in OWL 2 DL (as read by the checks), consistent and coherent for HermiT with
+DUL 4.4 too; `imports/DUL.owl` is still 3.34.
 
 ## VDS 2.4.0
 
