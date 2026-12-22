@@ -99,6 +99,7 @@ against instance data such as the paper's usage example graph).
 | CQ25 | Climate | What is the (exact) resolution of the daily temporal quantization used to grid `tasmax` for the year 2024? | `vds:hasResolution`, `vds:hasExactResolution` |
 | CQ26 | Remote sensing | What is the spatial bin size (resolution) of a satellite-derived land-cover raster, and is it a regular binning? | `vds:RegularBinning`, `vds:hasResolution` |
 | CQ27 | Epidemiology | Are weekly disease-surveillance counts obtained via a periodic binning of a temporal continuum, and what are its period and in-period resolution? | `vds:PeriodicBinning`, `vds:hasPeriod`, `vds:hasInPeriodResolution` |
+| CQ52 | Climate | Do the 20-year means of a climate projection overlap, i.e. is the window of each longer than the distance between consecutive ones? | `vds:RegularBinning`, `vds:hasWindowLength`, `vds:hasResolution` |
 | CQ28 | Generic | Is a given discrete dimensional space also bounded, and therefore finite (fully enumerable with finite resources), or unbounded? | `vds:BoundedDimensionalSpace`, `vds:FiniteDimensionalSpace`, `vds:UnboundedDimensionalSpace` |
 
 ## 8. Bounding and coverage

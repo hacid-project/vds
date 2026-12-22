@@ -58,7 +58,8 @@ VDS and declares each old term deprecated (`owl:deprecated`), equivalent to its 
 
 ## Changes in 2.5.0 (in preparation)
 
-A minor version: VDS adds a class, and states as disjoint unions (`owl:disjointUnionOf`) the dichotomies of variables and
+A minor version: VDS adds a class and three properties, extends the definition of the binnings to bins that overlap or
+leave gaps, and states as disjoint unions (`owl:disjointUnionOf`) the dichotomies of variables and
 of dimensional spaces. No term is removed. Version IRIs `https://w3id.org/vds/2.5.0/` and
 `https://w3id.org/vds/2.5.0/alignments` (the alignment module is otherwise unchanged), prior versions those of 2.4.0.
 
@@ -81,6 +82,22 @@ of dimensional spaces. No term is removed. Version IRIs `https://w3id.org/vds/2.
 - **Comments**: a space composed of others is continuous if any of them is, and unbounded if any of them is, so that the
   unions also cover the mixed ones (e.g. time with a set of land cover types); a discrete space is bounded if it has a
   finite number of values, which `vds:FiniteDimensionalSpace` already implied.
+- **Binnings whose bins are not a partition**: a `vds:Binning` groups the values of a continuum into bins, which often
+  form a partition but may overlap or leave gaps (in 2.4.0 it partitioned the continuum). The resolution of a
+  `vds:RegularBinning` is the distance between the starts of consecutive bins, as that of a `vds:RegularPointSampling`
+  is the distance between consecutive points; in 2.4.0 it was the size of the bins, which is the same if they form a
+  partition. Every binning of 2.4.0 is still one, with the same resolution.
+- **`vds:hasWindowLength`** (range `dul:Amount`; inverse `vds:isWindowLengthOf`) and **`vds:hasWindowLengthValue`** (a
+  literal): the length of the span from which each bin of a `vds:RegularBinning` takes its values.
+
+  | Example | Resolution | Window length | Period | In-period resolution |
+  |:--|:--|:--|:--|:--|
+  | Days (a partition) | 1 day | 1 day | - | - |
+  | Means of 20 years, every 10 years (overlaps) | 10 years | 20 years | - | - |
+  | Winter of each year (gaps) | 1 year | 3 months | - | - |
+  | Monthly climatologies of 20 years, every 10 years | 10 years | 20 years | 1 year | 1 month |
+
+  It is optional and has no default: when it is not given it is unknown, not equal to the resolution.
 
 Checks (2026-12-22, ROBOT 1.9.6): VDS with DUL is in the OWL 2 DL profile; VDS alone, with the alignment module and
 its imports, and with CliSO and DnS Workflows, is consistent and coherent for HermiT.
