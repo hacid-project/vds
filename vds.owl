@@ -10,15 +10,15 @@
      xmlns:terms="http://purl.org/dc/terms/"
      xmlns:bibo="http://purl.org/ontology/bibo/">
     <owl:Ontology rdf:about="https://w3id.org/vds">
-        <owl:versionIRI rdf:resource="https://w3id.org/vds/2.4.0/"/>
-        <owl:priorVersion rdf:resource="https://w3id.org/vds/2.3.0/"/>
+        <owl:versionIRI rdf:resource="https://w3id.org/vds/2.5.0/"/>
+        <owl:priorVersion rdf:resource="https://w3id.org/vds/2.4.0/"/>
         <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <terms:replaces rdf:resource="https://w3id.org/hacid/onto/data/1.0/"/>
         <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/1.0/"/>
         <vann:preferredNamespacePrefix>vds</vann:preferredNamespacePrefix>
         <vann:preferredNamespaceUri>https://w3id.org/vds/</vann:preferredNamespaceUri>
         <bibo:doi>10.5281/zenodo.24715690</bibo:doi>
-        <owl:versionInfo>2.4.0</owl:versionInfo>
+        <owl:versionInfo>2.5.0</owl:versionInfo>
         <terms:creator rdf:resource="https://orcid.org/0000-0002-5074-2112"/>
         <terms:creator rdf:resource="https://orcid.org/0000-0003-2928-9496"/>
         <terms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
@@ -35,7 +35,7 @@ A variable can be aggregating, i.e. include aggregation mechanisms whose executi
 
 A vds:FiniteVariable is a variable for which the set of all the possible values is finite. For an independent variable it means being defined on a finite dimensional space (instance of vds:FiniteDimensionalSpace); for a dependent variable it means that all the variables it depends on are finite variables. The concept of vds:FiniteVariable is important because it corresponds to variables that can be fully represented extensively with a finite amount of resources. A vds:DeterministicVariable is a variable whose value is fully determined, while a vds:RandomVariable is a variable whose value is described by a probability distribution; every variable is either deterministic or random. A random variable can be the random version (vds:isRandomVersionOf) of a deterministic variable, and its probability distribution can be represented by deterministic variables (vds:isDistributionRepresentationOf), such as its probability density function (vds:ProbabilityDensityFunction), probability mass function (vds:ProbabilityMassFunction), cumulative distribution function (vds:CumulativeDistributionFunction), quantile function (vds:QuantileFunction) or a sample of its realizations (vds:Sample). The property vds:isProbabilisticRepresentationOf directly links such a representation to a deterministic variable whose random version it represents, without the need to model the random version explicitly. A vds:Dataset is a variable that is both finite and deterministic, e.g. a table of probabilities representing a random variable. The property vds:hasDataSerialization links a dataset with a data source (vds:DataSource) holding one or more concrete serializations of it. A vds:DataSource (e.g., an URL resolving to a dump of a dataset) is associated to one or more supported data formats (vds:DataFormat) via the vds:hasAvailableDataFormat property. 
 
-A vds:DimensionalSpace is composed of a set (not necessarily finite) of regions (vds:Region). It can be either continuous (vds:Continuum) or discrete (vds:DiscreteDimensionalSpace). A discrete dimensional space can be a binning (vds:Binning), i.e. composed of a set of regions that form a partition of all the space.
+A vds:DimensionalSpace is composed of a set (not necessarily finite) of regions (vds:Region). It is either continuous (vds:Continuum) or discrete (vds:DiscreteDimensionalSpace), and either bounded (vds:BoundedDimensionalSpace) or unbounded (vds:UnboundedDimensionalSpace); one that is both discrete and bounded is finite (vds:FiniteDimensionalSpace). A discrete dimensional space can be a binning (vds:Binning), i.e. composed of a set of regions that form a partition of all the space.
 
 In order to avoid unnecessary complexity in concrete usage, a vds:DimensionalSpace is also a vds:IndependentVariable. Conceptually, it associates a dimensional space with a “default variable” with values on that dimensional space (on itself). This allows using directly a dimensional space as a variable when there are no possible ambiguities: e.g., a variable representing time in a context where no other variables represent time, can be directly represented by the corresponding temporal dimensional space.
 
@@ -1667,7 +1667,8 @@ VDS was the data module of the ontology network of the HACID project (https://w3
 
     <owl:Class rdf:about="https://w3id.org/vds/BoundedDimensionalSpace">
         <rdfs:subClassOf rdf:resource="https://w3id.org/vds/DimensionalSpace"/>
-        <rdfs:comment xml:lang="en">A dimensional space that has finite boundaries (does not extend indefinitely), although not necessarily discrete and so still holding possibly infinite values (e.g., a finite interval of time).</rdfs:comment>
+        <owl:disjointWith rdf:resource="https://w3id.org/vds/UnboundedDimensionalSpace"/>
+        <rdfs:comment xml:lang="en">A dimensional space that has finite boundaries (does not extend indefinitely), although not necessarily discrete and so still holding possibly infinite values (e.g., a finite interval of time). A discrete dimensional space is bounded if it has a finite number of values (see vds:FiniteDimensionalSpace). Every dimensional space is either bounded or unbounded (vds:UnboundedDimensionalSpace).</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
         <rdfs:label xml:lang="en">Bounded Dimensional Space</rdfs:label>
     </owl:Class>
@@ -1690,7 +1691,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
     <owl:Class rdf:about="https://w3id.org/vds/Continuum">
         <rdfs:subClassOf rdf:resource="https://w3id.org/vds/DimensionalSpace"/>
         <owl:disjointWith rdf:resource="https://w3id.org/vds/DiscreteDimensionalSpace"/>
-        <rdfs:comment xml:lang="en">A continuous dimensional space.</rdfs:comment>
+        <rdfs:comment xml:lang="en">A continuous dimensional space, i.e. a dimensional space that is not discrete. A dimensional space composed of others (vds:hasSubDimensionalSpace) is continuous if at least one of them is (e.g., the geodetic space, or a space combining time and a set of land cover types).</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
         <rdfs:label xml:lang="en">Continuum</rdfs:label>
     </owl:Class>
@@ -1837,6 +1838,14 @@ VDS was the data module of the ontology network of the HACID project (https://w3
                 <owl:hasSelf rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasSelf>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <owl:disjointUnionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://w3id.org/vds/Continuum"/>
+            <rdf:Description rdf:about="https://w3id.org/vds/DiscreteDimensionalSpace"/>
+        </owl:disjointUnionOf>
+        <owl:disjointUnionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://w3id.org/vds/BoundedDimensionalSpace"/>
+            <rdf:Description rdf:about="https://w3id.org/vds/UnboundedDimensionalSpace"/>
+        </owl:disjointUnionOf>
         <rdfs:comment xml:lang="en">A dimension that can be somehow quantified, possibly structured by a system of measurement/classification. It can be bounded (e.g., a period of time) or not (e.g., the &quot;whole&quot; time), discrete (e.g., time by days) or continuous (e.g., a time continuum). It is a special case of an independent variable, specifically the most generic variable defined on the dimensional space. This enables a simple representation when the context of use does not require the distinction between variable and dimensional space. Unlike DOLCE+DnS Ultralite, where a dimensional space is a maximal Region, here a dimensional space is a variable, and hence a dul:Concept. Since the top-level declares dul:Abstract (which includes dul:Region) disjoint from dul:Object (which includes dul:Concept), a dimensional space and its regions, including its bounding regions, are always distinct individuals, related by vds:containsRegion, vds:hasBoundingRegion, etc.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
         <rdfs:label xml:lang="en">Dimensional Space</rdfs:label>
@@ -1908,7 +1917,7 @@ VDS was the data module of the ontology network of the HACID project (https://w3
                 <owl:allValuesFrom rdf:resource="https://w3id.org/vds/FiniteVariable"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <rdfs:comment xml:lang="en">A finite variable, i.e. a variable whose set of possible values is finite. For an independent variable, it means the corresponding dimensional space is finite. For a dependent variable, it means the variables it depends on are finite. These two conditions are formalised as general axioms: an independent variable is finite if and only if it has values on a finite dimensional space (vds:FiniteDimensionalSpace), and a dependent variable is finite if and only if all the variables it depends on (vds:dependsOnVariable) are finite. No assumption is made on variables that are neither declared independent nor dependent.</rdfs:comment>
+        <rdfs:comment xml:lang="en">A finite variable, i.e. a variable whose set of possible values is finite. For an independent variable, it means the corresponding dimensional space is finite. For a dependent variable, it means the variables it depends on are finite. These two conditions are formalised as general axioms: an independent variable is finite if and only if it has values on a finite dimensional space (vds:FiniteDimensionalSpace), and a dependent variable is finite if and only if all the variables it depends on (vds:dependsOnVariable) are finite. Every variable is either independent or dependent (see vds:Variable), but no assumption is made on one that is not declared as either.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
         <rdfs:label xml:lang="en">Finite Variable</rdfs:label>
     </owl:Class>
@@ -2254,6 +2263,17 @@ Gli estremi sono Region dello stesso spazio dimensionale (tipicamente punti, cio
     
 
 
+    <!-- https://w3id.org/vds/UnboundedDimensionalSpace -->
+
+    <owl:Class rdf:about="https://w3id.org/vds/UnboundedDimensionalSpace">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/vds/DimensionalSpace"/>
+        <rdfs:comment xml:lang="en">A dimensional space that is not bounded, i.e. that extends indefinitely in at least one direction, whether it is continuous (e.g., time, or the scale of the temperatures in kelvin, which has a minimum but no maximum) or discrete (e.g., time divided in days). A dimensional space composed of others (vds:hasSubDimensionalSpace) is unbounded if at least one of them is. That the boundaries of a dimensional space are not known or not stated does not make it unbounded.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
+        <rdfs:label xml:lang="en">Unbounded Dimensional Space</rdfs:label>
+    </owl:Class>
+    
+
+
     <!-- https://w3id.org/vds/UnitOfMeasure -->
 
     <owl:Class rdf:about="https://w3id.org/vds/UnitOfMeasure">
@@ -2279,19 +2299,19 @@ Gli estremi sono Region dello stesso spazio dimensionale (tipicamente punti, cio
     <owl:Class rdf:about="https://w3id.org/vds/Variable">
         <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Concept"/>
         <rdfs:subClassOf>
-            <owl:Class>
-                <owl:unionOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="https://w3id.org/vds/DeterministicVariable"/>
-                    <rdf:Description rdf:about="https://w3id.org/vds/RandomVariable"/>
-                </owl:unionOf>
-            </owl:Class>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasPart"/>
                 <owl:allValuesFrom rdf:resource="https://w3id.org/vds/Variable"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <owl:disjointUnionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://w3id.org/vds/DependentVariable"/>
+            <rdf:Description rdf:about="https://w3id.org/vds/IndependentVariable"/>
+        </owl:disjointUnionOf>
+        <owl:disjointUnionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://w3id.org/vds/DeterministicVariable"/>
+            <rdf:Description rdf:about="https://w3id.org/vds/RandomVariable"/>
+        </owl:disjointUnionOf>
         <rdfs:comment xml:lang="en">A variable is an abstraction that has meaning in the context of some relation between different variables and can be associated to different values in a set that is usually well defined. The set of possible values is represented by a vds:DimensionalSpace; the two are linked via the vds:hasValuesOn property.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/vds"/>
         <rdfs:label xml:lang="en">Variable</rdfs:label>

@@ -17,6 +17,9 @@ datasets that serialize them. It is domain-agnostic; its first application is th
 | Licence | [CC BY 4.0](LICENSE) |
 | Citation | [`CITATION.cff`](CITATION.cff); all versions: [10.5281/zenodo.24715690](https://doi.org/10.5281/zenodo.24715690) |
 
+> **2.5.0 is in preparation, not released** (see [Changes in 2.5.0](#changes-in-250-in-preparation)): the files of this
+> branch have its version IRI.
+>
 > **Status (2026-12-17): 2.4.0 released** and archived on Zenodo
 > ([10.5281/zenodo.25320681](https://doi.org/10.5281/zenodo.25320681); see [Changes in 2.4.0](#changes-in-240)); its
 > prior version is 2.3.0 (2.3.1 was prepared, not released: see [2.3.1](#231-prepared-not-released)). The IRIs above
@@ -52,6 +55,35 @@ Version 2.0 changes, with respect to the data module 1.0:
 [`legacy/hacid-data.ttl`](legacy/hacid-data.ttl) (and `.owl`) is the bridge to be served at the old IRI: it imports
 VDS and declares each old term deprecated (`owl:deprecated`), equivalent to its new term and replaced by it
 (`dcterms:isReplacedBy`), so that data and queries with the old IRIs keep their meaning.
+
+## Changes in 2.5.0 (in preparation)
+
+A minor version: VDS adds a class, and states as disjoint unions (`owl:disjointUnionOf`) the dichotomies of variables and
+of dimensional spaces. No term is removed. Version IRIs `https://w3id.org/vds/2.5.0/` and
+`https://w3id.org/vds/2.5.0/alignments` (the alignment module is otherwise unchanged), prior versions those of 2.4.0.
+
+- **`vds:UnboundedDimensionalSpace`**: a dimensional space that extends indefinitely in at least one direction, whether
+  continuous (time, the scale of a unit of measure) or discrete (time divided in days). It is the complement of
+  `vds:BoundedDimensionalSpace` in the dimensional spaces. That the boundaries of a space are not stated does not make
+  it unbounded.
+- **Disjoint unions**:
+
+  | Class | Is the disjoint union of | In 2.4.0 |
+  |:--|:--|:--|
+  | `vds:Variable` | `vds:DependentVariable`, `vds:IndependentVariable` | disjoint, not covering |
+  | `vds:Variable` | `vds:DeterministicVariable`, `vds:RandomVariable` | disjoint and covering, as two axioms |
+  | `vds:DimensionalSpace` | `vds:Continuum`, `vds:DiscreteDimensionalSpace` | disjoint, not covering |
+  | `vds:DimensionalSpace` | `vds:BoundedDimensionalSpace`, `vds:UnboundedDimensionalSpace` | - |
+
+  The pairwise `owl:disjointWith` axioms stay (and one is added for the last pair), though entailed: OWL 2 RL reasoners
+  do not support `owl:disjointUnionOf`. The new axioms can make data inconsistent only if they state that a variable, or
+  a space, is in neither class of a pair, or that a space is both bounded and unbounded.
+- **Comments**: a space composed of others is continuous if any of them is, and unbounded if any of them is, so that the
+  unions also cover the mixed ones (e.g. time with a set of land cover types); a discrete space is bounded if it has a
+  finite number of values, which `vds:FiniteDimensionalSpace` already implied.
+
+Checks (2026-12-22, ROBOT 1.9.6): VDS with DUL is in the OWL 2 DL profile; VDS alone, with the alignment module and
+its imports, and with CliSO and DnS Workflows, is consistent and coherent for HermiT.
 
 ## Changes in 2.4.0
 
