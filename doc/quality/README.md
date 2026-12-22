@@ -1,5 +1,16 @@
 # OOPS! reports
 
+## VDS 2.5.0 and its alignment module
+
+[`oops-vds-2.5.0.xml`](oops-vds-2.5.0.xml) and [`oops-alignments-2.5.0.xml`](oops-alignments-2.5.0.xml): the responses
+of the [OOPS!](https://oops.linkeddata.es/) REST service (all pitfalls, 2026-12-22), requested as for 2.4.0 (below). On
+the terms of VDS and of the module, the same pitfalls as 2.4.0, and `vds:hasWindowLengthValue` among the datatype
+properties with no range (P11): deliberate, as for the others (`xsd:duration` is outside the OWL 2 datatype map). The
+disjoint unions and `vds:hasWindowLength` give none. The other differences are on terms of DUL, whose version is the
+same: P05 (wrong inverse relationships, critical), P24 and P25 on `dul:isEntityIncludedIn`, P24, P25 and P26 on
+`dul:closeTo`, a suggestion on `dul:isInScopeOf`, and some annotations no longer reported as missing (P08, P13). VDS
+states nothing on these properties.
+
 ## VDS 2.4.0
 
 [`oops-vds-2.4.0.xml`](oops-vds-2.4.0.xml): the response of the [OOPS!](https://oops.linkeddata.es/) REST service (all
