@@ -34,13 +34,6 @@ vds:AbsoluteAnomaly a owl:Class ;
     owl:disjointWith vds:RelativeAnomaly,
         vds:StandardizedAnomaly .
 
-vds:Continuum a owl:Class ;
-    rdfs:label "Continuum"@en ;
-    rdfs:comment "A continuous dimensional space."@en ;
-    rdfs:isDefinedBy <https://w3id.org/vds> ;
-    rdfs:subClassOf vds:DimensionalSpace ;
-    owl:disjointWith vds:DiscreteDimensionalSpace .
-
 vds:CumulativeDistributionFunction a owl:Class ;
     rdfs:label "Cumulative Distribution Function"@en ;
     rdfs:comment "The cumulative distribution function (CDF) of a random variable X: a deterministic variable that depends on a variable x with values on the dimensional space of X and takes as value the probability P(X ≤ x), in [0, 1]. If X depends on other variables, the CDF depends on them too (conditional distribution)."@en ;
@@ -102,7 +95,7 @@ vds:QuantileFunction a owl:Class ;
 
 vds:RegularPeriodicBinning a owl:Class ;
     rdfs:label "Regular Periodic Binning"@en ;
-    rdfs:comment "A periodic binning whose bins all have the same size inside each period, which is the in-period resolution (e.g., the 24 hours of the day)."@en ;
+    rdfs:comment "A periodic binning whose bins all have the same size inside each period, which is the in-period resolution (e.g., the 24 hours of the day). It can be repeated on regularly spaced windows, each grouping the values of several periods (e.g., the 12 months of the year over 20-year windows starting every 10 years): the distance between the starts of the windows is then its resolution (vds:hasResolution) and their length its window length (vds:hasWindowLength)."@en ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:subClassOf vds:PeriodicBinning,
         vds:RegularBinning .
@@ -122,13 +115,13 @@ vds:Sample a owl:Class ;
 
 vds:SimpleRegularBinning a owl:Class ;
     rdfs:label "Simple Regular Binning"@en ;
-    rdfs:comment "A regular binning that is not periodic: bins of the same size follow one another along the whole dimensional space (e.g., consecutive days)."@en ;
+    rdfs:comment "A regular binning that is not periodic: bins of the same size, whose starts are evenly spaced, follow one another along the whole dimensional space (e.g., consecutive days)."@en ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:subClassOf vds:RegularBinning .
 
 vds:SingleBinBinning a owl:Class ;
     rdfs:label "Single-Bin Binning"@en ;
-    rdfs:comment "A degenerate partitioning of a dimensional space, such that it is composed of one single region encompassing the whole dimensional space."@en ;
+    rdfs:comment "A degenerate binning of a dimensional space, composed of one single region encompassing the whole dimensional space."@en ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:subClassOf vds:Binning,
         vds:ConstantDimensionalSpace .
@@ -445,6 +438,21 @@ vds:hasURL a owl:DatatypeProperty ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:range xsd:anyURI .
 
+vds:hasWindowLength a owl:ObjectProperty ;
+    rdfs:label "has window length"@en ;
+    rdfs:comment "Associates a regular binning with its window length, the length of the span from which each bin takes its values, an amount (dul:Amount: e.g., 20 years) (to associate directly a literal use vds:hasWindowLengthValue). Compared with the resolution, the distance between the starts of consecutive bins, it tells whether the bins form a partition (equal: e.g., consecutive days), overlap (greater: e.g., 20-year periods starting every 10 years) or leave gaps (smaller: e.g., the winter, 3 months, of each year). If it is not given, it is unknown: it is not implied to be equal to the resolution."@en ;
+    rdfs:domain vds:RegularBinning ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range dul:Amount ;
+    rdfs:subPropertyOf dul:hasRegion ;
+    owl:inverseOf vds:isWindowLengthOf .
+
+vds:hasWindowLengthValue a owl:DatatypeProperty ;
+    rdfs:label "has window length value"@en ;
+    rdfs:comment "Associates a regular binning with its window length, the length of the span from which each bin takes its values (to associate a non-literal resource use vds:hasWindowLength)."@en ;
+    rdfs:domain vds:RegularBinning ;
+    rdfs:isDefinedBy <https://w3id.org/vds> .
+
 vds:isConstrainedVariableIn a owl:ObjectProperty ;
     rdfs:label "is constrained variable in"@en ;
     rdfs:comment "Associates an independent variable with a variable specialization specification in which that variable is constrained."@en ;
@@ -479,6 +487,13 @@ vds:ConstantDimensionalSpace a owl:Class ;
     rdfs:comment "A degenerate dimensional space consisting of a single value."@en ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:subClassOf vds:DiscreteDimensionalSpace .
+
+vds:Continuum a owl:Class ;
+    rdfs:label "Continuum"@en ;
+    rdfs:comment "A continuous dimensional space, i.e. a dimensional space that is not discrete. A dimensional space composed of others (vds:hasSubDimensionalSpace) is continuous if at least one of them is (e.g., the geodetic space, or a space combining time and a set of land cover types)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:DimensionalSpace ;
+    owl:disjointWith vds:DiscreteDimensionalSpace .
 
 vds:FiniteDimensionalSpace a owl:Class ;
     rdfs:label "Finite Dimensional Space"@en ;
@@ -846,6 +861,14 @@ vds:isVariableAggregatedBy a owl:ObjectProperty ;
     rdfs:range vds:AggregationSpecification ;
     rdfs:subPropertyOf dul:associatedWith .
 
+vds:isWindowLengthOf a owl:ObjectProperty ;
+    rdfs:label "is window length of"@en ;
+    rdfs:comment "Associates an amount with a regular binning of which the amount is the window length."@en ;
+    rdfs:domain dul:Amount ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:range vds:RegularBinning ;
+    rdfs:subPropertyOf dul:isRegionFor .
+
 vds:lowerBoundaryValue a owl:DatatypeProperty ;
     rdfs:label "lower boundary value"@en,
         "valore dell'estremo inferiore"@it ;
@@ -884,23 +907,11 @@ vds:upperBoundaryValue a owl:DatatypeProperty ;
     rdfs:range rdfs:Literal ;
     rdfs:subPropertyOf dul:hasRegionDataValue .
 
-vds:BoundedDimensionalSpace a owl:Class ;
-    rdfs:label "Bounded Dimensional Space"@en ;
-    rdfs:comment "A dimensional space that has finite boundaries (does not extend indefinitely), although not necessarily discrete and so still holding possibly infinite values (e.g., a finite interval of time)."@en ;
-    rdfs:isDefinedBy <https://w3id.org/vds> ;
-    rdfs:subClassOf vds:DimensionalSpace .
-
 vds:DataFormat a owl:Class ;
     rdfs:label "Data Format"@en ;
     rdfs:comment "A data format that can be used to serialize a dataset (e.g., CSV). Usage of controlled vocabularies is suggested."@en ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:subClassOf dul:Concept .
-
-vds:RegularBinning a owl:Class ;
-    rdfs:label "Regular Binning"@en ;
-    rdfs:comment "A binning whose bins all have the same size, which is the resolution of the binning (e.g., a regular latitude-longitude grid, or daily bins). In a multi-dimensional space whose bins have different sizes along different dimensions (e.g., a grid of 1.875 by 1.25 degrees), the resolution is given for each dimension, on the quantizations of its sub-dimensional spaces (vds:hasSubDimensionalSpace)."@en ;
-    rdfs:isDefinedBy <https://w3id.org/vds> ;
-    rdfs:subClassOf vds:Binning .
 
 vds:StandardizedAnomaly a owl:Class ;
     rdfs:label "Standardized Anomaly"@en ;
@@ -913,6 +924,12 @@ vds:TemporalRegion a owl:Class ;
     rdfs:comment "A region in time."@en ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:subClassOf vds:Region .
+
+vds:UnboundedDimensionalSpace a owl:Class ;
+    rdfs:label "Unbounded Dimensional Space"@en ;
+    rdfs:comment "A dimensional space that is not bounded, i.e. that extends indefinitely in at least one direction, whether it is continuous (e.g., time, or the scale of the temperatures in kelvin, which has a minimum but no maximum) or discrete (e.g., time divided in days). A dimensional space composed of others (vds:hasSubDimensionalSpace) is unbounded if at least one of them is. That the boundaries of a dimensional space are not known or not stated does not make it unbounded."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:DimensionalSpace .
 
 vds:basedOnDimensionalSpace a owl:ObjectProperty ;
     rdfs:label "based on dimensional space"@en ;
@@ -1041,9 +1058,16 @@ dul:hasPart a owl:ObjectProperty .
 
 vds:Binning a owl:Class ;
     rdfs:label "Binning"@en ;
-    rdfs:comment "A quantization that discretizes a continuum by partitioning it into regions (bins), so that each value of the continuum falls into exactly one bin (e.g., the days of a temporal continuum)."@en ;
+    rdfs:comment "A quantization that discretizes a continuum by grouping its values into regions (bins). Often the bins form a partition, so that each value of the continuum falls into exactly one bin (e.g., the days of a temporal continuum), but they may also overlap (e.g., the 20-year periods starting every 10 years) or leave gaps (e.g., the winter of each year)."@en ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:subClassOf vds:Quantization .
+
+vds:BoundedDimensionalSpace a owl:Class ;
+    rdfs:label "Bounded Dimensional Space"@en ;
+    rdfs:comment "A dimensional space that has finite boundaries (does not extend indefinitely), although not necessarily discrete and so still holding possibly infinite values (e.g., a finite interval of time). A discrete dimensional space is bounded if it has a finite number of values (see vds:FiniteDimensionalSpace). Every dimensional space is either bounded or unbounded (vds:UnboundedDimensionalSpace)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:DimensionalSpace ;
+    owl:disjointWith vds:UnboundedDimensionalSpace .
 
 vds:DataConsumingProcess a owl:Class ;
     rdfs:label "Data Consuming Process"@en ;
@@ -1150,6 +1174,12 @@ vds:DataSource a owl:Class ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:subClassOf dul:InformationEntity .
 
+vds:RegularBinning a owl:Class ;
+    rdfs:label "Regular Binning"@en ;
+    rdfs:comment "A binning whose bins all have the same size and start at a fixed distance from each other, which is the resolution of the binning (e.g., a regular latitude-longitude grid, or daily bins). The size of the bins (see vds:hasWindowLength) is often equal to the resolution, so that the bins form a partition; if it is greater, consecutive bins overlap (e.g., 20-year periods starting every 10 years); if it is smaller, there are gaps between them (e.g., the winter, three months, of each year). In a multi-dimensional space whose bins have different sizes along different dimensions (e.g., a grid of 1.875 by 1.25 degrees), the resolution is given for each dimension, on the quantizations of its sub-dimensional spaces (vds:hasSubDimensionalSpace)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:Binning .
+
 vds:derivedFromVariable a owl:ObjectProperty ;
     rdfs:label "derived from variable"@en ;
     rdfs:comment "Associates a derived variable with a variable from which is derived."@en ;
@@ -1174,12 +1204,6 @@ vds:Dataset a owl:Class ;
     owl:equivalentClass [ a owl:Class ;
             owl:intersectionOf ( vds:DeterministicVariable vds:FiniteVariable ) ] .
 
-vds:IndependentVariable a owl:Class ;
-    rdfs:label "Independent Variable"@en ;
-    rdfs:comment "A variable that is independent (not dependent from other variables) in the given context of use."@en ;
-    rdfs:isDefinedBy <https://w3id.org/vds> ;
-    rdfs:subClassOf vds:Variable .
-
 vds:Point a owl:Class ;
     rdfs:label "Point"@en ;
     rdfs:comment "A point of a dimensional space, i.e. a degenerate region with no extension, used as a value (e.g., an instant in time, or a geographic location given by its coordinates)."@en ;
@@ -1200,12 +1224,6 @@ vds:hasVariableDerivedFrom a owl:ObjectProperty ;
     rdfs:range vds:DerivedVariable ;
     rdfs:subPropertyOf dul:associatedWith .
 
-vds:DiscreteDimensionalSpace a owl:Class ;
-    rdfs:label "Discrete Dimensional Space"@en ;
-    rdfs:comment "A dimensional space composed of discrete values. It could be inherently discrete (e.g., the set of international recognized countries) or obtained discretizing a continuous dimensional space (e.g., by sampling or partitioning). It can still have infinite (but countable) values if it is not bounded (e.g., the time sampled by hours, stretching indefinitely in one or both directions)."@en ;
-    rdfs:isDefinedBy <https://w3id.org/vds> ;
-    rdfs:subClassOf vds:DimensionalSpace .
-
 vds:DistributionRepresentation a owl:Class ;
     rdfs:label "Distribution Representation"@en ;
     rdfs:comment "A deterministic variable that represents, fully or partially, the probability distribution of a random variable (linked via vds:isDistributionRepresentationOf), or the probability distribution describing the uncertainty on a deterministic variable (linked via vds:isProbabilisticRepresentationOf). Specific kinds of distribution representations are modelled as subclasses (e.g., vds:ProbabilityDensityFunction, vds:CumulativeDistributionFunction)."@en ;
@@ -1218,18 +1236,30 @@ vds:DistributionRepresentation a owl:Class ;
 
 vds:FiniteVariable a owl:Class ;
     rdfs:label "Finite Variable"@en ;
-    rdfs:comment "A finite variable, i.e. a variable whose set of possible values is finite. For an independent variable, it means the corresponding dimensional space is finite. For a dependent variable, it means the variables it depends on are finite. These two conditions are formalised as general axioms: an independent variable is finite if and only if it has values on a finite dimensional space (vds:FiniteDimensionalSpace), and a dependent variable is finite if and only if all the variables it depends on (vds:dependsOnVariable) are finite. No assumption is made on variables that are neither declared independent nor dependent."@en ;
+    rdfs:comment "A finite variable, i.e. a variable whose set of possible values is finite. For an independent variable, it means the corresponding dimensional space is finite. For a dependent variable, it means the variables it depends on are finite. These two conditions are formalised as general axioms: an independent variable is finite if and only if it has values on a finite dimensional space (vds:FiniteDimensionalSpace), and a dependent variable is finite if and only if all the variables it depends on (vds:dependsOnVariable) are finite. Every variable is either independent or dependent (see vds:Variable), but no assumption is made on one that is not declared as either."@en ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:allValuesFrom vds:FiniteVariable ;
             owl:onProperty dul:hasPart ],
         vds:Variable .
 
+vds:IndependentVariable a owl:Class ;
+    rdfs:label "Independent Variable"@en ;
+    rdfs:comment "A variable that is independent (not dependent from other variables) in the given context of use."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:Variable .
+
 vds:RandomVariable a owl:Class ;
     rdfs:label "Random Variable"@en ;
     rdfs:comment "A variable whose value is not fully determined but is described by a probability distribution. For a dependent variable, it means that the values of the variables it depends on determine a probability distribution over its values, rather than a single value. Together with vds:DeterministicVariable, it forms a dichotomy of variables."@en ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:subClassOf vds:Variable .
+
+vds:DiscreteDimensionalSpace a owl:Class ;
+    rdfs:label "Discrete Dimensional Space"@en ;
+    rdfs:comment "A dimensional space composed of discrete values. It could be inherently discrete (e.g., the set of international recognized countries) or obtained discretizing a continuous dimensional space (e.g., by sampling or binning). It can still have infinite (but countable) values if it is not bounded (e.g., the time sampled by hours, stretching indefinitely in one or both directions)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:DimensionalSpace .
 
 vds:Interval a owl:Class ;
     rdfs:label "Interval"@en,
@@ -1251,11 +1281,11 @@ Gli estremi sono Region dello stesso spazio dimensionale (tipicamente punti, cio
         [ a owl:Restriction ;
             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onDataRange rdfs:Literal ;
-            owl:onProperty vds:upperBoundaryValue ],
+            owl:onProperty vds:lowerBoundaryValue ],
         [ a owl:Restriction ;
             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onDataRange rdfs:Literal ;
-            owl:onProperty vds:lowerBoundaryValue ],
+            owl:onProperty vds:upperBoundaryValue ],
         [ a owl:Restriction ;
             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onClass vds:Region ;
@@ -1274,18 +1304,18 @@ vds:Anomaly a owl:Class ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:subClassOf vds:DerivedVariable .
 
+vds:DerivedVariable a owl:Class ;
+    rdfs:label "Derived Variable"@en ;
+    rdfs:comment "A variable that has been derived mathematically from one or more variables"@en ;
+    rdfs:isDefinedBy <https://w3id.org/vds> ;
+    rdfs:subClassOf vds:Variable .
+
 vds:DependentVariable a owl:Class ;
     rdfs:label "Dependent Variable"@en ;
     rdfs:comment "A variable that is dependent on one or more (independent) variables in the given context of use."@en ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:subClassOf vds:Variable ;
     owl:disjointWith vds:IndependentVariable .
-
-vds:DerivedVariable a owl:Class ;
-    rdfs:label "Derived Variable"@en ;
-    rdfs:comment "A variable that has been derived mathematically from one or more variables"@en ;
-    rdfs:isDefinedBy <https://w3id.org/vds> ;
-    rdfs:subClassOf vds:Variable .
 
 vds:DeterministicVariable a owl:Class ;
     rdfs:label "Deterministic Variable"@en ;
@@ -1299,7 +1329,7 @@ vds:DeterministicVariable a owl:Class ;
 
 vds:Quantization a owl:Class ;
     rdfs:label "Quantization"@en ;
-    rdfs:comment "A discrete dimensional space obtained by discretizing a continuum (the continuum it is based on, see vds:basedOnDimensionalSpace), e.g. by sampling it at given points or by partitioning it into bins. Other discrete dimensional spaces, e.g. bounded ones, can adopt it (see vds:adoptsQuantization). It can be characterized by a resolution and, optionally, by an offset with respect to the reference frame of the continuum."@en ;
+    rdfs:comment "A discrete dimensional space obtained by discretizing a continuum (the continuum it is based on, see vds:basedOnDimensionalSpace), e.g. by sampling it at given points or by grouping its values into bins. Other discrete dimensional spaces, e.g. bounded ones, can adopt it (see vds:adoptsQuantization). It can be characterized by a resolution and, optionally, by an offset with respect to the reference frame of the continuum."@en ;
     rdfs:isDefinedBy <https://w3id.org/vds> ;
     rdfs:subClassOf vds:DiscreteDimensionalSpace .
 
@@ -1317,7 +1347,9 @@ vds:DimensionalSpace a owl:Class ;
             owl:hasSelf true ;
             owl:onProperty vds:hasValuesOn ],
         vds:DeterministicVariable,
-        vds:IndependentVariable .
+        vds:IndependentVariable ;
+    owl:disjointUnionOf ( vds:Continuum vds:DiscreteDimensionalSpace ),
+        ( vds:BoundedDimensionalSpace vds:UnboundedDimensionalSpace ) .
 
 vds:Variable a owl:Class ;
     rdfs:label "Variable"@en ;
@@ -1326,9 +1358,9 @@ vds:Variable a owl:Class ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:allValuesFrom vds:Variable ;
             owl:onProperty dul:hasPart ],
-        [ a owl:Class ;
-            owl:unionOf ( vds:DeterministicVariable vds:RandomVariable ) ],
-        dul:Concept .
+        dul:Concept ;
+    owl:disjointUnionOf ( vds:DeterministicVariable vds:RandomVariable ),
+        ( vds:DependentVariable vds:IndependentVariable ) .
 
 dul:associatedWith a owl:ObjectProperty .
 
@@ -1338,7 +1370,7 @@ dul:associatedWith a owl:ObjectProperty .
     dcterms:creator <https://orcid.org/0000-0002-5074-2112>,
         <https://orcid.org/0000-0003-2928-9496> ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:modified "2026-12-17"^^xsd:date ;
+    dcterms:modified "2026-12-22"^^xsd:date ;
     dcterms:replaces <https://w3id.org/hacid/onto/data/1.0/>,
         <https://w3id.org/hacid/onto/top-level/1.0/> ;
     dcterms:title "VDS: Variables and Dimensional Spaces"@en ;
@@ -1355,15 +1387,15 @@ A variable can be aggregating, i.e. include aggregation mechanisms whose executi
 
 A vds:FiniteVariable is a variable for which the set of all the possible values is finite. For an independent variable it means being defined on a finite dimensional space (instance of vds:FiniteDimensionalSpace); for a dependent variable it means that all the variables it depends on are finite variables. The concept of vds:FiniteVariable is important because it corresponds to variables that can be fully represented extensively with a finite amount of resources. A vds:DeterministicVariable is a variable whose value is fully determined, while a vds:RandomVariable is a variable whose value is described by a probability distribution; every variable is either deterministic or random. A random variable can be the random version (vds:isRandomVersionOf) of a deterministic variable, and its probability distribution can be represented by deterministic variables (vds:isDistributionRepresentationOf), such as its probability density function (vds:ProbabilityDensityFunction), probability mass function (vds:ProbabilityMassFunction), cumulative distribution function (vds:CumulativeDistributionFunction), quantile function (vds:QuantileFunction) or a sample of its realizations (vds:Sample). The property vds:isProbabilisticRepresentationOf directly links such a representation to a deterministic variable whose random version it represents, without the need to model the random version explicitly. A vds:Dataset is a variable that is both finite and deterministic, e.g. a table of probabilities representing a random variable. The property vds:hasDataSerialization links a dataset with a data source (vds:DataSource) holding one or more concrete serializations of it. A vds:DataSource (e.g., an URL resolving to a dump of a dataset) is associated to one or more supported data formats (vds:DataFormat) via the vds:hasAvailableDataFormat property. 
 
-A vds:DimensionalSpace is composed of a set (not necessarily finite) of regions (vds:Region). It can be either continuous (vds:Continuum) or discrete (vds:DiscreteDimensionalSpace). A discrete dimensional space can be a binning (vds:Binning), i.e. composed of a set of regions that form a partition of all the space.
+A vds:DimensionalSpace is composed of a set (not necessarily finite) of regions (vds:Region). It is either continuous (vds:Continuum) or discrete (vds:DiscreteDimensionalSpace), and either bounded (vds:BoundedDimensionalSpace) or unbounded (vds:UnboundedDimensionalSpace); one that is both discrete and bounded is finite (vds:FiniteDimensionalSpace). A discrete dimensional space can be a binning (vds:Binning), i.e. composed of regions (bins) that group the values of a continuum; the bins often form a partition of the space, but they may also overlap (e.g., the 20-year periods starting every 10 years) or leave gaps (e.g., the winter of each year).
 
 In order to avoid unnecessary complexity in concrete usage, a vds:DimensionalSpace is also a vds:IndependentVariable. Conceptually, it associates a dimensional space with a “default variable” with values on that dimensional space (on itself). This allows using directly a dimensional space as a variable when there are no possible ambiguities: e.g., a variable representing time in a context where no other variables represent time, can be directly represented by the corresponding temporal dimensional space.
 
 VDS was the data module of the ontology network of the HACID project (https://w3id.org/hacid/onto/data, version 1.0). Version 2.0 is its first version under its own name and namespace: it is based directly on DOLCE+DnS Ultralite (DUL), in place of the HACID top-level, and it includes the terms of the top-level it needs that are not in DUL (exact and approximate regions, units of measure, intervals). The old IRIs are deprecated, and declared equivalent to the new ones by https://w3id.org/hacid/onto/data."""@en ;
     owl:imports <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl> ;
-    owl:priorVersion <https://w3id.org/vds/2.3.0/> ;
-    owl:versionIRI <https://w3id.org/vds/2.4.0/> ;
-    owl:versionInfo "2.4.0" .
+    owl:priorVersion <https://w3id.org/vds/2.4.0/> ;
+    owl:versionIRI <https://w3id.org/vds/2.5.0/> ;
+    owl:versionInfo "2.5.0" .
 
 [] a owl:Class ;
     owl:equivalentClass [ a owl:Class ;
